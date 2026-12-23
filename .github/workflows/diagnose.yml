@@ -7,30 +7,25 @@ permissions:
 jobs:
   diagnose:
     runs-on: ${{ vars.MACOS_RUNNER || 'macos-15-intel' }}
-    timeout-minutes: 60
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: new-step-then-notes
-            code: new
-            order: "testEmptyStateAndCreateAssessment testChecklistStepsAndCustomStep testDiagnoseNotesKeyboard testChecklistStepsAndCustomStep"
-          - name: new-notes-then-step
-            code: new
-            order: "testEmptyStateAndCreateAssessment testDiagnoseNotesKeyboard testChecklistStepsAndCustomStep testDiagnoseNotesKeyboard"
-          - name: main-notes
-            code: main
-            order: "testEmptyStateAndCreateAssessment testDiagnoseNotesKeyboard testDiagnoseNotesKeyboard"
+          - { name: main, ref: origin/main, tests: "testEmptyStateAndCreateAssessment testDiagnoseNotes" }
+          - { name: before, ref: 20a0e90, tests: "testEmptyStateAndCreateAssessment testDiagnoseNotes testDiagnoseStep" }
+          - { name: after, ref: origin/working-checklist, tests: "testEmptyStateAndCreateAssessment testDiagnoseNotes testDiagnoseStep" }
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - if: matrix.code == 'main'
-        run: |
-          rm -rf App Packages AppTests
-          git checkout origin/main -- App Packages AppTests
       - run: |
+          rm -rf App Packages AppTests
+          git checkout ${{ matrix.ref }} -- App Packages AppTests
+          cp diag/Diag.swift App/Support/Diag.swift
+          sed -i '' 's/        NavigationBarStyle.apply()/        Diag.start(); NavigationBarStyle.apply()/' App/FrameworkApp.swift
+          grep -n Diag.start App/FrameworkApp.swift
           sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)"
           which xcodegen || brew install xcodegen
           xcodegen generate
@@ -41,34 +36,20 @@ jobs:
           xcodebuild build-for-testing -project FrameworkApp.xcodeproj -scheme FrameworkApp \
             -destination "id=${{ steps.sims.outputs.iphone }}" -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO -quiet
-      - name: Run in order while sampling the app
+      - name: Measure
         run: |
-          mkdir -p samples
-          xcrun simctl erase "${{ steps.sims.outputs.iphone }}" || true
-          xcrun simctl bootstatus "${{ steps.sims.outputs.iphone }}" -b
-          for n in $(seq 1 40); do
-            [ "$(sysctl -n vm.loadavg | awk '{print int($2)}')" -lt 12 ] && break; sleep 10
-          done
-          uptime
-          ( set +e; while true; do
-              pid=$(pgrep -x FrameworkApp | tail -1)
-              [ -n "$pid" ] && sample "$pid" 2 10 -mayDie -file "samples/$(date -u +%H%M%S).txt" >/dev/null 2>&1
-              echo "$(date -u +%H:%M:%S) $(uptime | sed 's/.*averages*: //')" >> samples/load.log
-              sleep 1
-            done ) &
-          S=$!
-          i=0
-          for t in ${{ matrix.order }}; do
-            i=$((i+1)); echo "##### $i $t $(date -u +%H:%M:%S)"
+          mkdir -p out
+          for t in ${{ matrix.tests }}; do
+            echo "0 0 0 0 TEST $t" >> /tmp/diag.log
             xcodebuild test-without-building -project FrameworkApp.xcodeproj -scheme FrameworkApp \
               -destination "id=${{ steps.sims.outputs.iphone }}" -derivedDataPath build/DerivedData \
-              -only-testing:FrameworkAppUITests/AppFlowTests/$t CODE_SIGNING_ALLOWED=NO 2>&1 \
-              | tee samples/run-$i-$t.log | grep -E "t = .*(Tap|Type|idle)|error:|Test Case" || true
+              -only-testing:FrameworkAppUITests/AppFlowTests/$t CODE_SIGNING_ALLOWED=NO > out/$t.log 2>&1 || true
+            grep -E "error:|Test Case" out/$t.log || true
           done
-          kill $S || true
+          cp /tmp/diag.log out/
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: samples-${{ matrix.name }}
-          path: samples
+          name: diag-${{ matrix.name }}
+          path: out
           retention-days: 3

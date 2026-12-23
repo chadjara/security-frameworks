@@ -39,13 +39,15 @@ family rather than a single control.
   Controls, PCI DSS, COBIT, CSA CCM, or similar.
 - Bibliography entries in SP 800-53 and SP 800-171 that are not NIST publications. The app
   keeps NIST SP, FIPS, IR, and CSWP references only.
-- SP 800-53A assessment methods and objects. Assessment objectives are kept.
+- The "Test" assessment method in SP 800-53A and SP 800-171A, and the catch-all entry "other
+  relevant documents or records". Assessment objectives and the "Examine" and "Interview" lists
+  are kept: they become the checks, evidence ideas, and people to ask.
 - Withdrawn controls and requirements, which are kept only as lookup stubs.
 
 ## Editorial content
 
 The plain-language layer (summaries, notices, questions, "why it matters", "what done looks
-like", next steps) is written for this app in `data/editorial/`. It is not NIST text and is
+like", next steps, and evidence ideas for CSF) is written for this app in `data/editorial/`. It is not NIST text and is
 marked `reviewed: false` until a qualified reviewer approves it.
 
 ## Independence

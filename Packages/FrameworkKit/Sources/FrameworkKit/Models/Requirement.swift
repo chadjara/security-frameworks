@@ -14,6 +14,10 @@ public struct Requirement: Sendable, Hashable, Codable, Identifiable {
     public let discussion: String?
     public let examples: [TextItem]
     public let objectives: [TextItem]
+    /// What an assessor examines (SP 800-53A, SP 800-171A).
+    public let evidenceExamples: [String]
+    /// Who an assessor interviews (SP 800-53A, SP 800-171A).
+    public let interviewExamples: [String]
     public let parameters: [Parameter]
     public let baselines: [String]
     public let implementationLevels: [String]
@@ -24,6 +28,7 @@ public struct Requirement: Sendable, Hashable, Codable, Identifiable {
 
     enum CodingKeys: String, CodingKey {
         case id, displayId, kind, title, groupId, parentId, sortKey, statement, discussion, examples, objectives
+        case evidenceExamples, interviewExamples
         case parameters, baselines, implementationLevels, related, references, sourceUrl, editorial
     }
 
@@ -40,6 +45,8 @@ public struct Requirement: Sendable, Hashable, Codable, Identifiable {
         discussion = try c.decodeIfPresent(String.self, forKey: .discussion)
         examples = try c.decodeIfPresent([TextItem].self, forKey: .examples) ?? []
         objectives = try c.decodeIfPresent([TextItem].self, forKey: .objectives) ?? []
+        evidenceExamples = try c.decodeIfPresent([String].self, forKey: .evidenceExamples) ?? []
+        interviewExamples = try c.decodeIfPresent([String].self, forKey: .interviewExamples) ?? []
         parameters = try c.decodeIfPresent([Parameter].self, forKey: .parameters) ?? []
         baselines = try c.decodeIfPresent([String].self, forKey: .baselines) ?? []
         implementationLevels = try c.decodeIfPresent([String].self, forKey: .implementationLevels) ?? []
@@ -135,5 +142,19 @@ public struct Editorial: Sendable, Hashable, Codable {
     public let whyItMatters: String
     public let doneLooksLike: String
     public let nextSteps: [String]
+    /// Evidence ideas, for frameworks where NIST does not publish its own list (CSF).
+    public let evidence: [String]
     public let reviewed: Bool
+
+    enum CodingKeys: String, CodingKey { case question, whyItMatters, doneLooksLike, nextSteps, evidence, reviewed }
+
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        question = try c.decode(String.self, forKey: .question)
+        whyItMatters = try c.decode(String.self, forKey: .whyItMatters)
+        doneLooksLike = try c.decode(String.self, forKey: .doneLooksLike)
+        nextSteps = try c.decode([String].self, forKey: .nextSteps)
+        evidence = try c.decodeIfPresent([String].self, forKey: .evidence) ?? []
+        reviewed = try c.decode(Bool.self, forKey: .reviewed)
+    }
 }

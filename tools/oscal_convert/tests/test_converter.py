@@ -78,6 +78,26 @@ class IdentifierTests(unittest.TestCase):
         self.assertEqual(frameworks._171_id("SP_800_171_03.01.01"), "03.01.01")
 
 
+    def test_171_objective_labels_stay_unique_and_ordered(self):
+        def part(tail):
+            return {"id": f"assessment-objective_DS-A.03.09.02.{tail}", "name": "assessment-objective", "prose": tail}
+        req = {"id": "SP_800_171_03.09.02", "parts": [part(t) for t in ("b.02", "b.01.01", "b.01.02", "a")]}
+        self.assertEqual([o["label"] for o in frameworks._171_objectives(req)], ["a", "b.01[01]", "b.01[02]", "b[02]"])
+
+
+class AssessmentObjectTests(unittest.TestCase):
+    def test_lists_are_split_and_boilerplate_dropped(self):
+        def method(name, prose):
+            return {"name": "assessment-method", "props": [{"name": "method", "value": name}],
+                    "parts": [{"name": "assessment-objects", "prose": prose}]}
+        control = {"parts": [method("EXAMINE", "Access control policy\n\naudit records\n\naudit records\n\n"
+                                               "other relevant documents or records"),
+                             method("INTERVIEW", "system administrators"), method("TEST", "mechanisms")]}
+        self.assertEqual(common.assessment_objects(control, "EXAMINE"), ["Access control policy", "audit records"])
+        self.assertEqual(common.assessment_objects(control, "INTERVIEW"), ["system administrators"])
+        self.assertEqual(common.assessment_objects({}, "EXAMINE"), [])
+
+
 class StatementAndParameterTests(unittest.TestCase):
     def test_nested_items(self):
         st = {"name": "statement", "parts": [

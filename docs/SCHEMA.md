@@ -59,14 +59,16 @@ Every question in the app maps to exactly one requirement.
 | `statement` | items | The requirement text as a tree of `{label?, text?, items?}`. |
 | `discussion` | string | NIST discussion text (SP 800-53, SP 800-171). |
 | `examples` | items | CSF 2.0 Implementation Examples. |
-| `objectives` | items | Assessment objectives (SP 800-53A, SP 800-171A), used for "what done looks like". |
+| `objectives` | items | Assessment objectives (SP 800-53A, SP 800-171A). The app shows each one as a check. Labels are unique within a requirement because checklist progress is stored under them. |
+| `evidenceExamples` | array | What an assessor examines (SP 800-53A, SP 800-171A "Examine"), offered as evidence ideas. |
+| `interviewExamples` | array | Who an assessor talks to ("Interview"), offered as people to ask. |
 | `parameters` | array | Organization-defined parameters: `{id, displayLabel?, label?, usage?, guidance?, choices?, howMany?, aggregates?, altId?}`. A parameter with `aggregates` is a display-only roll-up of other parameters. |
 | `baselines` | array | SP 800-53B baselines that include this item. |
 | `implementationLevels` | array | SP 800-53 `organization` / `system`. |
 | `related` | array | Related requirement IDs in the same framework. |
 | `references` | array | NIST publications only (`{title, url?}`). Third-party standards are removed. |
 | `sourceUrl` | URL | The matching page in NIST CPRT. |
-| `editorial` | object | Optional plain-language layer: `question`, `whyItMatters`, `doneLooksLike`, `nextSteps[]`, `reviewed`. |
+| `editorial` | object | Optional plain-language layer: `question`, `whyItMatters`, `doneLooksLike`, `nextSteps[]`, `evidence[]` (optional; used for CSF, where NIST publishes no evidence list), `reviewed`. |
 
 ### Text tokens
 
@@ -98,7 +100,7 @@ The app never infers, chains, or edits mappings. If NIST does not publish a rela
   "notices": [ { "id": "…", "title": "…", "body": "…" } ],
   "requirements": {
     "GV.OC-01": {
-      "question": "…", "whyItMatters": "…", "doneLooksLike": "…", "nextSteps": ["…"], "reviewed": false
+      "question": "…", "whyItMatters": "…", "doneLooksLike": "…", "nextSteps": ["…"], "evidence": ["…"], "reviewed": false
     }
   }
 }

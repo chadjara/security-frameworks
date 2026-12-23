@@ -9,6 +9,11 @@
         "List the few activities that would most directly stop you delivering that mission if they were disrupted.",
         "Share the mission statement with whoever makes security and technology decisions, and refer to it when ranking risks."
       ],
+      "evidence": [
+        "Mission statement or service strategy",
+        "Risk register or risk notes that refer to the mission",
+        "Meeting notes where priorities were set against the mission"
+      ],
       "reviewed": false
     },
     "GV.OC-02": {
@@ -19,6 +24,11 @@
         "List the groups inside and outside the organization who rely on or oversee how you handle security.",
         "Write down what each group expects, for example customer privacy, partner reliability, or regulator reporting.",
         "Review the list when you set security priorities, and update it when you gain a major customer, partner, or regulator."
+      ],
+      "evidence": [
+        "List of internal and external stakeholders and what they expect",
+        "Customer, partner, or regulator requests about security and privacy",
+        "Notes showing how those expectations shaped priorities"
       ],
       "reviewed": false
     },
@@ -32,6 +42,11 @@
         "Assign someone to watch for new or changed requirements and report them to leadership.",
         "Check that your security plans address each requirement on the list."
       ],
+      "evidence": [
+        "Register of the laws, regulations, and contracts that apply, with an owner",
+        "Security and privacy terms from customer and supplier agreements",
+        "Record of the last review of legal and contractual changes"
+      ],
       "reviewed": false
     },
     "GV.OC-04": {
@@ -44,6 +59,11 @@
         "Set a target for how quickly each critical service must be restored and how it should operate during an attack or recovery.",
         "Share these priorities and targets with the staff who run the services and, where appropriate, with key customers."
       ],
+      "evidence": [
+        "List of critical services and the criteria used to choose them",
+        "Business impact analysis",
+        "Resilience objectives, such as how long each service can be down"
+      ],
       "reviewed": false
     },
     "GV.OC-05": {
@@ -55,6 +75,11 @@
         "Note which business functions and systems would stop if each one failed.",
         "Flag the dependencies that have no backup or alternative, and share that list with the people responsible for continuity planning."
       ],
+      "evidence": [
+        "Inventory of external dependencies and the functions that rely on them",
+        "List of single points of failure for critical services",
+        "Message or meeting record sharing dependencies with planners"
+      ],
       "reviewed": false
     },
     "GV.RM-01": {
@@ -65,6 +90,11 @@
         "Draft a few cybersecurity objectives tied to your business goals, each with a way to measure it.",
         "Review the draft with the owners or senior leaders and agree on a final version.",
         "Add a review of these objectives to your annual planning cycle and to your response to any major change in the business."
+      ],
+      "evidence": [
+        "Written cybersecurity risk objectives with measures",
+        "Record of leadership agreeing to the objectives",
+        "Latest progress report against the objectives"
       ],
       "reviewed": false
     },
@@ -78,6 +108,11 @@
         "Share the statements with the people who make technology and security decisions.",
         "Set a time to revisit them, for example during annual planning."
       ],
+      "evidence": [
+        "Risk appetite statement approved by leadership",
+        "Risk tolerance limits for key systems or processes",
+        "Record of the last review of both statements"
+      ],
       "reviewed": false
     },
     "GV.RM-03": {
@@ -88,6 +123,11 @@
         "Add your main cybersecurity risks to the list or process you use for other business risks, or start one if none exists.",
         "Include whoever manages cybersecurity in business risk and planning discussions.",
         "Agree on the conditions under which a cybersecurity risk must be raised with owners or senior leaders."
+      ],
+      "evidence": [
+        "Enterprise risk register that includes cybersecurity risks",
+        "Criteria for escalating a cybersecurity risk",
+        "Agenda or notes from a risk planning meeting that covered cybersecurity"
       ],
       "reviewed": false
     },
@@ -101,6 +141,11 @@
         "Write down when it is acceptable to rely on a provider for part of your security, such as cloud hosting or a managed security service.",
         "Share this guidance with anyone who signs up for services or approves technology purchases."
       ],
+      "evidence": [
+        "Criteria for accepting or avoiding risk, by data classification",
+        "Cybersecurity insurance decision or policy",
+        "Conditions for outsourcing and cloud shared responsibility"
+      ],
       "reviewed": false
     },
     "GV.RM-05": {
@@ -111,6 +156,11 @@
         "Agree how often, and in what form, leadership will receive a cybersecurity update.",
         "Name a contact in each department for raising cybersecurity concerns, and tell staff who it is.",
         "Make sure the people who buy services or manage vendors know where to report supplier security concerns."
+      ],
+      "evidence": [
+        "Schedule and format for cybersecurity updates to leadership",
+        "Contact list or communication plan across departments",
+        "A recent leadership update"
       ],
       "reviewed": false
     },
@@ -124,6 +174,11 @@
         "Define a short list of risk categories and the rating at which a risk must be escalated.",
         "Walk the people who record or review risks through the method."
       ],
+      "evidence": [
+        "Documented method for scoring and prioritizing risks",
+        "Risk register or template with categories and owners",
+        "Message or training that introduced the method to its users"
+      ],
       "reviewed": false
     },
     "GV.RM-07": {
@@ -135,6 +190,11 @@
         "Use a strengths, weaknesses, opportunities, and threats exercise during planning to surface positive risks.",
         "Record promising opportunities and stretch goals in your risk register and rank them alongside other risks."
       ],
+      "evidence": [
+        "Analysis of strengths, weaknesses, opportunities, and threats",
+        "Risk register entries for opportunities",
+        "Meeting notes where opportunities were discussed with risks"
+      ],
       "reviewed": false
     },
     "GV.RR-01": {
@@ -145,6 +205,11 @@
         "Agree among owners or senior leaders who is accountable for cybersecurity risk and what each leader's role is.",
         "Have leaders talk about security expectations in staff meetings, using real-world incidents as examples.",
         "Ask whoever leads cybersecurity to maintain a written risk strategy, and review it with leadership at least once a year and after major events."
+      ],
+      "evidence": [
+        "Cybersecurity strategy with leadership roles",
+        "Record of the latest leadership review of the risk strategy",
+        "Leadership messages about security expectations and culture"
       ],
       "reviewed": false
     },
@@ -158,6 +223,11 @@
         "Add cybersecurity duties to relevant job descriptions and performance reviews.",
         "Share the assignments so everyone knows whom to go to."
       ],
+      "evidence": [
+        "Policy or responsibility matrix naming who is accountable for what",
+        "Job descriptions with cybersecurity duties",
+        "Performance goals for people in these roles"
+      ],
       "reviewed": false
     },
     "GV.RR-03": {
@@ -168,6 +238,11 @@
         "Compare the tasks in your security strategy and policies with the people, time, and budget currently assigned to them.",
         "Identify gaps where important work is unfunded or unowned, and decide whether to fund, outsource, or accept each one.",
         "Schedule a periodic management review of cybersecurity resources and authority."
+      ],
+      "evidence": [
+        "Budget or staffing plan for cybersecurity",
+        "Record of management reviewing resources and authority",
+        "Investment decisions tied to planned risk responses"
       ],
       "reviewed": false
     },
@@ -181,6 +256,11 @@
         "Decide which roles are sensitive and require background checks before hiring and at intervals you define.",
         "Include following security policies in role expectations and in your disciplinary process."
       ],
+      "evidence": [
+        "Onboarding and offboarding checklists with security steps",
+        "Background check procedure for sensitive roles",
+        "Signed acknowledgments of security obligations"
+      ],
       "reviewed": false
     },
     "GV.PO-01": {
@@ -193,6 +273,11 @@
         "Share it with all staff and ask each person to confirm they have read it.",
         "Explain what happens when the policy is not followed, and apply that consistently."
       ],
+      "evidence": [
+        "Approved cybersecurity policy with approval date",
+        "Staff acknowledgments of the policy",
+        "Supporting procedures and where they are published"
+      ],
       "reviewed": false
     },
     "GV.PO-02": {
@@ -203,6 +288,11 @@
         "Set a review schedule for your policy and note the date of the last review.",
         "List the events that should trigger an early review, such as adopting a new technology, signing a new type of contract, or a change in law.",
         "Record what changed in each version and notify staff of updates."
+      ],
+      "evidence": [
+        "Policy revision history",
+        "Record of the latest policy review and what triggered it",
+        "Message announcing the updated policy"
       ],
       "reviewed": false
     },
@@ -215,6 +305,11 @@
         "Ask whether recent security decisions helped the business meet its objectives, and gather examples.",
         "Ask staff where security measures slow down work, and decide whether those measures should change."
       ],
+      "evidence": [
+        "Notes from the latest strategy review by leadership",
+        "Record of changes made to the strategy",
+        "Results or metrics leadership used in the review"
+      ],
       "reviewed": false
     },
     "GV.OV-02": {
@@ -226,6 +321,11 @@
         "Review findings from any audits, assessments, or customer security questionnaires for gaps.",
         "After each significant incident, ask whether the strategy needs to change and record the decision."
       ],
+      "evidence": [
+        "Audit findings and how they were addressed",
+        "Record of strategy changes after audits or incidents",
+        "Review of oversight for people in cybersecurity roles"
+      ],
       "reviewed": false
     },
     "GV.OV-03": {
@@ -236,6 +336,11 @@
         "Pick a handful of measures that show how security is working, such as time to apply critical updates or the share of staff trained.",
         "Collect them on a schedule you define and report them to leadership.",
         "Review trends with leadership and agree on adjustments when measures move the wrong way."
+      ],
+      "evidence": [
+        "Performance and risk indicators with recent values",
+        "Report to senior leadership with those metrics",
+        "List of adjustments made because of the results"
       ],
       "reviewed": false
     },
@@ -249,6 +354,11 @@
         "Agree on the approach with the people who buy, use, and manage suppliers, and set milestones for putting it in place.",
         "Set up a regular check-in between the functions involved, such as IT, legal, and operations."
       ],
+      "evidence": [
+        "Supply chain risk management plan with milestones",
+        "Supplier security policy and procedures",
+        "Record of stakeholders agreeing to the program"
+      ],
       "reviewed": false
     },
     "GV.SC-02": {
@@ -260,6 +370,11 @@
         "For each key supplier, write down which security tasks are theirs and which are yours.",
         "Add those responsibilities and reporting expectations to contracts or service agreements.",
         "Tell staff who work with suppliers what each supplier is and is not responsible for."
+      ],
+      "evidence": [
+        "Responsibility matrix for supplier security",
+        "Shared responsibility terms in supplier agreements",
+        "Rules for reporting and sharing information with suppliers"
       ],
       "reviewed": false
     },
@@ -273,6 +388,11 @@
         "Define when a supplier risk is serious enough to raise with senior management.",
         "Include supplier issues in your regular lessons-learned and improvement reviews."
       ],
+      "evidence": [
+        "Risk register entries for supplier risks",
+        "Record of a supplier risk escalated to senior management",
+        "Integrated control set or procedure covering supplier risk"
+      ],
       "reviewed": false
     },
     "GV.SC-04": {
@@ -283,6 +403,11 @@
         "Build a list of all suppliers, starting from accounts payable records and subscriptions.",
         "Define criticality criteria, such as data access, system access, and impact if the supplier failed.",
         "Rate each supplier against the criteria and mark the most critical ones for closer attention."
+      ],
+      "evidence": [
+        "Supplier list with a criticality rating for each",
+        "Criteria used to rate suppliers",
+        "Date and results of the last supplier list review"
       ],
       "reviewed": false
     },
@@ -296,6 +421,11 @@
         "Add the clauses to new contracts, and to existing contracts when they come up for renewal.",
         "Keep a record of which suppliers have agreed to which requirements."
       ],
+      "evidence": [
+        "Standard security terms for contracts",
+        "Signed agreement that includes the security terms",
+        "List of security requirements by supplier criticality"
+      ],
       "reviewed": false
     },
     "GV.SC-06": {
@@ -307,6 +437,11 @@
         "Review the answers and any evidence they provide before approving the supplier.",
         "Record the assessment result and any conditions or risk reductions agreed before signing.",
         "For critical products, confirm they come from the genuine source and have not been altered."
+      ],
+      "evidence": [
+        "Completed due diligence questionnaire or review",
+        "Risk assessment made before signing a supplier",
+        "Checks of authenticity for critical products"
       ],
       "reviewed": false
     },
@@ -320,6 +455,11 @@
         "Watch for breaches, ownership changes, or service problems at critical suppliers, and reassess when they occur.",
         "Plan how you would keep operating if a critical supplier suddenly became unavailable."
       ],
+      "evidence": [
+        "Supplier risk assessments with dates",
+        "Reviewed supplier reports or attestations",
+        "Plan for an unexpected supplier interruption"
+      ],
       "reviewed": false
     },
     "GV.SC-08": {
@@ -331,6 +471,11 @@
         "Agree with each critical supplier how and how quickly incidents will be reported in both directions.",
         "Invite critical suppliers to take part in an incident response exercise.",
         "Hold a joint review with the supplier after any incident that involves them."
+      ],
+      "evidence": [
+        "Incident response plan naming supplier roles and contacts",
+        "Exercise record that included a critical supplier",
+        "Notes from a joint lessons-learned session"
       ],
       "reviewed": false
     },
@@ -344,6 +489,11 @@
         "Allow only approved supplier personnel to perform maintenance on supplier products.",
         "Report periodically to leadership on how you confirm that acquired technology is authentic and untampered."
       ],
+      "evidence": [
+        "Provenance records for acquired technology",
+        "List of approved maintenance personnel from suppliers",
+        "Report to leaders on authenticity of acquired components"
+      ],
       "reviewed": false
     },
     "GV.SC-10": {
@@ -355,6 +505,11 @@
         "Include exit and data return terms in new supplier contracts.",
         "Identify products nearing the end of vendor support and plan their replacement.",
         "For critical suppliers, outline how you would move to an alternative if the relationship ended abruptly."
+      ],
+      "evidence": [
+        "Supplier offboarding checklist",
+        "Record of access removed when a relationship ended",
+        "Confirmation that data was returned or destroyed"
       ],
       "reviewed": false
     },
@@ -368,6 +523,11 @@
         "Assign someone to update the list when devices are bought, reassigned, or retired.",
         "Consider a tool that detects new devices on your network and flags them for review."
       ],
+      "evidence": [
+        "Hardware inventory with owners and locations",
+        "Network scan or device management report",
+        "Record of the last inventory check"
+      ],
       "reviewed": false
     },
     "ID.AM-02": {
@@ -379,6 +539,11 @@
         "Record the systems your organization runs and the software each one includes.",
         "Review the list at a frequency you define and whenever new software or services are adopted.",
         "Use device management or inventory tools to detect software changes automatically where possible."
+      ],
+      "evidence": [
+        "Software and services inventory",
+        "List of systems and their owners",
+        "Report of installed software from a management tool"
       ],
       "reviewed": false
     },
@@ -392,6 +557,11 @@
         "Document which network ports and services your systems are expected to use.",
         "Update the diagrams when you add systems, services, or connections."
       ],
+      "evidence": [
+        "Network diagram with date",
+        "Data flow map, including third parties and cloud services",
+        "List of expected ports, protocols, and services"
+      ],
       "reviewed": false
     },
     "ID.AM-04": {
@@ -403,6 +573,11 @@
         "Check billing and expense records for subscriptions that are not on the list.",
         "Require that new services be added to the list, and reviewed for security, before they are used."
       ],
+      "evidence": [
+        "Inventory of external and cloud services",
+        "Approval step that adds a new service to the inventory",
+        "Billing or single sign-on report used to confirm the list"
+      ],
       "reviewed": false
     },
     "ID.AM-05": {
@@ -413,6 +588,11 @@
         "Define a few priority levels and the criteria for each, such as data sensitivity and the effect on operations if the asset were lost.",
         "Assign a priority to each item in your hardware, software, service, and data inventories.",
         "Review priorities at an interval you define and after major changes, such as a new line of business or an acquisition."
+      ],
+      "evidence": [
+        "Criteria for prioritizing assets",
+        "Asset list with priorities assigned",
+        "Record of the last priority review"
       ],
       "reviewed": false
     },
@@ -426,6 +606,11 @@
         "Label the data, or the systems that hold it, with a classification.",
         "Search shared drives and cloud storage periodically for sensitive data in unexpected places."
       ],
+      "evidence": [
+        "List of data types you track",
+        "Data inventory with location, owner, and classification",
+        "Results of a data discovery scan or search"
+      ],
       "reviewed": false
     },
     "ID.AM-08": {
@@ -437,6 +622,11 @@
         "Review your inventories periodically for unused, redundant, or unapproved technology, and remove or approve it.",
         "Wipe or destroy storage before any device is retired, reassigned, or sent for repair, and keep a record.",
         "Provide a secure way to dispose of paper records and removable media, such as a shredder or a disposal service."
+      ],
+      "evidence": [
+        "Setup checklist for new systems",
+        "Disposal or sanitization records",
+        "Data retention policy and destruction records"
       ],
       "reviewed": false
     },
@@ -450,6 +640,11 @@
         "Record each confirmed vulnerability with the affected asset, its severity, and an owner.",
         "Review locations that house critical equipment, and processes such as payment approvals, for weaknesses that could be exploited."
       ],
+      "evidence": [
+        "Vulnerability scan report",
+        "List of recorded vulnerabilities and their status",
+        "Design, code, or facility assessment results"
+      ],
       "reviewed": false
     },
     "ID.RA-02": {
@@ -461,6 +656,11 @@
         "Join an information sharing group for your industry or region, if one exists.",
         "Assign someone to review alerts on a regular schedule and pass on anything that affects your systems.",
         "Turn on threat intelligence features in your existing security tools where they are available."
+      ],
+      "evidence": [
+        "Subscriptions to advisories or information sharing groups",
+        "Record of an advisory that was reviewed and acted on",
+        "Threat feed settings in a security tool"
       ],
       "reviewed": false
     },
@@ -474,6 +674,11 @@
         "Set up a way to identify insider threats, such as reviewing unusual access by staff.",
         "Update the threat list when you see new advisories or experience an incident."
       ],
+      "evidence": [
+        "List of threats relevant to your organization",
+        "Threat intelligence summary",
+        "Notes on insider threats considered"
+      ],
       "reviewed": false
     },
     "ID.RA-04": {
@@ -486,6 +691,11 @@
         "Record the estimates in your risk register.",
         "Note where one failure could trigger others, such as an email outage stopping order processing."
       ],
+      "evidence": [
+        "Risk register with likelihood and impact",
+        "Notes from a session with business leaders on risk scenarios",
+        "List of business impacts, including cascading failures"
+      ],
       "reviewed": false
     },
     "ID.RA-05": {
@@ -496,6 +706,11 @@
         "For each risk in your register, combine its likelihood and impact into an overall rating using your agreed method.",
         "Rank the risks and use the ranking to decide where to spend time and budget.",
         "For your most sensitive data or systems, walk through how an attacker might reach them to identify the protections you need."
+      ],
+      "evidence": [
+        "Risk assessment with ranked risks",
+        "Threat model for important data or systems",
+        "Record of spending or work prioritized by risk"
       ],
       "reviewed": false
     },
@@ -509,6 +724,11 @@
         "Review progress at regular meetings and update the risk register.",
         "Tell the people affected about planned changes, starting with the highest-priority ones."
       ],
+      "evidence": [
+        "Risk response decisions with the reason for each",
+        "Plan of action with milestones and owners",
+        "Update to stakeholders on planned responses"
+      ],
       "reviewed": false
     },
     "ID.RA-07": {
@@ -520,6 +740,11 @@
         "Require approval from a named person before significant changes go ahead.",
         "Keep a list of approved exceptions to security rules, each with an owner, the risk, and a review or end date.",
         "Review the exception list periodically and close or renew each entry."
+      ],
+      "evidence": [
+        "Change request with approval and rollback plan",
+        "Exception record with its related risk",
+        "Review of accepted risks and their planned actions"
       ],
       "reviewed": false
     },
@@ -533,6 +758,11 @@
         "Define steps for confirming a report, assessing its impact, responding, and informing the reporter.",
         "Follow the information sharing terms in supplier contracts when exchanging vulnerability information."
       ],
+      "evidence": [
+        "Procedure for receiving and handling vulnerability reports",
+        "Contact point for disclosures",
+        "Record of a disclosure that was handled"
+      ],
       "reviewed": false
     },
     "ID.RA-09": {
@@ -543,6 +773,11 @@
         "Buy hardware and software only from the manufacturer or its authorized resellers.",
         "Download software only from official sources, and verify digital signatures or checksums (codes that confirm a file is unaltered) where they are provided.",
         "Inspect critical hardware on arrival for signs of tampering or counterfeiting."
+      ],
+      "evidence": [
+        "Purchasing checklist with authenticity checks",
+        "Signature or hash verification record",
+        "Record of buying from an authorized source"
       ],
       "reviewed": false
     },
@@ -555,6 +790,11 @@
         "Assess each critical supplier against your business and security requirements before signing, including how they manage their own suppliers.",
         "Document the result and any conditions for approval, and keep it with the contract file."
       ],
+      "evidence": [
+        "Assessment of a critical supplier made before purchase",
+        "Requirements the supplier was assessed against",
+        "Decision record that used the assessment"
+      ],
       "reviewed": false
     },
     "ID.IM-01": {
@@ -565,6 +805,11 @@
         "Complete a self-assessment of your cybersecurity program, such as this one, at a frequency you define.",
         "Consider an independent assessment of your most critical services.",
         "Record each finding as an improvement item with an owner and a priority."
+      ],
+      "evidence": [
+        "Self-assessment or audit report",
+        "List of improvements with owners",
+        "Results of automated checks against your chosen requirements"
       ],
       "reviewed": false
     },
@@ -578,6 +823,11 @@
         "Consider a penetration test of your highest-risk systems, with leadership approval.",
         "Record the improvements identified and assign an owner to each."
       ],
+      "evidence": [
+        "Exercise or test report",
+        "Penetration test summary",
+        "Improvement actions from exercises"
+      ],
       "reviewed": false
     },
     "ID.IM-03": {
@@ -590,6 +840,11 @@
         "Review your security policies and procedures on a schedule you define, for example once a year, to incorporate lessons learned.",
         "Track a few operational measures over time, such as time to apply updates, to spot trends."
       ],
+      "evidence": [
+        "Lessons-learned notes",
+        "Record of the latest procedure review",
+        "Operational security metrics over time"
+      ],
       "reviewed": false
     },
     "ID.IM-04": {
@@ -601,6 +856,11 @@
         "Create business continuity and disaster recovery plans for your critical services, and a plan for managing vulnerabilities.",
         "Share each plan, and each update, with everyone who has a role in it.",
         "Set a review date for each plan, and update it after exercises, incidents, or major changes."
+      ],
+      "evidence": [
+        "Incident response, continuity, and recovery plans",
+        "Vulnerability management plan",
+        "Revision history and distribution list for the plans"
       ],
       "reviewed": false
     }

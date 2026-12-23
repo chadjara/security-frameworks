@@ -7,6 +7,7 @@ from typing import Any
 
 from common import (
     SCHEMA_VERSION,
+    assessment_objects,
     clean_text,
     convert_param,
     first_part,
@@ -225,6 +226,8 @@ def build_sp80053(catalog: dict, profiles: dict[str, dict], source: dict, profil
             "statement": statement_items(first_part(control, "statement")),
             "discussion": clean_text(guidance.get("prose")) if guidance else None,
             "objectives": statement_items(objective, child_name="assessment-objective"),
+            "evidenceExamples": assessment_objects(control, "EXAMINE"),
+            "interviewExamples": assessment_objects(control, "INTERVIEW"),
             "parameters": [convert_param(p) for p in control.get("params", []) or []],
             "baselines": membership.get(cid, []),
             "implementationLevels": [p["value"] for p in control.get("props", []) if p.get("name") == "implementation-level"],
@@ -291,7 +294,10 @@ def _171_objective_label(label: str | None) -> str | None:
 
 def _171_objectives(req: dict) -> list[dict]:
     """SP 800-171A objectives are flat sibling parts (one per determination statement).
-    'assessment-objective_DS-A.03.01.01.b.02' is labeled 'b[02]'."""
+    'assessment-objective_DS-A.03.01.01.b.02' is labeled 'b[02]', and the deeper
+    '…a.03.06' + '.01' forms keep every level ('a.03[06]') so labels stay unique within a
+    requirement: the app stores checklist progress under them. Sorted, because the catalog lists
+    some of them out of order."""
     out = []
     for part in parts(req, "assessment-objective"):
         text = clean_text(part.get("prose"))
@@ -303,9 +309,9 @@ def _171_objectives(req: dict) -> list[dict]:
         if ident.startswith(rid):
             tail = ident[len(rid):].lstrip(".").split(".")
             if tail and tail[0]:
-                item["label"] = tail[0] + (f"[{tail[1]}]" if len(tail) > 1 else "")
-        out.append(item)
-    return out
+                item["label"] = ".".join(tail[:-1]) + f"[{tail[-1]}]" if len(tail) > 1 else tail[0]
+        out.append((ident, item))
+    return [item for _, item in sorted(out, key=lambda pair: pair[0])]
 
 
 def sp800171_source_controls(catalog: dict) -> dict[str, list[str]]:
@@ -358,6 +364,8 @@ def build_sp800171(catalog: dict, source: dict, content_version: str) -> dict:
                 "statement": statement_items(first_part(req, "statement"), label_fn=_171_item_label),
                 "discussion": clean_text(guidance.get("prose")) if guidance else None,
                 "objectives": _171_objectives(req),
+                "evidenceExamples": assessment_objects(req, "EXAMINE"),
+                "interviewExamples": assessment_objects(req, "INTERVIEW"),
                 "parameters": [convert_param(p) for p in req.get("params", []) or []],
                 "references": nist_references(req, resources),
                 "sourceUrl": CPRT_ELEMENT_URL.format(doc="SP_800_171_3_0_0", element=rid),

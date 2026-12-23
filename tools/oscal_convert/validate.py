@@ -117,6 +117,11 @@ def validate_framework(fw: dict) -> tuple[list[str], list[str]]:
                     errors.append(f"{fid}: {rid} parameter {p['id']} aggregates unknown {agg}")
         if not r.get("sourceUrl", "").startswith("https://csrc.nist.gov/"):
             errors.append(f"{fid}: {rid} sourceUrl is not a csrc.nist.gov URL")
+        # Checklist progress is stored under these labels, so they must not collide.
+        for key in ("objectives", "examples"):
+            labels = [it["label"] for it in iter_items(r.get(key, [])) if it.get("label")]
+            if len(labels) != len(set(labels)):
+                errors.append(f"{fid}: {rid} has duplicate {key} labels")
         ed = r.get("editorial")
         if ed:
             for k in ("question", "whyItMatters", "doneLooksLike", "nextSteps"):

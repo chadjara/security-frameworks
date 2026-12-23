@@ -75,6 +75,9 @@ public enum ContentValidator {
                 }
             }
             if !r.sourceUrl.hasPrefix("https://csrc.nist.gov/") { error("\(r.id) source URL is not on csrc.nist.gov") }
+            // Checklist progress is stored under these IDs, so they must not collide.
+            let checklistIDs = r.checklist().all.map(\.id)
+            if Set(checklistIDs).count != checklistIDs.count { error("\(r.id) has duplicate checklist labels") }
             if let e = r.editorial,
                e.question.isEmpty || e.whyItMatters.isEmpty || e.doneLooksLike.isEmpty || e.nextSteps.isEmpty {
                 error("\(r.id) has incomplete editorial content")

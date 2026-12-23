@@ -473,6 +473,13 @@
       "minLength": 1
      }
     },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
     "reviewed": {
      "type": "boolean"
     }
@@ -536,6 +543,20 @@
      "type": "array",
      "items": {
       "$ref": "#/$defs/item"
+     }
+    },
+    "evidenceExamples": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "interviewExamples": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
      }
     },
     "parameters": {

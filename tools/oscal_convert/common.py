@@ -134,6 +134,30 @@ def iter_items(items: Iterable[dict]) -> Iterable[dict]:
         yield from iter_items(it.get("items", []))
 
 
+# ----------------------------------------------------------------------------- assessment methods
+
+# NIST's catch-all entry. It tells an assessor to keep looking; it is not something to collect.
+OBJECT_BOILERPLATE = {"other relevant documents or records"}
+
+
+def assessment_objects(control: dict, method: str) -> list[str]:
+    """What an assessor looks at (EXAMINE) or who they talk to (INTERVIEW), from SP 800-53A and
+    SP 800-171A. OSCAL stores each list as one string with a blank line between entries."""
+    out: list[str] = []
+    seen = set()
+    for part in parts(control, "assessment-method"):
+        if (prop(part, "method") or "").upper() != method:
+            continue
+        for objects in parts(part, "assessment-objects"):
+            for entry in (clean_text(objects.get("prose")) or "").split("\n\n"):
+                entry = entry.strip(" ;[]")
+                key = entry.lower()
+                if entry and key not in OBJECT_BOILERPLATE and key not in seen:
+                    seen.add(key)
+                    out.append(entry)
+    return out
+
+
 # ----------------------------------------------------------------------------- parameters
 
 SELECT_PLACEHOLDER_LABELS = {"SELECTED PARAMETER VALUES"}

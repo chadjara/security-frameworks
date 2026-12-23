@@ -1,6 +1,6 @@
 # Editorial guide: plain-language requirement content
 
-Each requirement can carry an editorial overlay, written for this app, with four fields. The overlay
+Each requirement can carry an editorial overlay, written for this app, with the fields below. The overlay
 is shown before NIST's own text, which stays available under "NIST text" in the app.
 
 | Field | Purpose | Shape |
@@ -8,7 +8,8 @@ is shown before NIST's own text, which stays available under "NIST text" in the 
 | `question` | Asks what the organization does today, in plain language. | One sentence ending in `?`, about 12–30 words. |
 | `whyItMatters` | The concrete risk or benefit. | 1–3 sentences. |
 | `doneLooksLike` | Observable evidence that the requirement is met. | 1–3 sentences. |
-| `nextSteps` | What to do when the answer is not "Implemented". | 2–4 short imperative steps. |
+| `nextSteps` | What to do when the answer is not "Implemented". | 2–4 short imperative steps. Users check these off, and progress is stored by position: after release, add new steps at the end and do not reorder. |
+| `evidence` | Things that could show the outcome is in place. CSF only: NIST publishes its own lists for SP 800-53 and SP 800-171. | 2–4 short names, no final period. |
 | `reviewed` | `false` until a qualified reviewer approves the entry. | Boolean. |
 
 ## Audience

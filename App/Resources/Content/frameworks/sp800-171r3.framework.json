@@ -356,6 +356,14 @@
    "discussion": "This requirement focuses on account management for systems and applications. The definition and enforcement of access authorizations other than those determined by account type (e.g., privileged access, non-privileged access) are addressed in 03.01.02. System account types include individual, group, temporary, system, guest, anonymous, emergency, developer, and service. Users who require administrative privileges on system accounts receive additional scrutiny by personnel responsible for approving such accounts and privileged access. Types of accounts that organizations may prohibit due to increased risk include group, emergency, guest, anonymous, and temporary. Organizations may choose to define access privileges or other attributes by account, type of account, or a combination of both. Other attributes required for authorizing access include restrictions on the time of day, day of the week, and point of origin. When defining other system account attributes, organizations consider system requirements (e.g., system upgrades, scheduled maintenance) and mission and business requirements (e.g., time zone differences, remote access to facilitate travel requirements). Users who pose a significant security risk include individuals for whom reliable evidence indicates either the intention to use authorized access to the system to cause harm or that adversaries will cause harm through them. Close coordination among mission and business owners, system administrators, human resource managers, and legal staff is essential when disabling system accounts for high-risk individuals. Time periods for the notification of organizational personnel or roles may vary. Inactivity logout is behavior- or policy-based and requires users to take physical action to log out when they are expecting inactivity longer than the defined period. Automatic enforcement of inactivity logout is addressed by 03.01.10.",
    "objectives": [
     {
+     "text": "system account types allowed are defined.",
+     "label": "a[01]"
+    },
+    {
+     "text": "system account types prohibited are defined.",
+     "label": "a[02]"
+    },
+    {
      "text": "system accounts are created in accordance with organizational policy, procedures, prerequisites, and criteria.",
      "label": "b[01]"
     },
@@ -374,14 +382,6 @@
     {
      "text": "system accounts are removed in accordance with organizational policy, procedures, prerequisites, and criteria.",
      "label": "b[05]"
-    },
-    {
-     "text": "system account types allowed are defined.",
-     "label": "a[01]"
-    },
-    {
-     "text": "system account types prohibited are defined.",
-     "label": "a[02]"
     },
     {
      "text": "authorized users of the system are specified.",
@@ -424,6 +424,10 @@
      "label": "f[04]"
     },
     {
+     "text": "system accounts are disabled when significant risks associated with individuals are discovered.",
+     "label": "f[05]"
+    },
+    {
      "text": "account managers and designated personnel or roles are notified within {{param:A.03.01.01.ODP.02}} when accounts are no longer required.",
      "label": "g[01]"
     },
@@ -436,13 +440,35 @@
      "label": "g[03]"
     },
     {
-     "text": "system accounts are disabled when significant risks associated with individuals are discovered.",
-     "label": "f[05]"
-    },
-    {
      "text": "users are required to log out of the system after {{param:A.03.01.01.ODP.05}} of expected inactivity or when the following circumstances occur: {{param:A.03.01.01.ODP.06}}.",
      "label": "h"
     }
+   ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "personnel termination or transfer policies and procedures",
+    "procedures for account management",
+    "list of active system accounts and the name of the individual associated with each account",
+    "system design documentation",
+    "list of conditions for group and role membership",
+    "system configuration settings",
+    "notifications of recent transfers, separations, or terminations of employees",
+    "list of recently disabled system accounts and the name of the individual associated with each account",
+    "list of user activities that pose significant organizational risks",
+    "access authorization records",
+    "account management compliance reviews",
+    "system monitoring and audit records",
+    "system security plan",
+    "system-generated list of accounts removed",
+    "system-generated list of emergency accounts disabled",
+    "system-generated list of disabled accounts",
+    "other relevant documents and records"
+   ],
+   "interviewExamples": [
+    "personnel with account management responsibilities",
+    "system administrators",
+    "personnel with information security responsibilities",
+    "system developers"
    ],
    "parameters": [
     {
@@ -579,6 +605,21 @@
      "label": "02"
     }
    ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "procedures for access enforcement",
+    "system design documentation",
+    "system configuration settings",
+    "list of approved authorizations (i.e., user privileges)",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with access enforcement responsibilities",
+    "system administrators",
+    "personnel with information security responsibilities",
+    "system developers"
+   ],
    "references": [
     {
      "title": "IR 7874",
@@ -670,6 +711,23 @@
      "label": "02"
     }
    ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "information flow control policies",
+    "procedures for information flow enforcement",
+    "security architecture and design documentation",
+    "system configuration settings",
+    "system baseline configuration",
+    "system audit records",
+    "list of information flow authorizations",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "system administrators",
+    "personnel with security architecture responsibilities",
+    "personnel with information security responsibilities",
+    "system developers"
+   ],
    "references": [
     {
      "title": "SP 800-160-1",
@@ -725,6 +783,20 @@
      "text": "system access authorizations to support separation of duties are defined.",
      "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "procedures for the separation of duties and the division of responsibilities",
+    "system configuration settings",
+    "system audit records",
+    "system access authorizations",
+    "list of divisions of responsibility and separation of duties",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for defining the separation of duties and the division of responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "references": [
     {
@@ -798,6 +870,25 @@
      "label": "d"
     }
    ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "procedures for least privilege",
+    "list of assigned access authorizations (i.e., privileges)",
+    "system configuration settings",
+    "system audit records",
+    "list of security functions (implemented in hardware, software, and firmware)",
+    "security-relevant information for which access must be explicitly authorized",
+    "list of system-generated roles or classes of users and assigned privileges",
+    "validation reviews of privileges assigned to roles or classes of users",
+    "records of privilege removals or reassignments for roles or classes of users",
+    "system security plan",
+    "system design documentation"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for defining least privileges",
+    "personnel with information security responsibilities",
+    "system administrators"
+   ],
    "parameters": [
     {
      "id": "A.03.01.05.ODP.01",
@@ -863,6 +954,21 @@
      "label": "b"
     }
    ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "procedures for least privilege",
+    "list of system-generated privileged accounts",
+    "list of system administration personnel",
+    "system audit records",
+    "system configuration settings",
+    "system security plan",
+    "list of system-generated security functions or security-relevant information assigned to system accounts or roles"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for defining least privileges",
+    "personnel with information security responsibilities",
+    "system administrators"
+   ],
    "parameters": [
     {
      "id": "A.03.01.06.ODP.01",
@@ -906,13 +1012,29 @@
    "discussion": "Privileged functions include establishing system accounts, performing system integrity checks, conducting patching operations, changing system configuration settings, or administering cryptographic key management activities. Non-privileged users do not possess the authorizations to execute privileged functions. Bypassing intrusion detection and prevention mechanisms or malicious code protection mechanisms are examples of privileged functions that require protection from non-privileged users. This requirement represents a condition achieved by the definition of authorized privileges in 03.01.01 and privilege enforcement in 03.01.02. The misuse of privileged functions — whether intentionally or unintentionally by authorized users or by unauthorized external entities that have compromised system accounts — is a serious and ongoing concern that can have significant adverse impacts on organizations. Logging the use of privileged functions is one way to detect such misuse and mitigate risks from advanced persistent threats and insider threats.",
    "objectives": [
     {
-     "text": "the execution of privileged functions is logged.",
-     "label": "b"
-    },
-    {
      "text": "non-privileged users are prevented from executing privileged functions.",
      "label": "a"
+    },
+    {
+     "text": "the execution of privileged functions is logged.",
+     "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "procedures for least privilege",
+    "system design documentation",
+    "system configuration settings",
+    "system audit records",
+    "list of audited events",
+    "list of privileged functions to be audited and associated user account assignments",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for reviewing least privileges",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.01.07",
    "editorial": {
@@ -954,6 +1076,19 @@
      "text": "{{param:A.03.01.08.ODP.03}} when the maximum number of unsuccessful attempts is exceeded.",
      "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "procedures for unsuccessful logon attempts",
+    "system design documentation",
+    "system audit records",
+    "system configuration settings",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -1032,6 +1167,23 @@
      "text": "a system use notification message with privacy and security notices consistent with applicable CUI rules is displayed before granting access to the system."
     }
    ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "privacy and security policies, procedures for system use notification",
+    "documented approval of system use notification messages",
+    "system audit records",
+    "user acknowledgements of system use notification messages",
+    "system design documentation",
+    "system configuration settings",
+    "system use notification messages",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with information security responsibilities",
+    "legal counsel",
+    "system developers",
+    "system administrators"
+   ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.01.09",
    "editorial": {
     "question": "Do people see a notice covering security and privacy before they sign in to systems that handle CUI?",
@@ -1073,13 +1225,26 @@
      "label": "a"
     },
     {
-     "text": "information previously visible on the display is concealed via device lock with a publicly viewable image.",
-     "label": "c"
-    },
-    {
      "text": "the device lock is retained until the user reestablishes access using established identification and authentication procedures.",
      "label": "b"
+    },
+    {
+     "text": "information previously visible on the display is concealed via device lock with a publicly viewable image.",
+     "label": "c"
     }
+   ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "procedures for session lock and identification and authentication",
+    "system design documentation",
+    "system configuration settings",
+    "display screen with session lock activated",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -1130,6 +1295,20 @@
     {
      "text": "a user session is terminated automatically after {{param:A.03.01.11.ODP.01}}."
     }
+   ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "procedures for session termination",
+    "system design documentation",
+    "system configuration settings",
+    "list of conditions or trigger events requiring session disconnect",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -1216,6 +1395,25 @@
      "text": "remote access to security-relevant information is authorized.",
      "label": "d[2]"
     }
+   ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "procedures for remote system access",
+    "remote system access configuration and connection requirements",
+    "configuration management plan",
+    "system configuration settings",
+    "remote access authorizations",
+    "system audit records",
+    "system design documentation",
+    "procedures for remote access to the system",
+    "system monitoring records",
+    "list of managed network access control points",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for managing remote access connections",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "references": [
     {
@@ -1317,6 +1515,23 @@
      "label": "d[02]"
     }
    ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "procedures for wireless system access",
+    "wireless system access configuration and connection requirements",
+    "configuration management plan",
+    "system configuration settings",
+    "wireless access authorizations",
+    "system audit records",
+    "system design documentation",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for managing wireless access connections",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
+   ],
    "references": [
     {
      "title": "SP 800-124",
@@ -1389,6 +1604,23 @@
      "label": "c"
     }
    ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "procedures for mobile device access control",
+    "system design documentation",
+    "configuration management plan",
+    "system configuration settings",
+    "authorizations for mobile device connections to organizational systems",
+    "system audit records",
+    "encryption mechanisms and associated configuration documentation",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with access control responsibilities for mobile devices",
+    "personnel using mobile devices to access organizational systems",
+    "personnel with information security responsibilities",
+    "system administrators"
+   ],
    "references": [
     {
      "title": "SP 800-114",
@@ -1455,25 +1687,39 @@
    "discussion": "External systems are systems that are used by but are not part of the organization. These systems include personally owned systems, system components, or devices; privately owned computing and communication devices in commercial or public facilities; systems owned or controlled by nonfederal organizations; and systems managed by contractors. Organizations have the option to prohibit the use of any type of external system or specified types of external systems (e.g., prohibit the use of external systems that are not organizationally owned). Terms and conditions are consistent with the trust relationships established with the entities that own, operate, or maintain external systems and include descriptions of shared responsibilities. Authorized individuals include organizational personnel, contractors, or other individuals with authorized access to the organizational system and over whom organizations have the authority to impose specific rules of behavior regarding system access. Restrictions that organizations impose on authorized individuals may vary depending on the trust relationships between organizations. Organizations need assurance that external systems satisfy the necessary security requirements so as not to compromise, damage, or harm the system. This requirement is related to 03.16.03.",
    "objectives": [
     {
-     "text": "the following security requirements to be satisfied on external systems prior to allowing the use of or access to those systems by authorized individuals are established: {{param:A.03.01.20.ODP.01}}.",
-     "label": "b"
-    },
-    {
      "text": "the use of external systems is prohibited unless the systems are specifically authorized.",
      "label": "a"
+    },
+    {
+     "text": "the following security requirements to be satisfied on external systems prior to allowing the use of or access to those systems by authorized individuals are established: {{param:A.03.01.20.ODP.01}}.",
+     "label": "b"
     },
     {
      "text": "authorized individuals are permitted to use external systems to access the organizational system or to process, store, or transmit CUI only after verifying that the security requirements on the external systems as specified in the organization’s system security plans have been satisfied.",
      "label": "c[01]"
     },
     {
-     "text": "the use of organization-controlled portable storage devices by authorized individuals on external systems is restricted.",
-     "label": "d"
-    },
-    {
      "text": "authorized individuals are permitted to use external systems to access the organizational system or to process, store, or transmit CUI only after retaining approved system connection or processing agreements with the organizational entity hosting the external systems.",
      "label": "c[02]"
+    },
+    {
+     "text": "the use of organization-controlled portable storage devices by authorized individuals on external systems is restricted.",
+     "label": "d"
     }
+   ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "procedures for the use of external systems",
+    "terms and conditions for the use of external systems",
+    "external systems security requirements",
+    "list of types of applications accessible from external systems",
+    "system configuration settings",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for defining terms, conditions, and security requirements for the use of external systems",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -1579,11 +1825,11 @@
    "objectives": [
     {
      "text": "security literacy training is provided to system users as part of initial training for new users.",
-     "label": "a[01]"
+     "label": "a.01[01]"
     },
     {
      "text": "security literacy training is provided to system users {{param:A.03.02.01.ODP.01}} after initial training.",
-     "label": "a[01]"
+     "label": "a.01[02]"
     },
     {
      "text": "security literacy training is provided to system users when required by system changes or following {{param:A.03.02.01.ODP.02}}.",
@@ -1591,27 +1837,27 @@
     },
     {
      "text": "security literacy training is provided to system users on recognizing indicators of insider threat.",
-     "label": "a[03]"
+     "label": "a.03[01]"
     },
     {
      "text": "security literacy training is provided to system users on reporting indicators of insider threat.",
-     "label": "a[03]"
+     "label": "a.03[02]"
     },
     {
      "text": "security literacy training is provided to system users on recognizing indicators of social engineering.",
-     "label": "a[03]"
+     "label": "a.03[03]"
     },
     {
      "text": "security literacy training is provided to system users on reporting indicators of social engineering.",
-     "label": "a[03]"
+     "label": "a.03[04]"
     },
     {
      "text": "security literacy training is provided to system users on recognizing indicators of social mining.",
-     "label": "a[03]"
+     "label": "a.03[05]"
     },
     {
      "text": "security literacy training is provided to system users on reporting indicators of social mining.",
-     "label": "a[03]"
+     "label": "a.03[06]"
     },
     {
      "text": "security literacy training content is updated {{param:A.03.02.01.ODP.03}}.",
@@ -1621,6 +1867,20 @@
      "text": "security literacy training content is updated following {{param:A.03.02.01.ODP.04}}.",
      "label": "b[02]"
     }
+   ],
+   "evidenceExamples": [
+    "security literacy training and awareness policy and procedures",
+    "procedures for security literacy training and awareness implementation",
+    "codes of federal regulations",
+    "security literacy and awareness training curriculum",
+    "security literacy and awareness training materials",
+    "training records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for security literacy training and awareness",
+    "personnel comprising the general system user community",
+    "personnel with information security responsibilities"
    ],
    "parameters": [
     {
@@ -1707,15 +1967,15 @@
    "objectives": [
     {
      "text": "role-based security training is provided to organizational personnel before authorizing access to the system or CUI.",
-     "label": "a[01]"
+     "label": "a.01[01]"
     },
     {
      "text": "role-based security training is provided to organizational personnel before performing assigned duties.",
-     "label": "a[01]"
+     "label": "a.01[02]"
     },
     {
      "text": "role-based security training is provided to organizational personnel {{param:A.03.02.02.ODP.01}} after initial training.",
-     "label": "a[01]"
+     "label": "a.01[03]"
     },
     {
      "text": "role-based security training is provided to organizational personnel when required by system changes or following {{param:A.03.02.02.ODP.02}}.",
@@ -1729,6 +1989,19 @@
      "text": "role-based security training content is updated following {{param:A.03.02.02.ODP.04}}.",
      "label": "b[02]"
     }
+   ],
+   "evidenceExamples": [
+    "security awareness and training policy and procedures",
+    "procedures for security training implementation",
+    "codes of federal regulations",
+    "security training curriculum",
+    "security training materials",
+    "training records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for role-based security training",
+    "personnel with assigned system security roles and responsibilities"
    ],
    "parameters": [
     {
@@ -1815,6 +2088,20 @@
      "text": "the event types selected for logging are updated {{param:A.03.03.01.ODP.02}}.",
      "label": "b[02]"
     }
+   ],
+   "evidenceExamples": [
+    "audit and accountability policy and procedures",
+    "procedures for auditable events",
+    "system design documentation",
+    "system configuration settings",
+    "system audit records",
+    "system auditable events",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with audit and accountability responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -1925,6 +2212,22 @@
      "label": "b"
     }
    ],
+   "evidenceExamples": [
+    "audit and accountability policy and procedures",
+    "procedures for the content of audit records",
+    "list of organization-defined auditable events",
+    "system design documentation",
+    "system configuration settings",
+    "system audit records",
+    "system incident reports",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with audit and accountability responsibilities",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
+   ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.03.02",
    "editorial": {
     "question": "Do your audit records show what happened, when and where it happened, its source and outcome, and who or what was involved?",
@@ -1965,6 +2268,25 @@
      "text": "audit records are retained for a time period consistent with the records retention policy.",
      "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "audit and accountability policy and procedures",
+    "procedures for audit record generation",
+    "system design documentation",
+    "list of auditable events",
+    "system audit records",
+    "audit record retention policy and procedures",
+    "organization-defined retention period for audit records",
+    "audit record archives",
+    "system configuration settings",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with audit record generation responsibilities",
+    "personnel with audit record retention responsibilities",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "references": [
     {
@@ -2013,6 +2335,21 @@
      "text": "the following additional actions are taken: {{param:A.03.03.04.ODP.02}}.",
      "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "audit and accountability policy and procedures",
+    "procedures for responding to audit processing failures",
+    "system design documentation",
+    "system configuration settings",
+    "list of personnel to be notified in case of an audit processing failure",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with audit and accountability responsibilities",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -2083,6 +2420,20 @@
      "text": "audit records across different repositories are correlated to gain organization-wide situational awareness.",
      "label": "c[02]"
     }
+   ],
+   "evidenceExamples": [
+    "audit and accountability policy and procedures",
+    "procedures for audit record review, analysis, and reporting",
+    "reports of audit record findings",
+    "records of actions taken in response to reviews and analyses of audit records",
+    "system design documentation",
+    "system audit records across different repositories",
+    "system security plan",
+    "system configuration settings"
+   ],
+   "interviewExamples": [
+    "personnel with audit record review, analysis, and reporting responsibilities",
+    "personnel with information security responsibilities"
    ],
    "parameters": [
     {
@@ -2161,6 +2512,19 @@
      "label": "b[02]"
     }
    ],
+   "evidenceExamples": [
+    "audit and accountability policy and procedures",
+    "procedures for audit record reduction and report generation",
+    "audit record reduction, review, analysis, and reporting tools",
+    "system audit records",
+    "system design documentation",
+    "system configuration settings",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with audit record reduction and report generation responsibilities",
+    "personnel with information security responsibilities"
+   ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.03.06",
    "editorial": {
     "question": "Can you filter, summarize, and report on audit records to support reviews and investigations, without altering the original records or their time order?",
@@ -2198,13 +2562,26 @@
      "label": "a"
     },
     {
-     "text": "time stamps are recorded for audit records that use Coordinated Universal Time (UTC), have a fixed local time offset from UTC, or include the local time offset as part of the time stamp.",
-     "label": "b[02]"
-    },
-    {
      "text": "time stamps are recorded for audit records that meet {{param:A.03.03.07.ODP.01}}.",
      "label": "b[01]"
+    },
+    {
+     "text": "time stamps are recorded for audit records that use Coordinated Universal Time (UTC), have a fixed local time offset from UTC, or include the local time offset as part of the time stamp.",
+     "label": "b[02]"
     }
+   ],
+   "evidenceExamples": [
+    "audit and accountability policy and procedures",
+    "procedures for timestamp generation",
+    "system design documentation",
+    "system configuration settings",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -2248,17 +2625,36 @@
    "discussion": "Audit information includes the information needed to successfully audit system activity, such as audit records, audit log settings, audit reports, and personally identifiable information. Audit logging tools are programs and devices used to conduct audit and logging activities. The protection of audit information focuses on technical protection and limits the ability to access and execute audit logging tools to authorized individuals. The physical protection of audit information is addressed by media and physical protection requirements. Individuals or roles with privileged access to a system and who are also the subject of an audit by that system may affect the reliability of the audit information by inhibiting audit activities or modifying audit records. Requiring privileged access to be further defined between audit-related privileges and other privileges limits the number of users or roles with audit-related privileges.",
    "objectives": [
     {
-     "text": "access to management of audit logging functionality is authorized to only a subset of privileged users or roles.",
-     "label": "b"
-    },
-    {
      "text": "audit information is protected from unauthorized access, modification, and deletion.",
      "label": "a[01]"
     },
     {
      "text": "audit logging tools are protected from unauthorized access, modification, and deletion.",
      "label": "a[02]"
+    },
+    {
+     "text": "access to management of audit logging functionality is authorized to only a subset of privileged users or roles.",
+     "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "audit and accountability policy and procedures",
+    "access control policy and procedures",
+    "procedures for the protection of audit information",
+    "system configuration settings",
+    "system audit records",
+    "audit tools",
+    "system-generated list of privileged users with access to the management of audit functionality",
+    "access authorizations",
+    "access control list",
+    "system design documentation",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with audit and accountability responsibilities",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.03.08",
    "editorial": {
@@ -2301,6 +2697,10 @@
      "label": "a[02]"
     },
     {
+     "text": "the baseline configuration of the system is reviewed {{param:A.03.04.01.ODP.01}}.",
+     "label": "b[01]"
+    },
+    {
      "text": "the baseline configuration of the system is updated {{param:A.03.04.01.ODP.01}}.",
      "label": "b[02]"
     },
@@ -2311,11 +2711,24 @@
     {
      "text": "the baseline configuration of the system is updated when system components are installed or modified.",
      "label": "b[04]"
-    },
-    {
-     "text": "the baseline configuration of the system is reviewed {{param:A.03.04.01.ODP.01}}.",
-     "label": "b[01]"
     }
+   ],
+   "evidenceExamples": [
+    "configuration management policy and procedures",
+    "procedures for the baseline system configuration",
+    "configuration management plan",
+    "enterprise architecture",
+    "system design documentation",
+    "system architecture",
+    "system configuration settings",
+    "system component inventory",
+    "change control records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with configuration management responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -2382,17 +2795,36 @@
      "label": "a[01]"
     },
     {
+     "text": "the following configuration settings for the system are implemented: {{param:A.03.04.02.ODP.01}}.",
+     "label": "a[02]"
+    },
+    {
      "text": "any deviations from established configuration settings are identified and documented.",
      "label": "b[01]"
     },
     {
      "text": "any deviations from established configuration settings are approved.",
      "label": "b[02]"
-    },
-    {
-     "text": "the following configuration settings for the system are implemented: {{param:A.03.04.02.ODP.01}}.",
-     "label": "a[02]"
     }
+   ],
+   "evidenceExamples": [
+    "configuration management policy and procedures",
+    "procedures for system configuration settings",
+    "configuration management plan",
+    "system design documentation",
+    "system configuration settings",
+    "common secure configuration checklists",
+    "system component inventory",
+    "evidence supporting approved deviations from established configuration settings",
+    "change control records",
+    "system data processing and retention permissions",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with security configuration management responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -2471,21 +2903,39 @@
      "label": "b[02]"
     },
     {
-     "text": "activities associated with configuration-controlled changes to the system are monitored.",
-     "label": "d[01]"
-    },
-    {
-     "text": "activities associated with configuration-controlled changes to the system are reviewed.",
-     "label": "d[02]"
-    },
-    {
      "text": "approved configuration-controlled changes to the system are implemented.",
      "label": "c[01]"
     },
     {
      "text": "approved configuration-controlled changes to the system are documented.",
      "label": "c[02]"
+    },
+    {
+     "text": "activities associated with configuration-controlled changes to the system are monitored.",
+     "label": "d[01]"
+    },
+    {
+     "text": "activities associated with configuration-controlled changes to the system are reviewed.",
+     "label": "d[02]"
     }
+   ],
+   "evidenceExamples": [
+    "configuration management policy and procedures",
+    "procedures for system configuration change control",
+    "configuration management plan",
+    "system architecture",
+    "configuration settings",
+    "change control records",
+    "system audit records",
+    "change control audit and review reports",
+    "agenda, minutes, and documentation from configuration change control oversight meetings",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with configuration change control responsibilities",
+    "personnel with information security responsibilities",
+    "members of change control board or similar",
+    "system administrators"
    ],
    "references": [
     {
@@ -2531,13 +2981,31 @@
    "discussion": "Organizational personnel with security responsibilities conduct impact analyses that include reviewing system security plans, policies, and procedures to understand security requirements; reviewing system design documentation and operational procedures to understand how system changes might affect the security state of the system; reviewing the impacts of system changes on supply chain partners with stakeholders; and determining how potential changes to a system create new risks and the ability to mitigate those risks. Impact analyses also include risk assessments to understand the impacts of changes and determine whether additional security requirements are needed. Changes to the system may affect the safeguards and countermeasures previously implemented. This requirement is related to 03.04.03. Not all changes to the system are configuration controlled.",
    "objectives": [
     {
-     "text": "the security requirements for the system continue to be satisfied after the system changes have been implemented.",
-     "label": "b"
-    },
-    {
      "text": "changes to the system are analyzed to determine potential security impacts prior to change implementation.",
      "label": "a"
+    },
+    {
+     "text": "the security requirements for the system continue to be satisfied after the system changes have been implemented.",
+     "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "configuration management policy and procedures",
+    "procedures for security impact analyses for system changes",
+    "configuration management plan",
+    "security impact analysis documentation",
+    "system design documentation",
+    "analysis tools and outputs",
+    "change control records",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with security impact analysis responsibilities",
+    "personnel with information security responsibilities",
+    "members of change control board",
+    "system developers",
+    "system administrators"
    ],
    "references": [
     {
@@ -2598,6 +3066,26 @@
      "label": "06"
     }
    ],
+   "evidenceExamples": [
+    "configuration management policy and procedures",
+    "procedures for access restrictions for system changes",
+    "configuration management plan",
+    "system design documentation",
+    "system architecture",
+    "system configuration settings",
+    "logical access approvals",
+    "physical access approvals",
+    "access credentials",
+    "change control records",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with logical access control responsibilities",
+    "personnel with physical access control responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
+   ],
    "references": [
     {
      "title": "FIPS 140-3",
@@ -2654,6 +3142,10 @@
    "discussion": "Systems can provide a variety of functions and services. Some functions and services that are routinely provided by default may not be necessary to support essential organizational missions, functions, or operations. It may be convenient to provide multiple services from single system components. However, doing so increases risk over limiting the services provided by any one component. Where feasible, organizations limit functionality to a single function per component. Organizations review the functions and services provided by the system or system components to determine which functions and services are candidates for elimination. Organizations disable unused or unnecessary physical and logical ports and protocols to prevent the unauthorized connection of devices, the transfer of information, and tunneling. Organizations can employ network scanning tools, intrusion detection and prevention systems, and endpoint protection systems (e.g., firewalls and host-based intrusion detection systems) to identify and prevent the use of prohibited functions, ports, protocols, system connections, and services. Bluetooth, File Transfer Protocol (FTP), and peer-to-peer networking are examples of the types of protocols that organizations consider eliminating, restricting, or disabling.",
    "objectives": [
     {
+     "text": "the system is configured to provide only mission-essential capabilities.",
+     "label": "a"
+    },
+    {
      "text": "the use of the following functions is prohibited or restricted: {{param:A.03.04.06.ODP.01}}.",
      "label": "b[01]"
     },
@@ -2680,11 +3172,27 @@
     {
      "text": "unnecessary or nonsecure functions, ports, protocols, connections, and services are disabled or removed.",
      "label": "d"
-    },
-    {
-     "text": "the system is configured to provide only mission-essential capabilities.",
-     "label": "a"
     }
+   ],
+   "evidenceExamples": [
+    "configuration management policy and procedures",
+    "procedures for least functionality in the system",
+    "configuration management plan",
+    "system design documentation",
+    "system configuration settings",
+    "system component inventory",
+    "common secure configuration checklists",
+    "documented reviews of functions, ports, protocols, and services",
+    "change control records",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with configuration management responsibilities",
+    "personnel with responsibilities for reviewing functions, ports, protocols, and services",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -2790,6 +3298,25 @@
      "label": "c"
     }
    ],
+   "evidenceExamples": [
+    "configuration management policy and procedures",
+    "procedures for least functionality in the system",
+    "configuration management plan",
+    "system design documentation",
+    "system configuration settings",
+    "list of software programs authorized to execute on the system",
+    "system component inventory",
+    "records associated with the review and update of the list of authorized software programs",
+    "common secure configuration checklists",
+    "change control records",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for identifying software authorized to execute on the system",
+    "personnel with information security responsibilities",
+    "system administrators"
+   ],
    "parameters": [
     {
      "id": "A.03.04.08.ODP.01",
@@ -2870,6 +3397,24 @@
      "text": "the system component inventory is updated as part of system updates.",
      "label": "c[03]"
     }
+   ],
+   "evidenceExamples": [
+    "configuration management policy and procedures",
+    "procedures for system component inventory",
+    "configuration management plan",
+    "system design documentation",
+    "system component inventory",
+    "inventory reviews and update records",
+    "component installation records",
+    "change control records",
+    "component removal records",
+    "system change records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with component inventory management responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -2952,6 +3497,25 @@
      "label": "b[02]"
     }
    ],
+   "evidenceExamples": [
+    "configuration management policy and procedures",
+    "configuration management plan",
+    "procedures for identification and documentation of information location",
+    "system audit records",
+    "architecture documentation",
+    "system design documentation",
+    "list of users with system and system component access",
+    "change control records",
+    "system component inventory",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for managing information location and user access",
+    "personnel with responsibilities for operating, using, or maintaining the system",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
+   ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.04.11",
    "editorial": {
     "question": "Do you know and document where CUI is stored and processed, including which system components hold it, and record changes to those locations?",
@@ -2993,6 +3557,24 @@
      "text": "the following security requirements are applied to the system or system components when the individuals return from travel: {{param:A.03.04.12.ODP.02}}.",
      "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "configuration management policy and procedures",
+    "configuration management plan",
+    "procedures for the baseline configuration of the system",
+    "procedures for system component installations and upgrades",
+    "system component inventory",
+    "system component installations or upgrades and associated records",
+    "records of system baseline configuration reviews and updates",
+    "system configuration settings",
+    "system architecture",
+    "change control records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with configuration management responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -3070,6 +3652,23 @@
      "label": "b"
     }
    ],
+   "evidenceExamples": [
+    "identification and authentication policy and procedures",
+    "list of circumstances or situations requiring re-authentication",
+    "system design documentation",
+    "system configuration settings",
+    "system audit records",
+    "list of system accounts",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with identification and authentication responsibilities",
+    "personnel with system operations responsibilities",
+    "personnel with account management responsibilities",
+    "system developers",
+    "personnel with information security responsibilities",
+    "system administrators"
+   ],
    "parameters": [
     {
      "id": "A.03.05.01.ODP.01",
@@ -3113,13 +3712,28 @@
    "discussion": "Devices that require unique device-to-device identification and authentication are defined by type, device, or a combination of type and device. Organization-defined device types include devices that are not owned by the organization. Systems use shared known information (e.g., Media Access Control .MAC, Transmission Control Protocol/Internet Protocol .TCP/IP addresses) for device identification or organizational authentication solutions (e.g., Institute of Electrical and Electronics Engineers .IEEE 802.1x and Extensible Authentication Protocol .EAP, RADIUS server with EAP-Transport Layer Security .TLS authentication, Kerberos) to identify and authenticate devices on local and wide area networks. Public Key Infrastructure (PKI) and certificate revocation checking for the certificates exchanged can be included as part of device authentication.",
    "objectives": [
     {
-     "text": "{{param:A.03.05.02.ODP.01}} are authenticated before establishing a system connection.",
-     "label": "02"
-    },
-    {
      "text": "{{param:A.03.05.02.ODP.01}} are uniquely identified before establishing a system connection.",
      "label": "01"
+    },
+    {
+     "text": "{{param:A.03.05.02.ODP.01}} are authenticated before establishing a system connection.",
+     "label": "02"
     }
+   ],
+   "evidenceExamples": [
+    "identification and authentication policy and procedures",
+    "procedures for device identification and authentication",
+    "system design documentation",
+    "list of devices requiring unique identification and authentication",
+    "device connection reports",
+    "system configuration settings",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for device identification and authentication",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -3172,6 +3786,21 @@
      "label": "02"
     }
    ],
+   "evidenceExamples": [
+    "identification and authentication policy and procedures",
+    "system design documentation",
+    "list of system accounts",
+    "system configuration settings",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with system operations responsibilities",
+    "personnel with account management responsibilities",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
+   ],
    "references": [
     {
      "title": "SP 800-63-3",
@@ -3213,6 +3842,21 @@
      "text": "replay-resistant authentication mechanisms for access to non-privileged accounts are implemented.",
      "label": "02"
     }
+   ],
+   "evidenceExamples": [
+    "identification and authentication policy and procedures",
+    "system design documentation",
+    "system audit records",
+    "system configuration settings",
+    "list of privileged system accounts",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with system operations responsibilities",
+    "personnel with account management responsibilities",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "references": [
     {
@@ -3280,6 +3924,23 @@
      "text": "individual identifiers are managed by uniquely identifying each individual as {{param:A.03.05.05.ODP.02}}.",
      "label": "d"
     }
+   ],
+   "evidenceExamples": [
+    "identification and authentication policy and procedures",
+    "procedures for identifier management",
+    "procedures for account management",
+    "system design documentation",
+    "list of system accounts",
+    "list of characteristics identifying individual status",
+    "system configuration settings",
+    "list of identifiers generated from physical access control devices",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with identifier management responsibilities",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -3384,6 +4045,21 @@
      "label": "f"
     }
    ],
+   "evidenceExamples": [
+    "identification and authentication policy and procedures",
+    "password policy",
+    "procedures for authenticator management",
+    "system design documentation",
+    "system configuration settings",
+    "password configurations",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with authenticator management responsibilities",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
+   ],
    "parameters": [
     {
      "id": "A.03.05.07.ODP.01",
@@ -3437,6 +4113,19 @@
     {
      "text": "feedback of authentication information during the authentication process is obscured."
     }
+   ],
+   "evidenceExamples": [
+    "identification and authentication policy and procedures",
+    "procedures for authenticator feedback",
+    "system design documentation",
+    "system configuration settings",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.05.11",
    "editorial": {
@@ -3535,6 +4224,21 @@
      "label": "f[02]"
     }
    ],
+   "evidenceExamples": [
+    "identification and authentication policy and procedures",
+    "procedures for authenticator management",
+    "system configuration settings",
+    "list of system authenticator types",
+    "system design documentation",
+    "system audit records",
+    "change control records associated with managing system authenticators",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with authenticator management responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
+   ],
    "parameters": [
     {
      "id": "A.03.05.12.ODP.01",
@@ -3609,6 +4313,22 @@
      "text": "the incident handling capability includes recovery.",
      "label": "06"
     }
+   ],
+   "evidenceExamples": [
+    "incident response policy and procedures",
+    "contingency planning policy and procedures",
+    "procedures for incident handling",
+    "procedures for incident response planning",
+    "incident response plan",
+    "contingency plan",
+    "records of incident response plan reviews and approvals",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with incident handling responsibilities",
+    "personnel with incident response planning responsibilities",
+    "personnel with contingency planning responsibilities",
+    "personnel with information security responsibilities"
    ],
    "references": [
     {
@@ -3686,6 +4406,19 @@
      "label": "d"
     }
    ],
+   "evidenceExamples": [
+    "incident response policy and procedures",
+    "procedures for incident monitoring",
+    "procedures for incident response assistance",
+    "incident response records and documentation",
+    "incident response plan",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with incident monitoring responsibilities",
+    "personnel with incident response assistance and support responsibilities",
+    "personnel with information security responsibilities"
+   ],
    "parameters": [
     {
      "id": "A.03.06.02.ODP.01",
@@ -3743,6 +4476,22 @@
     {
      "text": "the effectiveness of the incident response capability is tested {{param:A.03.06.03.ODP.01}}."
     }
+   ],
+   "evidenceExamples": [
+    "incident response policy and procedures",
+    "contingency planning policy and procedures",
+    "procedures for incident response testing",
+    "procedures for contingency plan testing",
+    "incident response testing material",
+    "incident response test results",
+    "incident response test plan",
+    "incident response plan",
+    "contingency plan",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with incident response testing responsibilities",
+    "personnel with information security responsibilities"
    ],
    "parameters": [
     {
@@ -3819,8 +4568,8 @@
      "label": "a[03]"
     },
     {
-     "text": "incident response training content is updated following {{param:A.03.06.04.ODP.04}}.",
-     "label": "b[04]"
+     "text": "incident response training content is reviewed {{param:A.03.06.04.ODP.03}}.",
+     "label": "b[01]"
     },
     {
      "text": "incident response training content is updated {{param:A.03.06.04.ODP.03}}.",
@@ -3831,9 +4580,22 @@
      "label": "b[03]"
     },
     {
-     "text": "incident response training content is reviewed {{param:A.03.06.04.ODP.03}}.",
-     "label": "b[01]"
+     "text": "incident response training content is updated following {{param:A.03.06.04.ODP.04}}.",
+     "label": "b[04]"
     }
+   ],
+   "evidenceExamples": [
+    "incident response policy and procedures",
+    "procedures for incident response training",
+    "incident response training curriculum",
+    "incident response training materials",
+    "incident response plan",
+    "incident response training records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with incident response training and operational responsibilities",
+    "personnel with information security responsibilities"
    ],
    "parameters": [
     {
@@ -3975,13 +4737,24 @@
      "label": "b[02]"
     },
     {
-     "text": "the incident response plan is protected from unauthorized disclosure.",
-     "label": "d"
-    },
-    {
      "text": "the incident response plan is updated to address system and organizational changes or problems encountered during plan implementation, execution, or testing.",
      "label": "c"
+    },
+    {
+     "text": "the incident response plan is protected from unauthorized disclosure.",
+     "label": "d"
     }
+   ],
+   "evidenceExamples": [
+    "incident response policy",
+    "procedures addressing incident response planning",
+    "incident response plan",
+    "system security plan",
+    "records of incident response plan reviews and approvals"
+   ],
+   "interviewExamples": [
+    "personnel with incident response planning responsibilities",
+    "personnel with information security responsibilities"
    ],
    "references": [
     {
@@ -4051,6 +4824,20 @@
      "label": "c"
     }
    ],
+   "evidenceExamples": [
+    "maintenance policy and procedures",
+    "procedures for system maintenance tools",
+    "system maintenance tools",
+    "maintenance tool inspection records",
+    "equipment sanitization records",
+    "media sanitization records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with system maintenance responsibilities",
+    "personnel responsible for media sanitization",
+    "personnel with information security responsibilities"
+   ],
    "references": [
     {
      "title": "SP 800-88",
@@ -4103,21 +4890,37 @@
      "label": "a[02]"
     },
     {
-     "text": "session connections are terminated when nonlocal maintenance is completed.",
-     "label": "c[01]"
-    },
-    {
-     "text": "network connections are terminated when nonlocal maintenance is completed.",
-     "label": "c[02]"
-    },
-    {
      "text": "multi-factor authentication is implemented in the establishment of nonlocal maintenance and diagnostic sessions.",
      "label": "b[01]"
     },
     {
      "text": "replay resistance is implemented in the establishment of nonlocal maintenance and diagnostic sessions.",
      "label": "b[02]"
+    },
+    {
+     "text": "session connections are terminated when nonlocal maintenance is completed.",
+     "label": "c[01]"
+    },
+    {
+     "text": "network connections are terminated when nonlocal maintenance is completed.",
+     "label": "c[02]"
     }
+   ],
+   "evidenceExamples": [
+    "maintenance policy and procedures",
+    "remote access policy and procedures",
+    "procedures for nonlocal system maintenance",
+    "records of remote access",
+    "maintenance records",
+    "diagnostic records",
+    "system design documentation",
+    "system configuration settings",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with system maintenance responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "references": [
     {
@@ -4179,17 +4982,30 @@
      "label": "b"
     },
     {
+     "text": "non-escorted personnel who perform maintenance on the system possess the required access authorizations.",
+     "label": "c"
+    },
+    {
      "text": "organizational personnel with required access authorizations are designated to supervise the maintenance activities of personnel who do not possess the required access authorizations.",
      "label": "d[01]"
     },
     {
      "text": "organizational personnel with required technical competence are designated to supervise the maintenance activities of personnel who do not possess the required access authorizations.",
      "label": "d[02]"
-    },
-    {
-     "text": "non-escorted personnel who perform maintenance on the system possess the required access authorizations.",
-     "label": "c"
     }
+   ],
+   "evidenceExamples": [
+    "maintenance policy and procedures",
+    "service provider contracts",
+    "service-level agreements",
+    "list of authorized personnel",
+    "maintenance records",
+    "access control records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with system maintenance responsibilities",
+    "personnel with information security responsibilities"
    ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.07.06",
    "editorial": {
@@ -4227,6 +5043,18 @@
      "text": "system media that contain CUI are securely stored.",
      "label": "02"
     }
+   ],
+   "evidenceExamples": [
+    "physical protection policy and procedures",
+    "media protection policy and procedures",
+    "procedures for media storage",
+    "access control policy and procedures",
+    "system media",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with system media protection and storage responsibilities",
+    "personnel with information security responsibilities"
    ],
    "references": [
     {
@@ -4269,6 +5097,20 @@
      "text": "access to CUI on system media is restricted to authorized personnel or roles."
     }
    ],
+   "evidenceExamples": [
+    "physical protection policy and procedures",
+    "media protection policy and procedures",
+    "procedures for media access restrictions",
+    "access control policy and procedures",
+    "media storage facilities",
+    "access control records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with system media protection responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
+   ],
    "references": [
     {
      "title": "SP 800-111",
@@ -4305,6 +5147,24 @@
     {
      "text": "system media that contain CUI are sanitized prior to disposal, release out of organizational control, or release for reuse."
     }
+   ],
+   "evidenceExamples": [
+    "media protection policy and procedures",
+    "procedures for media sanitization and disposal",
+    "applicable standards and policies that address media sanitization policy",
+    "system audit records",
+    "media sanitization records",
+    "system design documentation",
+    "system configuration settings",
+    "records retention and disposition policy",
+    "records retention and disposition procedures",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with media sanitization responsibilities",
+    "personnel with records retention and disposition responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "references": [
     {
@@ -4353,6 +5213,17 @@
      "label": "03"
     }
    ],
+   "evidenceExamples": [
+    "physical protection policy and procedures",
+    "media protection policy and procedures",
+    "procedures for media marking",
+    "list of system media marking security attributes",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with system media protection and marking responsibilities",
+    "personnel with information security responsibilities"
+   ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.08.04",
    "editorial": {
     "question": "Does your organization mark media that contain CUI, such as documents, drives, and discs, with CUI markings, distribution limitations, and handling caveats?",
@@ -4398,13 +5269,36 @@
      "label": "a[02]"
     },
     {
-     "text": "activities associated with the transport of system media that contain CUI are documented.",
-     "label": "c"
-    },
-    {
      "text": "accountability for system media that contain CUI is maintained during transport outside of controlled areas.",
      "label": "b"
+    },
+    {
+     "text": "activities associated with the transport of system media that contain CUI are documented.",
+     "label": "c"
     }
+   ],
+   "evidenceExamples": [
+    "physical protection policy and procedures",
+    "media protection policy and procedures",
+    "procedures for media storage",
+    "access control policy and procedures",
+    "authorized personnel list",
+    "system media",
+    "designated controlled areas",
+    "system and communications protection policy and procedures",
+    "cryptographic mechanisms and configuration documentation",
+    "procedures for the protection of information at rest",
+    "system design documentation",
+    "system configuration settings",
+    "list of information at rest requiring confidentiality protections",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with system media protection and storage responsibilities",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "references": [
     {
@@ -4452,6 +5346,21 @@
      "text": "the use of removable system media without an identifiable owner is prohibited.",
      "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "system media protection policy and procedures",
+    "system use policy",
+    "procedures for media usage restrictions",
+    "rules of behavior",
+    "system audit records",
+    "system design documentation",
+    "system configuration settings",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with system media use responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -4502,13 +5411,25 @@
    "discussion": "The selection of cryptographic mechanisms is based on the need to protect the confidentiality of backup information. Hardware security module (HSM) devices safeguard and manage cryptographic keys and provide cryptographic processing. Cryptographic operations (e.g., encryption, decryption, and signature generation and verification) are typically hosted on the HSM device, and many implementations provide hardware-accelerated mechanisms for cryptographic operations. This requirement is related to 03.13.11.",
    "objectives": [
     {
-     "text": "cryptographic mechanisms are implemented to prevent the unauthorized disclosure of CUI at backup storage locations.",
-     "label": "b"
-    },
-    {
      "text": "the confidentiality of backup information is protected.",
      "label": "a"
+    },
+    {
+     "text": "cryptographic mechanisms are implemented to prevent the unauthorized disclosure of CUI at backup storage locations.",
+     "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "contingency planning policy and procedures",
+    "procedures for system backup",
+    "contingency plan",
+    "system design documentation",
+    "system configuration settings",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with system backup responsibilities",
+    "personnel with information security responsibilities"
    ],
    "references": [
     {
@@ -4564,6 +5485,16 @@
      "text": "individuals are rescreened in accordance with the following conditions: {{param:A.03.09.01.ODP.01}}.",
      "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "personnel security policy and procedures",
+    "procedures for personnel screening and rescreening",
+    "records of screened personnel",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with personnel security responsibilities",
+    "personnel with information security responsibilities"
    ],
    "parameters": [
     {
@@ -4642,28 +5573,46 @@
     },
     {
      "text": "upon termination of individual employment, authenticators associated with the individual are terminated or revoked.",
-     "label": "a[02]"
+     "label": "a.02[01]"
     },
     {
      "text": "upon termination of individual employment, credentials associated with the individual are terminated or revoked.",
-     "label": "a[02]"
+     "label": "a.02[02]"
     },
     {
      "text": "upon termination of individual employment, security-related system property is retrieved.",
      "label": "a[03]"
     },
     {
-     "text": "upon individual reassignment or transfer to other positions in the organization, access authorization is modified to correspond with any changes in operational need.",
-     "label": "b[02]"
-    },
-    {
      "text": "upon individual reassignment or transfer to other positions in the organization, the ongoing operational need for current logical and physical access authorizations to the system and facility is reviewed.",
-     "label": "b[01]"
+     "label": "b.01[01]"
     },
     {
      "text": "upon individual reassignment or transfer to other positions in the organization, the ongoing operational need for current logical and physical access authorizations to the system and facility is confirmed.",
-     "label": "b[01]"
+     "label": "b.01[02]"
+    },
+    {
+     "text": "upon individual reassignment or transfer to other positions in the organization, access authorization is modified to correspond with any changes in operational need.",
+     "label": "b[02]"
     }
+   ],
+   "evidenceExamples": [
+    "personnel security policy and procedures",
+    "procedures for personnel termination",
+    "records of personnel transfer actions",
+    "procedures for personnel transfer",
+    "list of system and facility access authorizations",
+    "records of personnel termination actions",
+    "records of terminated or revoked authenticators or credentials",
+    "list of system accounts",
+    "records of exit interviews",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with personnel security responsibilities",
+    "personnel with account management responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -4728,17 +5677,31 @@
      "label": "a[03]"
     },
     {
+     "text": "authorization credentials for facility access are issued.",
+     "label": "b"
+    },
+    {
      "text": "the facility access list is reviewed {{param:A.03.10.01.ODP.01}}.",
      "label": "c"
     },
     {
      "text": "individuals from the facility access list are removed when access is no longer required.",
      "label": "d"
-    },
-    {
-     "text": "authorization credentials for facility access are issued.",
-     "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "physical protection policy and procedures",
+    "procedures for physical access authorizations",
+    "authorized personnel access list",
+    "physical access list reviews",
+    "physical access termination records",
+    "authorization credentials",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with physical access authorization responsibilities",
+    "personnel with physical access to the facility where the system resides",
+    "personnel with information security responsibilities"
    ],
    "parameters": [
     {
@@ -4798,6 +5761,19 @@
      "label": "b[02]"
     }
    ],
+   "evidenceExamples": [
+    "physical protection policy and procedures",
+    "procedures for physical access monitoring",
+    "physical access logs or records",
+    "physical access monitoring records",
+    "physical access log reviews",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with physical access monitoring responsibilities",
+    "personnel with incident response responsibilities",
+    "personnel with information security responsibilities"
+   ],
    "parameters": [
     {
      "id": "A.03.10.02.ODP.01",
@@ -4854,6 +5830,19 @@
      "text": "the following security requirements are employed at alternate work sites: {{param:A.03.10.06.ODP.01}}.",
      "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "physical protection policy and procedures",
+    "procedures for alternate work sites for personnel",
+    "list of security requirements for alternate work sites",
+    "assessments of security requirements at alternate work sites",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel approving the use of alternate work sites",
+    "personnel using alternate work sites",
+    "personnel assessing security requirements at alternate work sites",
+    "personnel with information security responsibilities"
    ],
    "parameters": [
     {
@@ -4949,13 +5938,29 @@
      "label": "c[02]"
     },
     {
-     "text": "physical access to output devices is controlled to prevent unauthorized individuals from obtaining access to CUI.",
-     "label": "e"
-    },
-    {
      "text": "keys, combinations, and other physical access devices are secured.",
      "label": "d"
+    },
+    {
+     "text": "physical access to output devices is controlled to prevent unauthorized individuals from obtaining access to CUI.",
+     "label": "e"
     }
+   ],
+   "evidenceExamples": [
+    "physical protection policy and procedures",
+    "procedures for physical access control",
+    "physical access control logs or records",
+    "inventory records of physical access control devices",
+    "system entry and exit points",
+    "records of key and lock combination changes",
+    "storage locations for physical access control devices",
+    "physical access control devices",
+    "list of security safeguards controlling access to designated publicly accessible areas within facility",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with physical access control responsibilities",
+    "personnel with information security responsibilities"
    ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.10.07",
    "editorial": {
@@ -4988,6 +5993,23 @@
     {
      "text": "physical access to system distribution and transmission lines within organizational facilities is controlled."
     }
+   ],
+   "evidenceExamples": [
+    "physical protection policy and procedures",
+    "procedures for access control for transmission mediums",
+    "system design documentation",
+    "facility communications and wiring diagrams",
+    "list of physical security safeguards applied to system distribution and transmission lines",
+    "procedures for access control for display medium",
+    "facility layout of system components",
+    "list of output devices and associated outputs that require physical access controls",
+    "actual displays from system components",
+    "physical access control logs or records for areas containing output devices and related outputs",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with physical access control responsibilities",
+    "personnel with information security responsibilities"
    ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.10.08",
    "editorial": {
@@ -5029,6 +6051,26 @@
      "text": "risk assessments are updated {{param:A.03.11.01.ODP.01}}.",
      "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "risk assessment policy and procedures",
+    "security planning policy and procedures",
+    "procedures for organizational assessments of risk",
+    "risk assessment",
+    "risk assessment results",
+    "risk assessment reviews",
+    "risk assessment updates",
+    "SCRM policy and procedures",
+    "inventory of critical systems, system components, and system services",
+    "procedures for organizational assessments of supply chain risk",
+    "acquisition policy",
+    "SCRM plan",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with risk assessment responsibilities",
+    "personnel with SCRM responsibilities",
+    "personnel with security responsibilities"
    ],
    "parameters": [
     {
@@ -5094,16 +6136,16 @@
      "label": "a[02]"
     },
     {
-     "text": "system vulnerabilities are remediated within {{param:A.03.11.02.ODP.03}}.",
-     "label": "b"
-    },
-    {
      "text": "the system is monitored for vulnerabilities when new vulnerabilities that affect the system are identified.",
      "label": "a[03]"
     },
     {
      "text": "the system is scanned for vulnerabilities when new vulnerabilities that affect the system are identified.",
      "label": "a[04]"
+    },
+    {
+     "text": "system vulnerabilities are remediated within {{param:A.03.11.02.ODP.03}}.",
+     "label": "b"
     },
     {
      "text": "system vulnerabilities to be scanned are updated {{param:A.03.11.02.ODP.04}}.",
@@ -5113,6 +6155,23 @@
      "text": "system vulnerabilities to be scanned are updated when new vulnerabilities are identified and reported.",
      "label": "c[02]"
     }
+   ],
+   "evidenceExamples": [
+    "risk assessment policy and procedures",
+    "procedures for vulnerability scanning",
+    "patch and vulnerability management records",
+    "vulnerability scanning tools and configuration documentation",
+    "vulnerability scanning results",
+    "risk assessment",
+    "risk assessment report",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with risk assessment and vulnerability scanning responsibilities",
+    "personnel with vulnerability scan analysis responsibilities",
+    "personnel with vulnerability remediation responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -5207,6 +6266,18 @@
      "label": "03"
     }
    ],
+   "evidenceExamples": [
+    "risk assessment policy",
+    "assessment reports",
+    "system audit records",
+    "event logs",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with assessment and auditing responsibilities",
+    "system administrators",
+    "personnel with security responsibilities"
+   ],
    "references": [
     {
      "title": "SP 800-160-1",
@@ -5255,6 +6326,17 @@
     {
      "text": "the security requirements for the system and its environment of operation are assessed {{param:A.03.12.01.ODP.01}} to determine if the requirements have been satisfied."
     }
+   ],
+   "evidenceExamples": [
+    "security assessment and monitoring policy and procedures",
+    "procedures for security assessment planning",
+    "security assessment plan",
+    "security assessment report",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with security assessment responsibilities",
+    "personnel with information security responsibilities"
    ],
    "parameters": [
     {
@@ -5352,13 +6434,26 @@
      "label": "b[01]"
     },
     {
-     "text": "the existing plan of action and milestones is updated based on the findings from continuous monitoring activities.",
-     "label": "b[03]"
-    },
-    {
      "text": "the existing plan of action and milestones is updated based on the findings from audits or reviews.",
      "label": "b[02]"
+    },
+    {
+     "text": "the existing plan of action and milestones is updated based on the findings from continuous monitoring activities.",
+     "label": "b[03]"
     }
+   ],
+   "evidenceExamples": [
+    "security assessment and monitoring policy and procedures",
+    "procedures for plans of action and milestones",
+    "security assessment plan",
+    "security assessment report",
+    "security assessment evidence",
+    "plan of action and milestones",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with plans of action and milestones development and implementation responsibilities",
+    "personnel with information security responsibilities"
    ],
    "references": [
     {
@@ -5409,6 +6504,25 @@
      "text": "security assessments are included in the continuous monitoring strategy.",
      "label": "04"
     }
+   ],
+   "evidenceExamples": [
+    "security assessment and monitoring policy and procedures",
+    "organizational continuous monitoring strategy",
+    "system-level continuous monitoring strategy",
+    "procedures for continuous monitoring of the system",
+    "procedures for configuration management",
+    "security assessment report",
+    "plan of action and milestones",
+    "system monitoring records",
+    "configuration management records",
+    "impact analyses",
+    "status reports",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with continuous monitoring responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "references": [
     {
@@ -5496,6 +6610,26 @@
      "text": "exchange agreements are updated {{param:A.03.12.05.ODP.02}} .",
      "label": "c[02]"
     }
+   ],
+   "evidenceExamples": [
+    "access control policy and procedures",
+    "procedures for system connections",
+    "system and communications protection policy and procedures",
+    "system interconnection security agreements",
+    "information exchange security agreements",
+    "service-level agreements",
+    "memoranda of understanding or agreements",
+    "non-disclosure agreements",
+    "system design documentation",
+    "enterprise architecture",
+    "security architecture",
+    "system configuration settings",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with development, implementation, and approval responsibilities for system interconnection agreements",
+    "personnel who manage systems to which the exchange agreements apply",
+    "personnel with information security responsibilities"
    ],
    "parameters": [
     {
@@ -5588,6 +6722,23 @@
      "label": "c"
     }
    ],
+   "evidenceExamples": [
+    "system and communications protection policy and procedures",
+    "procedures for boundary protection",
+    "list of key internal boundaries within the system",
+    "boundary protection hardware and software",
+    "system configuration settings",
+    "security architecture",
+    "system audit records",
+    "system design documentation",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with boundary protection responsibilities",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
+   ],
    "references": [
     {
      "title": "SP 800-125B",
@@ -5647,6 +6798,19 @@
      "label": "02"
     }
    ],
+   "evidenceExamples": [
+    "system and communications protection policy and procedures",
+    "procedures for information protection in shared system resources",
+    "system configuration settings",
+    "system audit records",
+    "system design documentation",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
+   ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.13.04",
    "editorial": {
     "question": "Do systems that handle CUI prevent information left in shared memory, storage, or other resources by one user or process from reaching the next?",
@@ -5682,6 +6846,20 @@
      "text": "network communications traffic is allowed by exception.",
      "label": "02"
     }
+   ],
+   "evidenceExamples": [
+    "system and communications protection policy and procedures",
+    "procedures for boundary protection",
+    "system design documentation",
+    "system configuration settings",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with boundary protection responsibilities",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "references": [
     {
@@ -5732,6 +6910,22 @@
      "text": "cryptographic mechanisms are implemented to prevent the unauthorized disclosure of CUI while in storage.",
      "label": "02"
     }
+   ],
+   "evidenceExamples": [
+    "system and communications protection policy and procedures",
+    "procedures for transmission confidentiality",
+    "procedures for the protection of information at rest",
+    "system design documentation",
+    "system configuration settings",
+    "cryptographic mechanisms and associated configuration documentation",
+    "information in storage requiring confidentiality protection",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
    ],
    "references": [
     {
@@ -5835,6 +7029,19 @@
      "text": "the network connection associated with a communications session is terminated at the end of the session or after {{param:A.03.13.09.ODP.01}} of inactivity."
     }
    ],
+   "evidenceExamples": [
+    "system and communications protection policy and procedures",
+    "procedures for network disconnect",
+    "system design documentation",
+    "system configuration settings",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
+   ],
    "parameters": [
     {
      "id": "A.03.13.09.ODP.01",
@@ -5879,6 +7086,20 @@
      "text": "cryptographic keys are managed in the system in accordance with the following key management requirements: {{param:A.03.13.10.ODP.01}}.",
      "label": "02"
     }
+   ],
+   "evidenceExamples": [
+    "system and communications protection policy and procedures",
+    "procedures for cryptographic key establishment and management",
+    "system design documentation",
+    "system configuration settings",
+    "cryptographic mechanisms",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for cryptographic key establishment or management",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -5954,6 +7175,22 @@
      "text": "the following types of cryptography are implemented to protect the confidentiality of CUI: {{param:A.03.13.11.ODP.01}}."
     }
    ],
+   "evidenceExamples": [
+    "system and communications protection policy and procedures",
+    "procedures for cryptographic protection",
+    "system design documentation",
+    "system configuration settings",
+    "cryptographic module validation certificates",
+    "list of FIPS-validated cryptographic modules",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for cryptographic protection",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
+   ],
    "parameters": [
     {
      "id": "A.03.13.11.ODP.01",
@@ -6010,6 +7247,21 @@
      "label": "b"
     }
    ],
+   "evidenceExamples": [
+    "system and communications protection policy and procedures",
+    "procedures for collaborative computing",
+    "access control policy and procedures",
+    "system configuration settings",
+    "system design documentation",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for managing collaborative computing devices",
+    "personnel with information security responsibilities",
+    "system developers",
+    "system administrators"
+   ],
    "parameters": [
     {
      "id": "A.03.13.12.ODP.01",
@@ -6052,6 +7304,14 @@
    "discussion": "Mobile code includes software programs or parts of programs that are obtained from remote systems, transmitted across a network, and executed on a local system without explicit installation or execution by the recipient. Decisions regarding the use of mobile code are based on the potential for the code to cause damage to the system if used maliciously. Mobile code technologies include Java applets, JavaScript, HTML5, VBScript, and WebGL. Usage restrictions and implementation guidelines apply to the selection and use of mobile code installed on servers and downloaded and executed on individual workstations and devices, including notebook computers, smart phones, and smart devices. Mobile code policies and procedures address the actions taken to prevent the development, acquisition, and use of unacceptable mobile code within the system, including requiring mobile code to be digitally signed by a trusted source.",
    "objectives": [
     {
+     "text": "acceptable mobile code is defined.",
+     "label": "a[01]"
+    },
+    {
+     "text": "acceptable mobile code technologies are defined.",
+     "label": "a[02]"
+    },
+    {
      "text": "the use of mobile code is authorized.",
      "label": "b[01]"
     },
@@ -6062,15 +7322,22 @@
     {
      "text": "the use of mobile code is controlled.",
      "label": "b[03]"
-    },
-    {
-     "text": "acceptable mobile code is defined.",
-     "label": "a[01]"
-    },
-    {
-     "text": "acceptable mobile code technologies are defined.",
-     "label": "a[02]"
     }
+   ],
+   "evidenceExamples": [
+    "system and communications protection policy and procedures",
+    "procedures for mobile code",
+    "mobile code implementation policy and procedures",
+    "list of acceptable mobile code and mobile code technologies",
+    "authorization records",
+    "system monitoring records",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for managing mobile code",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "references": [
     {
@@ -6108,6 +7375,18 @@
     {
      "text": "the authenticity of communications sessions is protected."
     }
+   ],
+   "evidenceExamples": [
+    "system and communications protection policy and procedures",
+    "procedures for session authenticity",
+    "system design documentation",
+    "system configuration settings",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "references": [
     {
@@ -6179,6 +7458,23 @@
      "text": "security-relevant firmware updates are installed within {{param:A.03.14.01.ODP.02}} of the release of the updates.",
      "label": "b[02]"
     }
+   ],
+   "evidenceExamples": [
+    "system and information integrity policy and procedures",
+    "procedures for flaw remediation",
+    "procedures for configuration management",
+    "list of recent security flaw remediation actions performed on the system",
+    "list of flaws and vulnerabilities that may potentially affect the system",
+    "test results from the installation of software and firmware updates to correct system flaws",
+    "installation and change control records for security-relevant software and firmware updates",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel responsible for installing, configuring, or maintaining the system",
+    "personnel responsible for flaw remediation",
+    "personnel with configuration management responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -6271,16 +7567,34 @@
     },
     {
      "text": "malicious code protection mechanisms are configured to perform scans of the system {{param:A.03.14.02.ODP.01}}.",
-     "label": "c[01]"
+     "label": "c.01[01]"
+    },
+    {
+     "text": "malicious code protection mechanisms are configured to perform real-time scans of files from external sources at endpoints or system entry and exit points as the files are downloaded, opened, or executed.",
+     "label": "c.01[02]"
     },
     {
      "text": "malicious code protection mechanisms are configured to block malicious code, quarantine malicious code, or take other actions in response to malicious code detection.",
      "label": "c[02]"
-    },
-    {
-     "text": "malicious code protection mechanisms are configured to perform real-time scans of files from external sources at endpoints or system entry and exit points as the files are downloaded, opened, or executed.",
-     "label": "c[01]"
     }
+   ],
+   "evidenceExamples": [
+    "system and information integrity policy and procedures",
+    "configuration management policy and procedures",
+    "procedures for malicious code protection",
+    "records of malicious code protection updates",
+    "system design documentation",
+    "system configuration settings",
+    "scan results from malicious code protection mechanisms",
+    "record of actions initiated by malicious code protection mechanisms in response to malicious code detection",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel responsible for malicious code protection",
+    "personnel with system installation, configuration, or maintenance responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "parameters": [
     {
@@ -6405,11 +7719,11 @@
    "objectives": [
     {
      "text": "the system is monitored to detect attacks.",
-     "label": "a[01]"
+     "label": "a.01[01]"
     },
     {
      "text": "the system is monitored to detect indicators of potential attacks.",
-     "label": "a[01]"
+     "label": "a.01[02]"
     },
     {
      "text": "the system is monitored to detect unauthorized connections.",
@@ -6427,6 +7741,25 @@
      "text": "outbound communications traffic is monitored to detect unusual or unauthorized activities or conditions.",
      "label": "c[02]"
     }
+   ],
+   "evidenceExamples": [
+    "system and information integrity policy and procedures",
+    "procedures for system monitoring tools and techniques",
+    "continuous monitoring strategy",
+    "facility diagram or layout",
+    "system design documentation",
+    "locations within the system where monitoring devices are deployed",
+    "system configuration settings",
+    "system protocols",
+    "system audit records",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with responsibilities for installing, configuring, or maintaining the system",
+    "personnel with system monitoring responsibilities",
+    "personnel with intrusion detection responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
    ],
    "references": [
     {
@@ -6498,6 +7831,21 @@
      "label": "04"
     }
    ],
+   "evidenceExamples": [
+    "system and information integrity policy and procedures",
+    "laws, Executive Orders, directives, policies, regulations, standards, and operational requirements applicable to information management and retention",
+    "records retention and disposition policy",
+    "records retention and disposition procedures",
+    "media protection policy",
+    "media protection procedures",
+    "audit findings",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with information and records management, retention, and disposition responsibilities",
+    "personnel with information security responsibilities",
+    "system administrators"
+   ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.14.08",
    "editorial": {
     "question": "Does your organization manage and retain CUI, including printouts and other output, according to applicable laws, regulations, policies, and operational requirements?",
@@ -6554,6 +7902,14 @@
      "text": "policies and procedures are updated {{param:A.03.15.01.ODP.01}}.",
      "label": "b[02]"
     }
+   ],
+   "evidenceExamples": [
+    "security policies and procedures associated with the protection of CUI",
+    "audit findings",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with information security responsibilities"
    ],
    "parameters": [
     {
@@ -6690,6 +8046,22 @@
      "label": "c"
     }
    ],
+   "evidenceExamples": [
+    "security planning policy and procedures",
+    "procedures for system security plan development and implementation",
+    "procedures for system security plan reviews and updates",
+    "enterprise architecture",
+    "system security plan",
+    "records of system security plan reviews and updates",
+    "risk assessments",
+    "risk assessment results",
+    "security architecture and design documentation"
+   ],
+   "interviewExamples": [
+    "personnel with system security planning and plan implementation responsibilities",
+    "system developers",
+    "personnel with information security responsibilities"
+   ],
    "parameters": [
     {
      "id": "A.03.15.02.ODP.01",
@@ -6759,13 +8131,27 @@
      "label": "c"
     },
     {
-     "text": "the rules of behavior are updated {{param:A.03.15.03.ODP.01}} .",
-     "label": "d[02]"
-    },
-    {
      "text": "the rules of behavior are reviewed {{param:A.03.15.03.ODP.01}}.",
      "label": "d[01]"
+    },
+    {
+     "text": "the rules of behavior are updated {{param:A.03.15.03.ODP.01}} .",
+     "label": "d[02]"
     }
+   ],
+   "evidenceExamples": [
+    "security planning policy and procedures",
+    "rules of behavior for system users",
+    "signed acknowledgements of rules of behavior",
+    "records for rules of behavior reviews and updates",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with rules of behavior establishment, review, and update responsibilities",
+    "personnel with literacy training and awareness responsibilities",
+    "personnel with role-based training responsibilities",
+    "authorized users of the system who have signed rules of behavior",
+    "personnel with information security responsibilities"
    ],
    "parameters": [
     {
@@ -6813,6 +8199,20 @@
     {
      "text": "{{param:A.03.16.01.ODP.01}} are applied to the development or modification of the system and system components."
     }
+   ],
+   "evidenceExamples": [
+    "system and services acquisition policy",
+    "system and services acquisition procedures",
+    "procedures addressing security engineering principles used in the development and modification of the system",
+    "system design documentation",
+    "security requirements and specifications for the system",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with acquisition/contracting responsibilities",
+    "personnel with information security responsibilities",
+    "personnel with system development and modification responsibilities",
+    "system developers"
    ],
    "parameters": [
     {
@@ -6870,13 +8270,27 @@
    "discussion": "Support for system components includes software patches, firmware updates, replacement parts, and maintenance contracts. An example of unsupported components includes when vendors no longer provide critical software patches or product updates, which can result in opportunities for adversaries to exploit weaknesses or deficiencies in the installed components. Exceptions to replacing unsupported system components include systems that provide critical mission or business capabilities when newer technologies are unavailable or when the systems are so isolated that installing replacement components is not an option. Alternative sources of support address the need to provide continued support for system components that are no longer supported by the original manufacturers, developers, or vendors when such components remain essential to organizational missions and business functions. If necessary, organizations can establish in-house support by developing customized patches for critical software components or obtain the services of external service providers who provide ongoing support for unsupported components through contractual relationships. Such contractual relationships can include open-source software value-added vendors. The increased risk of using unsupported system components can be mitigated by prohibiting the connection of such components to public or uncontrolled networks or implementing other forms of isolation.",
    "objectives": [
     {
-     "text": "options for risk mitigation or alternative sources for continued support for unsupported components that cannot be replaced are provided.",
-     "label": "b"
-    },
-    {
      "text": "system components are replaced when support for the components is no longer available from the developer, vendor, or manufacturer.",
      "label": "a"
+    },
+    {
+     "text": "options for risk mitigation or alternative sources for continued support for unsupported components that cannot be replaced are provided.",
+     "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "system and services acquisition policy and procedures",
+    "procedures for the replacement or continued use of unsupported system components",
+    "documented evidence of replacing unsupported system components",
+    "documented approvals (including justification) for the continued use of unsupported system components",
+    "SCRM plan",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with system and service acquisition responsibilities",
+    "personnel responsible for component replacement",
+    "personnel with system development life cycle responsibilities",
+    "personnel with information security responsibilities"
    ],
    "sourceUrl": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_171_3_0_0/home?element=03.16.02",
    "editorial": {
@@ -6919,13 +8333,32 @@
      "label": "a"
     },
     {
-     "text": "processes, methods, and techniques to monitor security requirement compliance by external service providers on an ongoing basis are implemented.",
-     "label": "c"
-    },
-    {
      "text": "user roles and responsibilities with regard to external system services, including shared responsibilities with external service providers, are defined and documented.",
      "label": "b"
+    },
+    {
+     "text": "processes, methods, and techniques to monitor security requirement compliance by external service providers on an ongoing basis are implemented.",
+     "label": "c"
     }
+   ],
+   "evidenceExamples": [
+    "system and services acquisition policy and procedures",
+    "procedures for monitoring security requirement compliance by external service providers",
+    "acquisition documentation",
+    "contracts",
+    "service-level agreements",
+    "interagency agreements",
+    "licensing agreements",
+    "list of security requirements for external provider services",
+    "assessment results or reports from external service providers",
+    "SCRM plan",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with acquisition responsibilities",
+    "external providers of system services",
+    "personnel with SCRM responsibilities",
+    "personnel with information security responsibilities"
    ],
    "parameters": [
     {
@@ -7036,6 +8469,29 @@
      "label": "c"
     }
    ],
+   "evidenceExamples": [
+    "SCRM policy and procedures",
+    "SCRM plan",
+    "system and services acquisition policy and procedures",
+    "system and services acquisition procedures",
+    "procedures for supply chain protection",
+    "procedures for protecting the SCRM plan from unauthorized disclosure",
+    "system development life cycle procedures",
+    "procedures for the integration of information security requirements into the acquisition process",
+    "acquisition documentation",
+    "service-level agreements",
+    "acquisition contracts for the system, system components, or system services",
+    "list of supply chain threats",
+    "list of safeguards for supply chain threats",
+    "system life cycle documentation, including research and development, design, manufacturing, acquisition, delivery, integration, operations, maintenance, and disposal",
+    "inter-organizational agreements and procedures",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with acquisition responsibilities",
+    "personnel with SCRM responsibilities",
+    "personnel with information security responsibilities"
+   ],
    "parameters": [
     {
      "id": "A.03.17.01.ODP.01",
@@ -7115,6 +8571,26 @@
      "label": "06"
     }
    ],
+   "evidenceExamples": [
+    "SCRM policy and procedures",
+    "SCRM plan",
+    "system and services acquisition policy and procedures",
+    "procedures for supply chain protection",
+    "procedures for the integration of information security requirements into the acquisition process",
+    "solicitation documentation",
+    "acquisition documentation (including purchase orders)",
+    "service-level agreements",
+    "acquisition contracts for the system, system components, or services",
+    "documentation of identified supply chain risks",
+    "mitigation plans for supply chain risks",
+    "documentation of training, education, and awareness programs for personnel regarding supply chain risk",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with acquisition responsibilities",
+    "personnel with SCRM responsibilities",
+    "personnel with information security responsibilities"
+   ],
    "references": [
     {
      "title": "SP 800-161",
@@ -7170,6 +8646,27 @@
      "text": "the following security requirements are enforced to protect against supply chain risks to the system, system components, or system services and to limit the harm or consequences of supply chain-related events: {{param:A.03.17.03.ODP.01}}.",
      "label": "b"
     }
+   ],
+   "evidenceExamples": [
+    "SCRM policy and procedures",
+    "SCRM strategy",
+    "SCRM plan",
+    "systems and critical system components inventory documentation",
+    "system and services acquisition policy and procedures",
+    "procedures for the integration of security requirements into the acquisition process",
+    "solicitation documentation",
+    "acquisition documentation (including purchase orders)",
+    "shipping and handling procedures",
+    "configuration management documentation and records",
+    "acquisition contracts for systems or services",
+    "service-level agreements",
+    "risk register documentation",
+    "system security plan"
+   ],
+   "interviewExamples": [
+    "personnel with acquisition responsibilities",
+    "personnel with information security responsibilities",
+    "personnel with SCRM responsibilities"
    ],
    "parameters": [
     {

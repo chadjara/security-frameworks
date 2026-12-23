@@ -10,6 +10,11 @@
         "Give each authorized device a unique identifier and label hardware so it can be matched to your inventory.",
         "Revoke credentials promptly when people leave, services are retired, or devices are disposed of."
       ],
+      "evidence": [
+        "Access request with approval",
+        "List of credentials, keys, and certificates with owners",
+        "Record of credentials revoked when someone left"
+      ],
       "reviewed": false
     },
     "PR.AA-02": {
@@ -20,6 +25,11 @@
         "Decide which identity checks are needed before granting each kind of access, with stronger checks for more sensitive access.",
         "Verify identity in person or through a trusted process before issuing credentials to new staff, contractors, and others.",
         "Replace shared logins with individual accounts so every action can be traced to one person."
+      ],
+      "evidence": [
+        "Identity verification procedure for new users",
+        "Enrollment record for a recent hire",
+        "Check that no accounts are shared"
       ],
       "reviewed": false
     },
@@ -33,6 +43,11 @@
         "Decide how often sessions and device connections must reauthenticate, based on the risk of what they reach.",
         "Document how authorized people can reach accounts essential to safety during an emergency."
       ],
+      "evidence": [
+        "Screenshot of multi-factor authentication settings",
+        "Password policy settings",
+        "Procedure for emergency access to essential accounts"
+      ],
       "reviewed": false
     },
     "PR.AA-04": {
@@ -44,6 +59,11 @@
         "Confirm that each integration uses a standards-based protocol with signing, and encryption where supported, turned on.",
         "Check that every receiving service validates assertion signatures and rejects assertions that fail validation.",
         "Follow your identity provider's configuration guidance and revisit integrations when that guidance changes."
+      ],
+      "evidence": [
+        "Single sign-on configuration",
+        "List of systems that rely on federated logins",
+        "Test or setting showing signatures are validated"
       ],
       "reviewed": false
     },
@@ -57,6 +77,11 @@
         "Review access periodically and whenever someone changes roles or leaves, and rescind what is no longer needed.",
         "Split critical tasks, such as approving and sending payments, between different people."
       ],
+      "evidence": [
+        "Access control policy",
+        "Latest access review with changes made",
+        "List of duties that are split between people"
+      ],
       "reviewed": false
     },
     "PR.AA-06": {
@@ -68,6 +93,11 @@
         "Lock those areas and limit keys or badges to the people who need them.",
         "Escort visitors and vendors whenever they are in sensitive areas.",
         "Add monitoring, such as an alarm or camera, where the risk justifies it."
+      ],
+      "evidence": [
+        "Photos of locks, alarms, or cameras",
+        "Visitor log",
+        "List of people with keys or badges"
       ],
       "reviewed": false
     },
@@ -81,6 +111,11 @@
         "Check understanding periodically, for example with quizzes or simulated phishing messages.",
         "Schedule refreshers and update the content as attack methods change."
       ],
+      "evidence": [
+        "Training completion report",
+        "Training materials or course outline",
+        "Results of a quiz or phishing exercise"
+      ],
       "reviewed": false
     },
     "PR.AT-02": {
@@ -93,6 +128,11 @@
         "Include contractors and other third parties who fill those roles.",
         "Assess understanding periodically and refresh the training on a set schedule."
       ],
+      "evidence": [
+        "List of roles that need extra training",
+        "Completion records for role-based training",
+        "Course outline for a specialized role"
+      ],
       "reviewed": false
     },
     "PR.DS-01": {
@@ -103,6 +143,11 @@
         "Turn on full disk encryption for all laptops, desktops, and mobile devices.",
         "Confirm that databases, file shares, and cloud storage holding sensitive data are encrypted.",
         "Restrict the use of USB drives and other removable media, and lock up any that hold unencrypted sensitive information."
+      ],
+      "evidence": [
+        "Screenshot of disk or database encryption settings",
+        "Device report showing encryption status",
+        "Removable media rules"
       ],
       "reviewed": false
     },
@@ -116,6 +161,11 @@
         "Decide whether to block personal email and file-sharing services on work devices and networks.",
         "Use made-up or masked data, rather than real customer records, for development and testing."
       ],
+      "evidence": [
+        "Encryption settings for email, web, and remote access",
+        "Rules that block or encrypt sensitive outgoing messages",
+        "Record that test systems hold no production data"
+      ],
       "reviewed": false
     },
     "PR.DS-10": {
@@ -126,6 +176,11 @@
         "Identify the systems that process your most sensitive data, including shared servers and cloud hosts.",
         "Ask your developers or software providers how their applications clear sensitive data from memory after use.",
         "Use platform features that isolate users and processes from each other, and avoid running sensitive workloads alongside untrusted ones."
+      ],
+      "evidence": [
+        "Settings that isolate users and processes",
+        "Product documentation on how memory is protected and cleared",
+        "Configuration review of systems that handle confidential data"
       ],
       "reviewed": false
     },
@@ -139,6 +194,11 @@
         "Restrict who can change or delete backups.",
         "Restore a sample of each type of data on a regular schedule and record the results."
       ],
+      "evidence": [
+        "Backup schedule and job report",
+        "Restore test record with date and result",
+        "Record of offline and offsite copies"
+      ],
       "reviewed": false
     },
     "PR.PS-01": {
@@ -151,6 +211,11 @@
         "Review security-related default settings whenever you install or upgrade software.",
         "Check systems periodically, or with automated tools, for changes from the baseline."
       ],
+      "evidence": [
+        "Approved secure configuration for each system type",
+        "Report comparing systems with the baseline",
+        "Record of default settings reviewed at installation"
+      ],
       "reviewed": false
     },
     "PR.PS-02": {
@@ -161,6 +226,11 @@
         "Turn on automatic updates where possible and set target timeframes for routine and emergency patches.",
         "Identify software that is near or past its end of support and plan its replacement.",
         "Remove unauthorized programs and unneeded components, such as utilities attackers could misuse."
+      ],
+      "evidence": [
+        "Patch report with dates",
+        "List of unsupported software and replacement plans",
+        "Record of unauthorized software removed"
       ],
       "reviewed": false
     },
@@ -173,6 +243,11 @@
         "Budget and schedule replacements for devices that will lose security support.",
         "Wipe or destroy storage before disposing of devices, and keep a record of what was disposed of and how."
       ],
+      "evidence": [
+        "Hardware replacement plan",
+        "List of devices near end of support",
+        "Disposal certificates or records"
+      ],
       "reviewed": false
     },
     "PR.PS-04": {
@@ -183,6 +258,11 @@
         "List your important systems and cloud services and confirm logging is turned on for each.",
         "Send logs securely to a central place where they can be reviewed and protected from tampering.",
         "Confirm the logs capture key events, such as logins, administrator actions, and configuration changes."
+      ],
+      "evidence": [
+        "Logging settings for key systems",
+        "List of systems that send logs, including cloud services",
+        "Sample log entries"
       ],
       "reviewed": false
     },
@@ -196,6 +276,11 @@
         "Use application allowlisting (permitting only approved programs to run) on high-risk systems.",
         "Configure devices to use a DNS filtering service that blocks known malicious sites."
       ],
+      "evidence": [
+        "List of approved software",
+        "Settings that restrict installation or execution",
+        "DNS filtering settings"
+      ],
       "reviewed": false
     },
     "PR.PS-06": {
@@ -207,6 +292,11 @@
         "Add security reviews and automated vulnerability testing before each release.",
         "Track measures, such as vulnerabilities found before and after release, to see whether your practices are working.",
         "Retire and securely remove software you no longer maintain."
+      ],
+      "evidence": [
+        "Secure development procedure",
+        "Code review or security test results",
+        "Access list for source code"
       ],
       "reviewed": false
     },
@@ -220,6 +310,11 @@
         "Limit which users and devices can reach each important system.",
         "Check that devices are patched and protected before they can connect to sensitive resources."
       ],
+      "evidence": [
+        "Network diagram showing segments",
+        "Firewall rules with last review date",
+        "Guest network settings"
+      ],
       "reviewed": false
     },
     "PR.IR-02": {
@@ -230,6 +325,11 @@
         "Walk through the spaces where equipment sits and note risks such as water pipes, poor ventilation, or flood exposure.",
         "Add protections that fit those risks, such as raised mounting, temperature monitoring, or fire suppression.",
         "Include environmental protection and adequate power and cooling in your requirements for hosting and service providers."
+      ],
+      "evidence": [
+        "Photos of fire, water, power, or temperature protection",
+        "Service provider terms on environmental protection",
+        "Inspection or maintenance records"
       ],
       "reviewed": false
     },
@@ -242,6 +342,11 @@
         "Add redundancy where an outage would be most costly, such as a second internet connection or a backup power supply.",
         "Confirm that backup components take over as expected when a primary component fails."
       ],
+      "evidence": [
+        "Resilience requirements for critical systems",
+        "Design showing redundancy",
+        "Failover test record"
+      ],
       "reviewed": false
     },
     "PR.IR-04": {
@@ -252,6 +357,11 @@
         "Set alerts for storage, bandwidth, and computing use that approach their limits.",
         "Review usage trends periodically and forecast what you will need next.",
         "Plan upgrades or scale cloud resources before limits are reached."
+      ],
+      "evidence": [
+        "Capacity or usage report",
+        "Forecast of future needs",
+        "Alert settings for storage, power, or bandwidth"
       ],
       "reviewed": false
     },
@@ -265,6 +375,11 @@
         "Schedule manual reviews for systems that automated tools cannot monitor well.",
         "Keep reports of findings so you can spot trends and follow up."
       ],
+      "evidence": [
+        "Monitoring tool dashboard or report",
+        "Schedule and record of manual log reviews",
+        "Sample alert and how it was analyzed"
+      ],
       "reviewed": false
     },
     "DE.AE-03": {
@@ -275,6 +390,11 @@
         "Send logs from your key systems and cloud services to one central location.",
         "Use a tool or service that can correlate events across those sources.",
         "Add threat intelligence feeds so related activity can be linked to known attack patterns."
+      ],
+      "evidence": [
+        "List of log sources sent to a central place",
+        "Correlation rules or settings",
+        "Example of an event matched across sources"
       ],
       "reviewed": false
     },
@@ -287,6 +407,11 @@
         "Assign someone to estimate impact and scope when a significant event is detected.",
         "Revisit the estimate as the analysis progresses and record how it changed."
       ],
+      "evidence": [
+        "Event record with estimated impact and scope",
+        "Procedure or scale for estimating impact",
+        "Record of an estimate that was refined"
+      ],
       "reviewed": false
     },
     "DE.AE-06": {
@@ -297,6 +422,11 @@
         "Decide who receives each type of security alert, including any outside provider that monitors for you.",
         "Route alerts into a ticketing system or tracked queue so each one is assigned an owner.",
         "Confirm that responders can reach log findings outside business hours."
+      ],
+      "evidence": [
+        "Alert routing settings and recipients",
+        "Sample ticket created from an alert",
+        "List of staff with access to log findings"
       ],
       "reviewed": false
     },
@@ -309,6 +439,11 @@
         "Make your asset inventory available to whoever analyzes alerts so they know what each system does and how important it is.",
         "Feed threat intelligence into your monitoring tools, or confirm that your monitoring provider does."
       ],
+      "evidence": [
+        "Threat feed settings in detection tools",
+        "Record of an advisory that was analyzed",
+        "Asset inventory available to analysts"
+      ],
       "reviewed": false
     },
     "DE.AE-08": {
@@ -319,6 +454,11 @@
         "Write down what makes an event an incident, such as confirmed unauthorized access, malware on a system, or exposed customer data.",
         "Name who has the authority to declare an incident.",
         "Keep a list of known false positives so they are recognized during the decision."
+      ],
+      "evidence": [
+        "Written criteria for declaring an incident",
+        "Record of an event assessed against the criteria",
+        "List of known false positives"
       ],
       "reviewed": false
     },
@@ -332,6 +472,11 @@
         "Establish what normal traffic looks like and set alerts for significant deviations.",
         "Monitor DNS activity for lookups of known malicious domains."
       ],
+      "evidence": [
+        "Network monitoring settings or report",
+        "Wireless scan results",
+        "Baseline of normal network activity"
+      ],
       "reviewed": false
     },
     "DE.CM-02": {
@@ -342,6 +487,11 @@
         "Keep visitor sign-in records and review them periodically.",
         "Review badge or key-access logs for after-hours entries and repeated failed attempts.",
         "Inspect locks, doors, and alarm equipment for signs of tampering."
+      ],
+      "evidence": [
+        "Badge or door access log review",
+        "Visitor sign-in review",
+        "Record of lock, alarm, and camera checks"
       ],
       "reviewed": false
     },
@@ -354,6 +504,11 @@
         "Review administrator and other privileged account activity on a regular schedule.",
         "Consider creating decoy accounts or files and alerting on any use of them."
       ],
+      "evidence": [
+        "Review of failed or unusual sign-ins",
+        "Alert settings for user activity",
+        "Record of an unusual access pattern that was looked into"
+      ],
       "reviewed": false
     },
     "DE.CM-06": {
@@ -364,6 +519,11 @@
         "List the providers that can access your systems and how each one connects.",
         "Require providers to perform maintenance through accounts whose activity you can log and review.",
         "Review provider activity logs and cloud service audit logs for unexpected actions."
+      ],
+      "evidence": [
+        "Log of provider access to your systems",
+        "Review of cloud or provider activity",
+        "List of providers with remote access"
       ],
       "reviewed": false
     },
@@ -377,6 +537,11 @@
         "Monitor login activity for password guessing and use of stolen credentials.",
         "Check systems for configuration changes that depart from your security baselines."
       ],
+      "evidence": [
+        "Endpoint protection report",
+        "Email and web filtering settings",
+        "Configuration check results"
+      ],
       "reviewed": false
     },
     "RS.MA-01": {
@@ -389,6 +554,11 @@
         "Arrange incident response support, such as an agreement with a response provider or your IT provider, and keep their contact details in the plan.",
         "Note in the plan when to start business continuity or disaster recovery plans."
       ],
+      "evidence": [
+        "Incident response plan",
+        "Record showing the lead named for an incident",
+        "Contact list for outside responders"
+      ],
       "reviewed": false
     },
     "RS.MA-02": {
@@ -399,6 +569,11 @@
         "Name who reviews incoming incident reports and how quickly, within a timeframe you set, the review should start.",
         "Write severity criteria, such as the sensitivity of the data involved and the number of systems or people affected.",
         "Record each report, the triage decision, and the reason for it."
+      ],
+      "evidence": [
+        "Incident report with triage notes",
+        "Severity criteria",
+        "Log of reported incidents"
       ],
       "reviewed": false
     },
@@ -411,6 +586,11 @@
         "Set rules for ranking incidents by scope, likely impact, and urgency.",
         "Decide in advance who chooses between restoring service quickly and preserving the chance to investigate further."
       ],
+      "evidence": [
+        "Incident categories and priority levels",
+        "Incident log with category and priority",
+        "Notes on how a response strategy was chosen"
+      ],
       "reviewed": false
     },
     "RS.MA-04": {
@@ -421,6 +601,11 @@
         "Keep a single log of open incidents with an owner and current status for each.",
         "Define when an incident must be escalated, for example by severity or time without progress, and to whom.",
         "Keep current contact details for internal and external escalation contacts."
+      ],
+      "evidence": [
+        "Incident tracker with current status",
+        "Escalation criteria and contacts",
+        "Record of an incident that was escalated"
       ],
       "reviewed": false
     },
@@ -433,6 +618,11 @@
         "Name who approves the start of recovery.",
         "Consider how recovery steps, such as taking systems offline to restore them, will affect operations, and plan around that."
       ],
+      "evidence": [
+        "Criteria for starting recovery",
+        "Record of a recovery decision",
+        "Notes on expected disruption from recovery"
+      ],
       "reviewed": false
     },
     "RS.AN-03": {
@@ -443,6 +633,11 @@
         "Build a timeline of each significant incident from logs, alerts, and staff accounts.",
         "Identify the weakness that was exploited and why it existed, such as a missed patch or an unclear process.",
         "Record the root causes you find so they can be addressed."
+      ],
+      "evidence": [
+        "Incident timeline",
+        "Root cause analysis",
+        "List of assets affected in an incident"
       ],
       "reviewed": false
     },
@@ -455,6 +650,11 @@
         "Store investigation records where entries cannot be edited or deleted, such as write-once storage.",
         "Make the incident lead responsible for the completeness and integrity of the incident documentation."
       ],
+      "evidence": [
+        "Responder action log",
+        "Protected location for incident records",
+        "Incident report by the incident lead"
+      ],
       "reviewed": false
     },
     "RS.AN-07": {
@@ -465,6 +665,11 @@
         "Write a short evidence-handling procedure covering what to collect, how to copy it, and where to store it.",
         "Record the source, date, time, and collector for every item gathered.",
         "Store evidence securely and log every time it is accessed or transferred."
+      ],
+      "evidence": [
+        "Evidence collection procedure",
+        "Chain-of-custody form",
+        "Stored incident data with source, date, and time"
       ],
       "reviewed": false
     },
@@ -478,6 +683,11 @@
         "Look for signs of persistence, such as new accounts, scheduled tasks, or unfamiliar remote access tools.",
         "Update the incident's estimated scope based on what you find."
       ],
+      "evidence": [
+        "Search results for indicators of compromise",
+        "Record of other systems checked",
+        "Updated estimate of the incident's size"
+      ],
       "reviewed": false
     },
     "RS.CO-02": {
@@ -489,6 +699,11 @@
         "Write a breach notification procedure that names who decides, who sends notices, and what they contain.",
         "Add criteria to your incident response plan for when to contact law enforcement and regulators, and who approves that contact.",
         "Keep current contact details for the parties you may need to notify."
+      ],
+      "evidence": [
+        "Breach notification procedure",
+        "Contractual and legal notification contacts",
+        "Copy of a notification that was sent"
       ],
       "reviewed": false
     },
@@ -502,6 +717,11 @@
         "Agree on crisis communication methods with your critical suppliers before an incident occurs.",
         "Consider joining an information sharing group for your industry."
       ],
+      "evidence": [
+        "Incident communication plan",
+        "Leadership update from an incident or exercise",
+        "Information sharing agreements"
+      ],
       "reviewed": false
     },
     "RS.MI-01": {
@@ -512,6 +732,11 @@
         "Turn on the automatic isolation or quarantine features in your endpoint protection.",
         "Document how to disconnect a device, disable an account, and block network traffic, and who is allowed to do each.",
         "Confirm which containment actions your IT or security provider can take for you and how to request them."
+      ],
+      "evidence": [
+        "Containment steps for common incidents",
+        "Record of a contained incident",
+        "Automatic response settings in security tools"
       ],
       "reviewed": false
     },
@@ -525,6 +750,11 @@
         "Decide when to rebuild a system from a known-good state rather than clean it.",
         "Agree with your IT or security provider on what eradication work they will perform."
       ],
+      "evidence": [
+        "Eradication checklist",
+        "Scan results after cleanup",
+        "Record of accounts or files removed"
+      ],
       "reviewed": false
     },
     "RC.RP-01": {
@@ -535,6 +765,11 @@
         "Make sure your incident response plan includes a recovery section with clear steps and owners.",
         "Brief everyone with recovery duties on the plan and on who must approve each step.",
         "Store the plan where it can be reached even if your main systems are down."
+      ],
+      "evidence": [
+        "Recovery plan with roles and authorizations",
+        "Record of staff briefed on the plan",
+        "Recovery exercise or incident record"
       ],
       "reviewed": false
     },
@@ -547,6 +782,11 @@
         "Add criteria to your incident response plan for choosing recovery actions.",
         "Reassess priorities during recovery as you learn more about the damage and your available resources."
       ],
+      "evidence": [
+        "Prioritized recovery steps",
+        "Record of recovery actions taken",
+        "Notes on changes made to the recovery plan"
+      ],
       "reviewed": false
     },
     "RC.RP-03": {
@@ -557,6 +797,11 @@
         "Scan backups with up-to-date malware detection tools before restoring from them.",
         "Identify the most recent backup made before the incident began.",
         "Verify backup integrity, for example with checksums or a test restore in an isolated environment, before restoring to production."
+      ],
+      "evidence": [
+        "Backup integrity check results",
+        "Malware scan of restoration media",
+        "Checklist used before restoring"
       ],
       "reviewed": false
     },
@@ -569,6 +814,11 @@
         "Have system owners confirm when their systems are back in normal operation.",
         "Monitor restored systems closely for a period after restoration to confirm they perform as expected."
       ],
+      "evidence": [
+        "Restoration order for essential services",
+        "Owner confirmation that a service is restored",
+        "Monitoring results after restoration"
+      ],
       "reviewed": false
     },
     "RC.RP-05": {
@@ -579,6 +829,11 @@
         "Scan restored systems for signs of compromise before reconnecting them.",
         "Confirm that the weakness that allowed the incident has been fixed on each restored system.",
         "Test that restored systems and data work correctly before returning them to users."
+      ],
+      "evidence": [
+        "Checks made before a system returned to production",
+        "Record that the root cause was fixed",
+        "Sign-off that operations are back to normal"
       ],
       "reviewed": false
     },
@@ -591,6 +846,11 @@
         "Use a standard after-action report template covering the incident, actions taken, and lessons learned.",
         "Hold a short review with the people involved before closing the incident."
       ],
+      "evidence": [
+        "Criteria for ending recovery",
+        "After-action report",
+        "Declaration that recovery is complete"
+      ],
       "reviewed": false
     },
     "RC.CO-03": {
@@ -602,6 +862,11 @@
         "Prepare a status update format covering what is restored, what is not, and expected next steps.",
         "Agree with critical suppliers on how you will communicate with each other during recovery."
       ],
+      "evidence": [
+        "Restoration progress updates",
+        "List of who receives recovery updates",
+        "Supplier contacts and sharing rules"
+      ],
       "reviewed": false
     },
     "RC.CO-04": {
@@ -612,6 +877,11 @@
         "Decide who approves public statements about incidents and which channels you will use, such as your website or customer email.",
         "Prepare message templates for likely incident types in advance.",
         "Include in each update what you are doing to recover and to prevent the incident from happening again."
+      ],
+      "evidence": [
+        "Approved public statement or template",
+        "List of people authorized to speak publicly",
+        "Breach notification procedure"
       ],
       "reviewed": false
     }

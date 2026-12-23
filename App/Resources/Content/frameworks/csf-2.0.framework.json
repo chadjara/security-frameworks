@@ -398,6 +398,11 @@
      "List the few activities that would most directly stop you delivering that mission if they were disrupted.",
      "Share the mission statement with whoever makes security and technology decisions, and refer to it when ranking risks."
     ],
+    "evidence": [
+     "Mission statement or service strategy",
+     "Risk register or risk notes that refer to the mission",
+     "Meeting notes where priorities were set against the mission"
+    ],
     "reviewed": false
    }
   },
@@ -432,6 +437,11 @@
      "List the groups inside and outside the organization who rely on or oversee how you handle security.",
      "Write down what each group expects, for example customer privacy, partner reliability, or regulator reporting.",
      "Review the list when you set security priorities, and update it when you gain a major customer, partner, or regulator."
+    ],
+    "evidence": [
+     "List of internal and external stakeholders and what they expect",
+     "Customer, partner, or regulator requests about security and privacy",
+     "Notes showing how those expectations shaped priorities"
     ],
     "reviewed": false
    }
@@ -473,6 +483,11 @@
      "Assign someone to watch for new or changed requirements and report them to leadership.",
      "Check that your security plans address each requirement on the list."
     ],
+    "evidence": [
+     "Register of the laws, regulations, and contracts that apply, with an owner",
+     "Security and privacy terms from customer and supplier agreements",
+     "Record of the last review of legal and contractual changes"
+    ],
     "reviewed": false
    }
   },
@@ -513,6 +528,11 @@
      "Set a target for how quickly each critical service must be restored and how it should operate during an attack or recovery.",
      "Share these priorities and targets with the staff who run the services and, where appropriate, with key customers."
     ],
+    "evidence": [
+     "List of critical services and the criteria used to choose them",
+     "Business impact analysis",
+     "Resilience objectives, such as how long each service can be down"
+    ],
     "reviewed": false
    }
   },
@@ -547,6 +567,11 @@
      "List the outside providers and resources your daily operations rely on, including internet, power, cloud services, and key vendors.",
      "Note which business functions and systems would stop if each one failed.",
      "Flag the dependencies that have no backup or alternative, and share that list with the people responsible for continuity planning."
+    ],
+    "evidence": [
+     "Inventory of external dependencies and the functions that rely on them",
+     "List of single points of failure for critical services",
+     "Message or meeting record sharing dependencies with planners"
     ],
     "reviewed": false
    }
@@ -586,6 +611,11 @@
      "Draft a few cybersecurity objectives tied to your business goals, each with a way to measure it.",
      "Review the draft with the owners or senior leaders and agree on a final version.",
      "Add a review of these objectives to your annual planning cycle and to your response to any major change in the business."
+    ],
+    "evidence": [
+     "Written cybersecurity risk objectives with measures",
+     "Record of leadership agreeing to the objectives",
+     "Latest progress report against the objectives"
     ],
     "reviewed": false
    }
@@ -627,6 +657,11 @@
      "Share the statements with the people who make technology and security decisions.",
      "Set a time to revisit them, for example during annual planning."
     ],
+    "evidence": [
+     "Risk appetite statement approved by leadership",
+     "Risk tolerance limits for key systems or processes",
+     "Record of the last review of both statements"
+    ],
     "reviewed": false
    }
   },
@@ -665,6 +700,11 @@
      "Add your main cybersecurity risks to the list or process you use for other business risks, or start one if none exists.",
      "Include whoever manages cybersecurity in business risk and planning discussions.",
      "Agree on the conditions under which a cybersecurity risk must be raised with owners or senior leaders."
+    ],
+    "evidence": [
+     "Enterprise risk register that includes cybersecurity risks",
+     "Criteria for escalating a cybersecurity risk",
+     "Agenda or notes from a risk planning meeting that covered cybersecurity"
     ],
     "reviewed": false
    }
@@ -706,6 +746,11 @@
      "Write down when it is acceptable to rely on a provider for part of your security, such as cloud hosting or a managed security service.",
      "Share this guidance with anyone who signs up for services or approves technology purchases."
     ],
+    "evidence": [
+     "Criteria for accepting or avoiding risk, by data classification",
+     "Cybersecurity insurance decision or policy",
+     "Conditions for outsourcing and cloud shared responsibility"
+    ],
     "reviewed": false
    }
   },
@@ -740,6 +785,11 @@
      "Agree how often, and in what form, leadership will receive a cybersecurity update.",
      "Name a contact in each department for raising cybersecurity concerns, and tell staff who it is.",
      "Make sure the people who buy services or manage vendors know where to report supplier security concerns."
+    ],
+    "evidence": [
+     "Schedule and format for cybersecurity updates to leadership",
+     "Contact list or communication plan across departments",
+     "A recent leadership update"
     ],
     "reviewed": false
    }
@@ -785,6 +835,11 @@
      "Define a short list of risk categories and the rating at which a risk must be escalated.",
      "Walk the people who record or review risks through the method."
     ],
+    "evidence": [
+     "Documented method for scoring and prioritizing risks",
+     "Risk register or template with categories and owners",
+     "Message or training that introduced the method to its users"
+    ],
     "reviewed": false
    }
   },
@@ -823,6 +878,11 @@
      "Add a standing question about opportunities to your risk reviews, such as where security improvements could help win work or enable new services.",
      "Use a strengths, weaknesses, opportunities, and threats exercise during planning to surface positive risks.",
      "Record promising opportunities and stretch goals in your risk register and rank them alongside other risks."
+    ],
+    "evidence": [
+     "Analysis of strengths, weaknesses, opportunities, and threats",
+     "Risk register entries for opportunities",
+     "Meeting notes where opportunities were discussed with risks"
     ],
     "reviewed": false
    }
@@ -866,6 +926,11 @@
      "Agree among owners or senior leaders who is accountable for cybersecurity risk and what each leader's role is.",
      "Have leaders talk about security expectations in staff meetings, using real-world incidents as examples.",
      "Ask whoever leads cybersecurity to maintain a written risk strategy, and review it with leadership at least once a year and after major events."
+    ],
+    "evidence": [
+     "Cybersecurity strategy with leadership roles",
+     "Record of the latest leadership review of the risk strategy",
+     "Leadership messages about security expectations and culture"
     ],
     "reviewed": false
    }
@@ -915,6 +980,11 @@
      "Add cybersecurity duties to relevant job descriptions and performance reviews.",
      "Share the assignments so everyone knows whom to go to."
     ],
+    "evidence": [
+     "Policy or responsibility matrix naming who is accountable for what",
+     "Job descriptions with cybersecurity duties",
+     "Performance goals for people in these roles"
+    ],
     "reviewed": false
    }
   },
@@ -953,6 +1023,11 @@
      "Compare the tasks in your security strategy and policies with the people, time, and budget currently assigned to them.",
      "Identify gaps where important work is unfunded or unowned, and decide whether to fund, outsource, or accept each one.",
      "Schedule a periodic management review of cybersecurity resources and authority."
+    ],
+    "evidence": [
+     "Budget or staffing plan for cybersecurity",
+     "Record of management reviewing resources and authority",
+     "Investment decisions tied to planned risk responses"
     ],
     "reviewed": false
    }
@@ -997,6 +1072,11 @@
      "Make sure HR notifies whoever manages access when someone changes roles or leaves.",
      "Decide which roles are sensitive and require background checks before hiring and at intervals you define.",
      "Include following security policies in role expectations and in your disciplinary process."
+    ],
+    "evidence": [
+     "Onboarding and offboarding checklists with security steps",
+     "Background check procedure for sensitive roles",
+     "Signed acknowledgments of security obligations"
     ],
     "reviewed": false
    }
@@ -1046,6 +1126,11 @@
      "Share it with all staff and ask each person to confirm they have read it.",
      "Explain what happens when the policy is not followed, and apply that consistently."
     ],
+    "evidence": [
+     "Approved cybersecurity policy with approval date",
+     "Staff acknowledgments of the policy",
+     "Supporting procedures and where they are published"
+    ],
     "reviewed": false
    }
   },
@@ -1089,6 +1174,11 @@
      "List the events that should trigger an early review, such as adopting a new technology, signing a new type of contract, or a change in law.",
      "Record what changed in each version and notify staff of updates."
     ],
+    "evidence": [
+     "Policy revision history",
+     "Record of the latest policy review and what triggered it",
+     "Message announcing the updated policy"
+    ],
     "reviewed": false
    }
   },
@@ -1123,6 +1213,11 @@
      "Set a regular time, for example once a year, for leadership to review the results of the cybersecurity strategy.",
      "Ask whether recent security decisions helped the business meet its objectives, and gather examples.",
      "Ask staff where security measures slow down work, and decide whether those measures should change."
+    ],
+    "evidence": [
+     "Notes from the latest strategy review by leadership",
+     "Record of changes made to the strategy",
+     "Results or metrics leadership used in the review"
     ],
     "reviewed": false
    }
@@ -1163,6 +1258,11 @@
      "Review findings from any audits, assessments, or customer security questionnaires for gaps.",
      "After each significant incident, ask whether the strategy needs to change and record the decision."
     ],
+    "evidence": [
+     "Audit findings and how they were addressed",
+     "Record of strategy changes after audits or incidents",
+     "Review of oversight for people in cybersecurity roles"
+    ],
     "reviewed": false
    }
   },
@@ -1201,6 +1301,11 @@
      "Pick a handful of measures that show how security is working, such as time to apply critical updates or the share of staff trained.",
      "Collect them on a schedule you define and report them to leadership.",
      "Review trends with leadership and agree on adjustments when measures move the wrong way."
+    ],
+    "evidence": [
+     "Performance and risk indicators with recent values",
+     "Report to senior leadership with those metrics",
+     "List of adjustments made because of the results"
     ],
     "reviewed": false
    }
@@ -1245,6 +1350,11 @@
      "Draft a short policy and procedure for evaluating, contracting with, and monitoring suppliers.",
      "Agree on the approach with the people who buy, use, and manage suppliers, and set milestones for putting it in place.",
      "Set up a regular check-in between the functions involved, such as IT, legal, and operations."
+    ],
+    "evidence": [
+     "Supply chain risk management plan with milestones",
+     "Supplier security policy and procedures",
+     "Record of stakeholders agreeing to the program"
     ],
     "reviewed": false
    }
@@ -1306,6 +1416,11 @@
      "Add those responsibilities and reporting expectations to contracts or service agreements.",
      "Tell staff who work with suppliers what each supplier is and is not responsible for."
     ],
+    "evidence": [
+     "Responsibility matrix for supplier security",
+     "Shared responsibility terms in supplier agreements",
+     "Rules for reporting and sharing information with suppliers"
+    ],
     "reviewed": false
    }
   },
@@ -1350,6 +1465,11 @@
      "Define when a supplier risk is serious enough to raise with senior management.",
      "Include supplier issues in your regular lessons-learned and improvement reviews."
     ],
+    "evidence": [
+     "Risk register entries for supplier risks",
+     "Record of a supplier risk escalated to senior management",
+     "Integrated control set or procedure covering supplier risk"
+    ],
     "reviewed": false
    }
   },
@@ -1384,6 +1504,11 @@
      "Build a list of all suppliers, starting from accounts payable records and subscriptions.",
      "Define criticality criteria, such as data access, system access, and impact if the supplier failed.",
      "Rate each supplier against the criteria and mark the most critical ones for closer attention."
+    ],
+    "evidence": [
+     "Supplier list with a criticality rating for each",
+     "Criteria used to rate suppliers",
+     "Date and results of the last supplier list review"
     ],
     "reviewed": false
    }
@@ -1453,6 +1578,11 @@
      "Add the clauses to new contracts, and to existing contracts when they come up for renewal.",
      "Keep a record of which suppliers have agreed to which requirements."
     ],
+    "evidence": [
+     "Standard security terms for contracts",
+     "Signed agreement that includes the security terms",
+     "List of security requirements by supplier criticality"
+    ],
     "reviewed": false
    }
   },
@@ -1496,6 +1626,11 @@
      "Review the answers and any evidence they provide before approving the supplier.",
      "Record the assessment result and any conditions or risk reductions agreed before signing.",
      "For critical products, confirm they come from the genuine source and have not been altered."
+    ],
+    "evidence": [
+     "Completed due diligence questionnaire or review",
+     "Risk assessment made before signing a supplier",
+     "Checks of authenticity for critical products"
     ],
     "reviewed": false
    }
@@ -1545,6 +1680,11 @@
      "Watch for breaches, ownership changes, or service problems at critical suppliers, and reassess when they occur.",
      "Plan how you would keep operating if a critical supplier suddenly became unavailable."
     ],
+    "evidence": [
+     "Supplier risk assessments with dates",
+     "Reviewed supplier reports or attestations",
+     "Plan for an unexpected supplier interruption"
+    ],
     "reviewed": false
    }
   },
@@ -1593,6 +1733,11 @@
      "Invite critical suppliers to take part in an incident response exercise.",
      "Hold a joint review with the supplier after any incident that involves them."
     ],
+    "evidence": [
+     "Incident response plan naming supplier roles and contacts",
+     "Exercise record that included a critical supplier",
+     "Notes from a joint lessons-learned session"
+    ],
     "reviewed": false
    }
   },
@@ -1640,6 +1785,11 @@
      "Configure systems to get software updates only from the vendor's official, verified channels.",
      "Allow only approved supplier personnel to perform maintenance on supplier products.",
      "Report periodically to leadership on how you confirm that acquired technology is authentic and untampered."
+    ],
+    "evidence": [
+     "Provenance records for acquired technology",
+     "List of approved maintenance personnel from suppliers",
+     "Report to leaders on authenticity of acquired components"
     ],
     "reviewed": false
    }
@@ -1697,6 +1847,11 @@
      "Identify products nearing the end of vendor support and plan their replacement.",
      "For critical suppliers, outline how you would move to an alternative if the relationship ended abruptly."
     ],
+    "evidence": [
+     "Supplier offboarding checklist",
+     "Record of access removed when a relationship ended",
+     "Confirmation that data was returned or destroyed"
+    ],
     "reviewed": false
    }
   },
@@ -1732,6 +1887,11 @@
      "Include phones, printers, routers, cameras, and other connected devices, not only computers.",
      "Assign someone to update the list when devices are bought, reassigned, or retired.",
      "Consider a tool that detects new devices on your network and flags them for review."
+    ],
+    "evidence": [
+     "Hardware inventory with owners and locations",
+     "Network scan or device management report",
+     "Record of the last inventory check"
     ],
     "reviewed": false
    }
@@ -1772,6 +1932,11 @@
      "Record the systems your organization runs and the software each one includes.",
      "Review the list at a frequency you define and whenever new software or services are adopted.",
      "Use device management or inventory tools to detect software changes automatically where possible."
+    ],
+    "evidence": [
+     "Software and services inventory",
+     "List of systems and their owners",
+     "Report of installed software from a management tool"
     ],
     "reviewed": false
    }
@@ -1817,6 +1982,11 @@
      "Document which network ports and services your systems are expected to use.",
      "Update the diagrams when you add systems, services, or connections."
     ],
+    "evidence": [
+     "Network diagram with date",
+     "Data flow map, including third parties and cloud services",
+     "List of expected ports, protocols, and services"
+    ],
     "reviewed": false
    }
   },
@@ -1851,6 +2021,11 @@
      "List every external service your organization uses, including free tools, with the business owner and the data each holds.",
      "Check billing and expense records for subscriptions that are not on the list.",
      "Require that new services be added to the list, and reviewed for security, before they are used."
+    ],
+    "evidence": [
+     "Inventory of external and cloud services",
+     "Approval step that adds a new service to the inventory",
+     "Billing or single sign-on report used to confirm the list"
     ],
     "reviewed": false
    }
@@ -1890,6 +2065,11 @@
      "Define a few priority levels and the criteria for each, such as data sensitivity and the effect on operations if the asset were lost.",
      "Assign a priority to each item in your hardware, software, service, and data inventories.",
      "Review priorities at an interval you define and after major changes, such as a new line of business or an acquisition."
+    ],
+    "evidence": [
+     "Criteria for prioritizing assets",
+     "Asset list with priorities assigned",
+     "Record of the last priority review"
     ],
     "reviewed": false
    }
@@ -1934,6 +2114,11 @@
      "List the systems, services, and locations where each type is stored, and name an owner for each.",
      "Label the data, or the systems that hold it, with a classification.",
      "Search shared drives and cloud storage periodically for sensitive data in unexpected places."
+    ],
+    "evidence": [
+     "List of data types you track",
+     "Data inventory with location, owner, and classification",
+     "Results of a data discovery scan or search"
     ],
     "reviewed": false
    }
@@ -1999,6 +2184,11 @@
      "Wipe or destroy storage before any device is retired, reassigned, or sent for repair, and keep a record.",
      "Provide a secure way to dispose of paper records and removable media, such as a shredder or a disposal service."
     ],
+    "evidence": [
+     "Setup checklist for new systems",
+     "Disposal or sanitization records",
+     "Data retention policy and destruction records"
+    ],
     "reviewed": false
    }
   },
@@ -2051,6 +2241,11 @@
      "Record each confirmed vulnerability with the affected asset, its severity, and an owner.",
      "Review locations that house critical equipment, and processes such as payment approvals, for weaknesses that could be exploited."
     ],
+    "evidence": [
+     "Vulnerability scan report",
+     "List of recorded vulnerabilities and their status",
+     "Design, code, or facility assessment results"
+    ],
     "reviewed": false
    }
   },
@@ -2090,6 +2285,11 @@
      "Join an information sharing group for your industry or region, if one exists.",
      "Assign someone to review alerts on a regular schedule and pass on anything that affects your systems.",
      "Turn on threat intelligence features in your existing security tools where they are available."
+    ],
+    "evidence": [
+     "Subscriptions to advisories or information sharing groups",
+     "Record of an advisory that was reviewed and acted on",
+     "Threat feed settings in a security tool"
     ],
     "reviewed": false
    }
@@ -2131,6 +2331,11 @@
      "Set up a way to identify insider threats, such as reviewing unusual access by staff.",
      "Update the threat list when you see new advisories or experience an incident."
     ],
+    "evidence": [
+     "List of threats relevant to your organization",
+     "Threat intelligence summary",
+     "Notes on insider threats considered"
+    ],
     "reviewed": false
    }
   },
@@ -2171,6 +2376,11 @@
      "Record the estimates in your risk register.",
      "Note where one failure could trigger others, such as an email outage stopping order processing."
     ],
+    "evidence": [
+     "Risk register with likelihood and impact",
+     "Notes from a session with business leaders on risk scenarios",
+     "List of business impacts, including cascading failures"
+    ],
     "reviewed": false
    }
   },
@@ -2205,6 +2415,11 @@
      "For each risk in your register, combine its likelihood and impact into an overall rating using your agreed method.",
      "Rank the risks and use the ranking to decide where to spend time and budget.",
      "For your most sensitive data or systems, walk through how an attacker might reach them to identify the protections you need."
+    ],
+    "evidence": [
+     "Risk assessment with ranked risks",
+     "Threat model for important data or systems",
+     "Record of spending or work prioritized by risk"
     ],
     "reviewed": false
    }
@@ -2254,6 +2469,11 @@
      "Review progress at regular meetings and update the risk register.",
      "Tell the people affected about planned changes, starting with the highest-priority ones."
     ],
+    "evidence": [
+     "Risk response decisions with the reason for each",
+     "Plan of action with milestones and owners",
+     "Update to stakeholders on planned responses"
+    ],
     "reviewed": false
    }
   },
@@ -2298,6 +2518,11 @@
      "Keep a list of approved exceptions to security rules, each with an owner, the risk, and a review or end date.",
      "Review the exception list periodically and close or renew each entry."
     ],
+    "evidence": [
+     "Change request with approval and rollback plan",
+     "Exception record with its related risk",
+     "Review of accepted risks and their planned actions"
+    ],
     "reviewed": false
    }
   },
@@ -2334,6 +2559,11 @@
      "Define steps for confirming a report, assessing its impact, responding, and informing the reporter.",
      "Follow the information sharing terms in supplier contracts when exchanging vulnerability information."
     ],
+    "evidence": [
+     "Procedure for receiving and handling vulnerability reports",
+     "Contact point for disclosures",
+     "Record of a disclosure that was handled"
+    ],
     "reviewed": false
    }
   },
@@ -2365,6 +2595,11 @@
      "Download software only from official sources, and verify digital signatures or checksums (codes that confirm a file is unaltered) where they are provided.",
      "Inspect critical hardware on arrival for signs of tampering or counterfeiting."
     ],
+    "evidence": [
+     "Purchasing checklist with authenticity checks",
+     "Signature or hash verification record",
+     "Record of buying from an authorized source"
+    ],
     "reviewed": false
    }
   },
@@ -2395,6 +2630,11 @@
      "Use your supplier criticality criteria to decide which prospective suppliers need a full assessment.",
      "Assess each critical supplier against your business and security requirements before signing, including how they manage their own suppliers.",
      "Document the result and any conditions for approval, and keep it with the contract file."
+    ],
+    "evidence": [
+     "Assessment of a critical supplier made before purchase",
+     "Requirements the supplier was assessed against",
+     "Decision record that used the assessment"
     ],
     "reviewed": false
    }
@@ -2434,6 +2674,11 @@
      "Complete a self-assessment of your cybersecurity program, such as this one, at a frequency you define.",
      "Consider an independent assessment of your most critical services.",
      "Record each finding as an improvement item with an owner and a priority."
+    ],
+    "evidence": [
+     "Self-assessment or audit report",
+     "List of improvements with owners",
+     "Results of automated checks against your chosen requirements"
     ],
     "reviewed": false
    }
@@ -2487,6 +2732,11 @@
      "Consider a penetration test of your highest-risk systems, with leadership approval.",
      "Record the improvements identified and assign an owner to each."
     ],
+    "evidence": [
+     "Exercise or test report",
+     "Penetration test summary",
+     "Improvement actions from exercises"
+    ],
     "reviewed": false
    }
   },
@@ -2526,6 +2776,11 @@
      "Hold lessons-learned sessions with suppliers whose services affect your security.",
      "Review your security policies and procedures on a schedule you define, for example once a year, to incorporate lessons learned.",
      "Track a few operational measures over time, such as time to apply updates, to spot trends."
+    ],
+    "evidence": [
+     "Lessons-learned notes",
+     "Record of the latest procedure review",
+     "Operational security metrics over time"
     ],
     "reviewed": false
    }
@@ -2575,6 +2830,11 @@
      "Share each plan, and each update, with everyone who has a role in it.",
      "Set a review date for each plan, and update it after exercises, incidents, or major changes."
     ],
+    "evidence": [
+     "Incident response, continuity, and recovery plans",
+     "Vulnerability management plan",
+     "Revision history and distribution list for the plans"
+    ],
     "reviewed": false
    }
   },
@@ -2619,6 +2879,11 @@
      "Give each authorized device a unique identifier and label hardware so it can be matched to your inventory.",
      "Revoke credentials promptly when people leave, services are retired, or devices are disposed of."
     ],
+    "evidence": [
+     "Access request with approval",
+     "List of credentials, keys, and certificates with owners",
+     "Record of credentials revoked when someone left"
+    ],
     "reviewed": false
    }
   },
@@ -2653,6 +2918,11 @@
      "Decide which identity checks are needed before granting each kind of access, with stronger checks for more sensitive access.",
      "Verify identity in person or through a trusted process before issuing credentials to new staff, contractors, and others.",
      "Replace shared logins with individual accounts so every action can be traced to one person."
+    ],
+    "evidence": [
+     "Identity verification procedure for new users",
+     "Enrollment record for a recent hire",
+     "Check that no accounts are shared"
     ],
     "reviewed": false
    }
@@ -2698,6 +2968,11 @@
      "Decide how often sessions and device connections must reauthenticate, based on the risk of what they reach.",
      "Document how authorized people can reach accounts essential to safety during an emergency."
     ],
+    "evidence": [
+     "Screenshot of multi-factor authentication settings",
+     "Password policy settings",
+     "Procedure for emergency access to essential accounts"
+    ],
     "reviewed": false
    }
   },
@@ -2737,6 +3012,11 @@
      "Confirm that each integration uses a standards-based protocol with signing, and encryption where supported, turned on.",
      "Check that every receiving service validates assertion signatures and rejects assertions that fail validation.",
      "Follow your identity provider's configuration guidance and revisit integrations when that guidance changes."
+    ],
+    "evidence": [
+     "Single sign-on configuration",
+     "List of systems that rely on federated logins",
+     "Test or setting showing signatures are validated"
     ],
     "reviewed": false
    }
@@ -2782,6 +3062,11 @@
      "Review access periodically and whenever someone changes roles or leaves, and rescind what is no longer needed.",
      "Split critical tasks, such as approving and sending payments, between different people."
     ],
+    "evidence": [
+     "Access control policy",
+     "Latest access review with changes made",
+     "List of duties that are split between people"
+    ],
     "reviewed": false
    }
   },
@@ -2821,6 +3106,11 @@
      "Lock those areas and limit keys or badges to the people who need them.",
      "Escort visitors and vendors whenever they are in sensitive areas.",
      "Add monitoring, such as an alarm or camera, where the risk justifies it."
+    ],
+    "evidence": [
+     "Photos of locks, alarms, or cameras",
+     "Visitor log",
+     "List of people with keys or badges"
     ],
     "reviewed": false
    }
@@ -2870,6 +3160,11 @@
      "Check understanding periodically, for example with quizzes or simulated phishing messages.",
      "Schedule refreshers and update the content as attack methods change."
     ],
+    "evidence": [
+     "Training completion report",
+     "Training materials or course outline",
+     "Results of a quiz or phishing exercise"
+    ],
     "reviewed": false
    }
   },
@@ -2913,6 +3208,11 @@
      "Provide training tailored to each role, such as payment fraud for finance or secure administration for IT.",
      "Include contractors and other third parties who fill those roles.",
      "Assess understanding periodically and refresh the training on a set schedule."
+    ],
+    "evidence": [
+     "List of roles that need extra training",
+     "Completion records for role-based training",
+     "Course outline for a specialized role"
     ],
     "reviewed": false
    }
@@ -2961,6 +3261,11 @@
      "Confirm that databases, file shares, and cloud storage holding sensitive data are encrypted.",
      "Restrict the use of USB drives and other removable media, and lock up any that hold unencrypted sensitive information."
     ],
+    "evidence": [
+     "Screenshot of disk or database encryption settings",
+     "Device report showing encryption status",
+     "Removable media rules"
+    ],
     "reviewed": false
    }
   },
@@ -3005,6 +3310,11 @@
      "Decide whether to block personal email and file-sharing services on work devices and networks.",
      "Use made-up or masked data, rather than real customer records, for development and testing."
     ],
+    "evidence": [
+     "Encryption settings for email, web, and remote access",
+     "Rules that block or encrypt sensitive outgoing messages",
+     "Record that test systems hold no production data"
+    ],
     "reviewed": false
    }
   },
@@ -3039,6 +3349,11 @@
      "Identify the systems that process your most sensitive data, including shared servers and cloud hosts.",
      "Ask your developers or software providers how their applications clear sensitive data from memory after use.",
      "Use platform features that isolate users and processes from each other, and avoid running sensitive workloads alongside untrusted ones."
+    ],
+    "evidence": [
+     "Settings that isolate users and processes",
+     "Product documentation on how memory is protected and cleared",
+     "Configuration review of systems that handle confidential data"
     ],
     "reviewed": false
    }
@@ -3084,6 +3399,11 @@
      "Restrict who can change or delete backups.",
      "Restore a sample of each type of data on a regular schedule and record the results."
     ],
+    "evidence": [
+     "Backup schedule and job report",
+     "Restore test record with date and result",
+     "Record of offline and offsite copies"
+    ],
     "reviewed": false
    }
   },
@@ -3123,6 +3443,11 @@
      "Change default passwords and turn off features and services you do not use.",
      "Review security-related default settings whenever you install or upgrade software.",
      "Check systems periodically, or with automated tools, for changes from the baseline."
+    ],
+    "evidence": [
+     "Approved secure configuration for each system type",
+     "Report comparing systems with the baseline",
+     "Record of default settings reviewed at installation"
     ],
     "reviewed": false
    }
@@ -3175,6 +3500,11 @@
      "Identify software that is near or past its end of support and plan its replacement.",
      "Remove unauthorized programs and unneeded components, such as utilities attackers could misuse."
     ],
+    "evidence": [
+     "Patch report with dates",
+     "List of unsupported software and replacement plans",
+     "Record of unauthorized software removed"
+    ],
     "reviewed": false
    }
   },
@@ -3214,6 +3544,11 @@
      "Budget and schedule replacements for devices that will lose security support.",
      "Wipe or destroy storage before disposing of devices, and keep a record of what was disposed of and how."
     ],
+    "evidence": [
+     "Hardware replacement plan",
+     "List of devices near end of support",
+     "Disposal certificates or records"
+    ],
     "reviewed": false
    }
   },
@@ -3252,6 +3587,11 @@
      "List your important systems and cloud services and confirm logging is turned on for each.",
      "Send logs securely to a central place where they can be reviewed and protected from tampering.",
      "Confirm the logs capture key events, such as logins, administrator actions, and configuration changes."
+    ],
+    "evidence": [
+     "Logging settings for key systems",
+     "List of systems that send logs, including cloud services",
+     "Sample log entries"
     ],
     "reviewed": false
    }
@@ -3297,6 +3637,11 @@
      "Use application allowlisting (permitting only approved programs to run) on high-risk systems.",
      "Configure devices to use a DNS filtering service that blocks known malicious sites."
     ],
+    "evidence": [
+     "List of approved software",
+     "Settings that restrict installation or execution",
+     "DNS filtering settings"
+    ],
     "reviewed": false
    }
   },
@@ -3336,6 +3681,11 @@
      "Add security reviews and automated vulnerability testing before each release.",
      "Track measures, such as vulnerabilities found before and after release, to see whether your practices are working.",
      "Retire and securely remove software you no longer maintain."
+    ],
+    "evidence": [
+     "Secure development procedure",
+     "Code review or security test results",
+     "Access list for source code"
     ],
     "reviewed": false
    }
@@ -3381,6 +3731,11 @@
      "Limit which users and devices can reach each important system.",
      "Check that devices are patched and protected before they can connect to sensitive resources."
     ],
+    "evidence": [
+     "Network diagram showing segments",
+     "Firewall rules with last review date",
+     "Guest network settings"
+    ],
     "reviewed": false
    }
   },
@@ -3415,6 +3770,11 @@
      "Walk through the spaces where equipment sits and note risks such as water pipes, poor ventilation, or flood exposure.",
      "Add protections that fit those risks, such as raised mounting, temperature monitoring, or fire suppression.",
      "Include environmental protection and adequate power and cooling in your requirements for hosting and service providers."
+    ],
+    "evidence": [
+     "Photos of fire, water, power, or temperature protection",
+     "Service provider terms on environmental protection",
+     "Inspection or maintenance records"
     ],
     "reviewed": false
    }
@@ -3455,6 +3815,11 @@
      "Add redundancy where an outage would be most costly, such as a second internet connection or a backup power supply.",
      "Confirm that backup components take over as expected when a primary component fails."
     ],
+    "evidence": [
+     "Resilience requirements for critical systems",
+     "Design showing redundancy",
+     "Failover test record"
+    ],
     "reviewed": false
    }
   },
@@ -3489,6 +3854,11 @@
      "Set alerts for storage, bandwidth, and computing use that approach their limits.",
      "Review usage trends periodically and forecast what you will need next.",
      "Plan upgrades or scale cloud resources before limits are reached."
+    ],
+    "evidence": [
+     "Capacity or usage report",
+     "Forecast of future needs",
+     "Alert settings for storage, power, or bandwidth"
     ],
     "reviewed": false
    }
@@ -3534,6 +3904,11 @@
      "Schedule manual reviews for systems that automated tools cannot monitor well.",
      "Keep reports of findings so you can spot trends and follow up."
     ],
+    "evidence": [
+     "Monitoring tool dashboard or report",
+     "Schedule and record of manual log reviews",
+     "Sample alert and how it was analyzed"
+    ],
     "reviewed": false
    }
   },
@@ -3573,6 +3948,11 @@
      "Use a tool or service that can correlate events across those sources.",
      "Add threat intelligence feeds so related activity can be linked to known attack patterns."
     ],
+    "evidence": [
+     "List of log sources sent to a central place",
+     "Correlation rules or settings",
+     "Example of an event matched across sources"
+    ],
     "reviewed": false
    }
   },
@@ -3607,6 +3987,11 @@
      "Define a few impact levels based on which systems, data, and customers are affected.",
      "Assign someone to estimate impact and scope when a significant event is detected.",
      "Revisit the estimate as the analysis progresses and record how it changed."
+    ],
+    "evidence": [
+     "Event record with estimated impact and scope",
+     "Procedure or scale for estimating impact",
+     "Record of an estimate that was refined"
     ],
     "reviewed": false
    }
@@ -3651,6 +4036,11 @@
      "Route alerts into a ticketing system or tracked queue so each one is assigned an owner.",
      "Confirm that responders can reach log findings outside business hours."
     ],
+    "evidence": [
+     "Alert routing settings and recipients",
+     "Sample ticket created from an alert",
+     "List of staff with access to log findings"
+    ],
     "reviewed": false
    }
   },
@@ -3690,6 +4080,11 @@
      "Make your asset inventory available to whoever analyzes alerts so they know what each system does and how important it is.",
      "Feed threat intelligence into your monitoring tools, or confirm that your monitoring provider does."
     ],
+    "evidence": [
+     "Threat feed settings in detection tools",
+     "Record of an advisory that was analyzed",
+     "Asset inventory available to analysts"
+    ],
     "reviewed": false
    }
   },
@@ -3724,6 +4119,11 @@
      "Write down what makes an event an incident, such as confirmed unauthorized access, malware on a system, or exposed customer data.",
      "Name who has the authority to declare an incident.",
      "Keep a list of known false positives so they are recognized during the decision."
+    ],
+    "evidence": [
+     "Written criteria for declaring an incident",
+     "Record of an event assessed against the criteria",
+     "List of known false positives"
     ],
     "reviewed": false
    }
@@ -3773,6 +4173,11 @@
      "Establish what normal traffic looks like and set alerts for significant deviations.",
      "Monitor DNS activity for lookups of known malicious domains."
     ],
+    "evidence": [
+     "Network monitoring settings or report",
+     "Wireless scan results",
+     "Baseline of normal network activity"
+    ],
     "reviewed": false
    }
   },
@@ -3816,6 +4221,11 @@
      "Review badge or key-access logs for after-hours entries and repeated failed attempts.",
      "Inspect locks, doors, and alarm equipment for signs of tampering."
     ],
+    "evidence": [
+     "Badge or door access log review",
+     "Visitor sign-in review",
+     "Record of lock, alarm, and camera checks"
+    ],
     "reviewed": false
    }
   },
@@ -3855,6 +4265,11 @@
      "Review administrator and other privileged account activity on a regular schedule.",
      "Consider creating decoy accounts or files and alerting on any use of them."
     ],
+    "evidence": [
+     "Review of failed or unusual sign-ins",
+     "Alert settings for user activity",
+     "Record of an unusual access pattern that was looked into"
+    ],
     "reviewed": false
    }
   },
@@ -3889,6 +4304,11 @@
      "List the providers that can access your systems and how each one connects.",
      "Require providers to perform maintenance through accounts whose activity you can log and review.",
      "Review provider activity logs and cloud service audit logs for unexpected actions."
+    ],
+    "evidence": [
+     "Log of provider access to your systems",
+     "Review of cloud or provider activity",
+     "List of providers with remote access"
     ],
     "reviewed": false
    }
@@ -3938,6 +4358,11 @@
      "Monitor login activity for password guessing and use of stolen credentials.",
      "Check systems for configuration changes that depart from your security baselines."
     ],
+    "evidence": [
+     "Endpoint protection report",
+     "Email and web filtering settings",
+     "Configuration check results"
+    ],
     "reviewed": false
    }
   },
@@ -3982,6 +4407,11 @@
      "Arrange incident response support, such as an agreement with a response provider or your IT provider, and keep their contact details in the plan.",
      "Note in the plan when to start business continuity or disaster recovery plans."
     ],
+    "evidence": [
+     "Incident response plan",
+     "Record showing the lead named for an incident",
+     "Contact list for outside responders"
+    ],
     "reviewed": false
    }
   },
@@ -4016,6 +4446,11 @@
      "Name who reviews incoming incident reports and how quickly, within a timeframe you set, the review should start.",
      "Write severity criteria, such as the sensitivity of the data involved and the number of systems or people affected.",
      "Record each report, the triage decision, and the reason for it."
+    ],
+    "evidence": [
+     "Incident report with triage notes",
+     "Severity criteria",
+     "Log of reported incidents"
     ],
     "reviewed": false
    }
@@ -4056,6 +4491,11 @@
      "Set rules for ranking incidents by scope, likely impact, and urgency.",
      "Decide in advance who chooses between restoring service quickly and preserving the chance to investigate further."
     ],
+    "evidence": [
+     "Incident categories and priority levels",
+     "Incident log with category and priority",
+     "Notes on how a response strategy was chosen"
+    ],
     "reviewed": false
    }
   },
@@ -4091,6 +4531,11 @@
      "Define when an incident must be escalated, for example by severity or time without progress, and to whom.",
      "Keep current contact details for internal and external escalation contacts."
     ],
+    "evidence": [
+     "Incident tracker with current status",
+     "Escalation criteria and contacts",
+     "Record of an incident that was escalated"
+    ],
     "reviewed": false
    }
   },
@@ -4125,6 +4570,11 @@
      "Define the conditions that must be met before recovery begins, such as confirmed containment.",
      "Name who approves the start of recovery.",
      "Consider how recovery steps, such as taking systems offline to restore them, will affect operations, and plan around that."
+    ],
+    "evidence": [
+     "Criteria for starting recovery",
+     "Record of a recovery decision",
+     "Notes on expected disruption from recovery"
     ],
     "reviewed": false
    }
@@ -4169,6 +4619,11 @@
      "Identify the weakness that was exploited and why it existed, such as a missed patch or an unclear process.",
      "Record the root causes you find so they can be addressed."
     ],
+    "evidence": [
+     "Incident timeline",
+     "Root cause analysis",
+     "List of assets affected in an incident"
+    ],
     "reviewed": false
    }
   },
@@ -4204,6 +4659,11 @@
      "Store investigation records where entries cannot be edited or deleted, such as write-once storage.",
      "Make the incident lead responsible for the completeness and integrity of the incident documentation."
     ],
+    "evidence": [
+     "Responder action log",
+     "Protected location for incident records",
+     "Incident report by the incident lead"
+    ],
     "reviewed": false
    }
   },
@@ -4234,6 +4694,11 @@
      "Write a short evidence-handling procedure covering what to collect, how to copy it, and where to store it.",
      "Record the source, date, time, and collector for every item gathered.",
      "Store evidence securely and log every time it is accessed or transferred."
+    ],
+    "evidence": [
+     "Evidence collection procedure",
+     "Chain-of-custody form",
+     "Stored incident data with source, date, and time"
     ],
     "reviewed": false
    }
@@ -4270,6 +4735,11 @@
      "Scan those systems for the same indicators of compromise.",
      "Look for signs of persistence, such as new accounts, scheduled tasks, or unfamiliar remote access tools.",
      "Update the incident's estimated scope based on what you find."
+    ],
+    "evidence": [
+     "Search results for indicators of compromise",
+     "Record of other systems checked",
+     "Updated estimate of the incident's size"
     ],
     "reviewed": false
    }
@@ -4310,6 +4780,11 @@
      "Write a breach notification procedure that names who decides, who sends notices, and what they contain.",
      "Add criteria to your incident response plan for when to contact law enforcement and regulators, and who approves that contact.",
      "Keep current contact details for the parties you may need to notify."
+    ],
+    "evidence": [
+     "Breach notification procedure",
+     "Contractual and legal notification contacts",
+     "Copy of a notification that was sent"
     ],
     "reviewed": false
    }
@@ -4363,6 +4838,11 @@
      "Agree on crisis communication methods with your critical suppliers before an incident occurs.",
      "Consider joining an information sharing group for your industry."
     ],
+    "evidence": [
+     "Incident communication plan",
+     "Leadership update from an incident or exercise",
+     "Information sharing agreements"
+    ],
     "reviewed": false
    }
   },
@@ -4406,6 +4886,11 @@
      "Document how to disconnect a device, disable an account, and block network traffic, and who is allowed to do each.",
      "Confirm which containment actions your IT or security provider can take for you and how to request them."
     ],
+    "evidence": [
+     "Containment steps for common incidents",
+     "Record of a contained incident",
+     "Automatic response settings in security tools"
+    ],
     "reviewed": false
    }
   },
@@ -4446,6 +4931,11 @@
      "Decide when to rebuild a system from a known-good state rather than clean it.",
      "Agree with your IT or security provider on what eradication work they will perform."
     ],
+    "evidence": [
+     "Eradication checklist",
+     "Scan results after cleanup",
+     "Record of accounts or files removed"
+    ],
     "reviewed": false
    }
   },
@@ -4480,6 +4970,11 @@
      "Make sure your incident response plan includes a recovery section with clear steps and owners.",
      "Brief everyone with recovery duties on the plan and on who must approve each step.",
      "Store the plan where it can be reached even if your main systems are down."
+    ],
+    "evidence": [
+     "Recovery plan with roles and authorizations",
+     "Record of staff briefed on the plan",
+     "Recovery exercise or incident record"
     ],
     "reviewed": false
    }
@@ -4516,6 +5011,11 @@
      "Add criteria to your incident response plan for choosing recovery actions.",
      "Reassess priorities during recovery as you learn more about the damage and your available resources."
     ],
+    "evidence": [
+     "Prioritized recovery steps",
+     "Record of recovery actions taken",
+     "Notes on changes made to the recovery plan"
+    ],
     "reviewed": false
    }
   },
@@ -4546,6 +5046,11 @@
      "Scan backups with up-to-date malware detection tools before restoring from them.",
      "Identify the most recent backup made before the incident began.",
      "Verify backup integrity, for example with checksums or a test restore in an isolated environment, before restoring to production."
+    ],
+    "evidence": [
+     "Backup integrity check results",
+     "Malware scan of restoration media",
+     "Checklist used before restoring"
     ],
     "reviewed": false
    }
@@ -4586,6 +5091,11 @@
      "Have system owners confirm when their systems are back in normal operation.",
      "Monitor restored systems closely for a period after restoration to confirm they perform as expected."
     ],
+    "evidence": [
+     "Restoration order for essential services",
+     "Owner confirmation that a service is restored",
+     "Monitoring results after restoration"
+    ],
     "reviewed": false
    }
   },
@@ -4621,6 +5131,11 @@
      "Confirm that the weakness that allowed the incident has been fixed on each restored system.",
      "Test that restored systems and data work correctly before returning them to users."
     ],
+    "evidence": [
+     "Checks made before a system returned to production",
+     "Record that the root cause was fixed",
+     "Sign-off that operations are back to normal"
+    ],
     "reviewed": false
    }
   },
@@ -4655,6 +5170,11 @@
      "Define the criteria for declaring recovery complete, such as all critical services restored and verified.",
      "Use a standard after-action report template covering the incident, actions taken, and lessons learned.",
      "Hold a short review with the people involved before closing the incident."
+    ],
+    "evidence": [
+     "Criteria for ending recovery",
+     "After-action report",
+     "Declaration that recovery is complete"
     ],
     "reviewed": false
    }
@@ -4699,6 +5219,11 @@
      "Prepare a status update format covering what is restored, what is not, and expected next steps.",
      "Agree with critical suppliers on how you will communicate with each other during recovery."
     ],
+    "evidence": [
+     "Restoration progress updates",
+     "List of who receives recovery updates",
+     "Supplier contacts and sharing rules"
+    ],
     "reviewed": false
    }
   },
@@ -4733,6 +5258,11 @@
      "Decide who approves public statements about incidents and which channels you will use, such as your website or customer email.",
      "Prepare message templates for likely incident types in advance.",
      "Include in each update what you are doing to recover and to prevent the incident from happening again."
+    ],
+    "evidence": [
+     "Approved public statement or template",
+     "List of people authorized to speak publicly",
+     "Breach notification procedure"
     ],
     "reviewed": false
    }

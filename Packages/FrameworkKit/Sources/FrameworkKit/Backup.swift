@@ -71,11 +71,13 @@ public struct ResponseRecord: Codable, Sendable, Equatable {
     public var createdAt: Date
     public var updatedAt: Date
     public var evidenceIDs: [UUID]
+    /// Added after the first release of the format; absent in older files.
+    public var checklist: [ChecklistMark]?
 
     public init(frameworkID: String, requirementID: String, status: RequirementStatus, notApplicableReason: String,
                 owner: String, targetDate: Date?, notes: String, targetStatusRaw: String?, priorityRaw: String?,
                 appliedFromFrameworkID: String?, appliedFromRequirementID: String?, createdAt: Date, updatedAt: Date,
-                evidenceIDs: [UUID]) {
+                evidenceIDs: [UUID], checklist: [ChecklistMark]? = nil) {
         self.frameworkID = frameworkID
         self.requirementID = requirementID
         self.status = status
@@ -90,6 +92,7 @@ public struct ResponseRecord: Codable, Sendable, Equatable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.evidenceIDs = evidenceIDs
+        self.checklist = checklist
     }
 }
 

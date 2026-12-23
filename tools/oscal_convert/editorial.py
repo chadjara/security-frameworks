@@ -7,7 +7,8 @@ Each framework has data/editorial/<framework-id>.json:
       "summary": {plainDescription, audience, covers, typicalEffort, whenToChoose},
       "notices": [{id, title, body}],
       "requirements": {
-        "<requirement id>": {question, whyItMatters, doneLooksLike, nextSteps: [..], reviewed: false}
+        "<requirement id>": {question, whyItMatters, doneLooksLike, nextSteps: [..],
+                                evidence: [..] (optional), reviewed: false}
       }
     }
 
@@ -103,6 +104,14 @@ def lint_overlay(overlay: dict, framework: dict) -> list[str]:
             for i, text in enumerate(value if isinstance(value, list) else [value]):
                 errors += lint_text(f"editorial/{fid}: {rid}.{f}[{i}]" if isinstance(value, list) else
                                     f"editorial/{fid}: {rid}.{f}", text)
+        for i, text in enumerate(entry.get("evidence", [])):
+            where = f"editorial/{fid}: {rid}.evidence[{i}]"
+            if not text:
+                errors.append(f"{where} is empty")
+                continue
+            errors += lint_text(where, text)
+            if text.endswith("."):
+                errors.append(f"{where}: is a short name, so it should not end with a period")
     return errors
 
 
@@ -120,6 +129,7 @@ def merge_overlay(framework: dict, overlay: dict) -> None:
                 "whyItMatters": entry["whyItMatters"],
                 "doneLooksLike": entry["doneLooksLike"],
                 "nextSteps": list(entry["nextSteps"]),
+                **({"evidence": list(entry["evidence"])} if entry.get("evidence") else {}),
                 "reviewed": bool(entry.get("reviewed", False)),
             }
 

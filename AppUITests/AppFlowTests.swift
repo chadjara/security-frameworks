@@ -85,6 +85,17 @@ final class AppFlowTests: XCTestCase {
     }
 
     @MainActor
+    func testDiagnoseNotesKeyboard() throws {
+        let app = launch(route: "detail:csf-2.0:GV.RR-01")
+        waitForScreen(app, "screen.requirementDetail")
+        let scroller = list(app, "screen.requirementDetail")
+        let field = element(app, "notes")
+        XCTAssertTrue(scroll(scroller, toReveal: field, maxSwipes: 14))
+        field.tap()
+        field.typeText("Hello")
+    }
+
+    @MainActor
     func testChecklistStepsAndCustomStep() throws {
         let app = launch(route: "detail:csf-2.0:GV.RR-01")
         waitForScreen(app, "screen.requirementDetail")

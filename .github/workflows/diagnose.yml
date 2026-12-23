@@ -12,13 +12,24 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: checklist-first
-            order: "testChecklistStepsAndCustomStep testEmptyStateAndCreateAssessment testChecklistStepsAndCustomStep"
-          - name: form-first
-            order: "testEmptyStateAndCreateAssessment testChecklistStepsAndCustomStep testChecklistStepsAndCustomStep"
+          - name: new-step-then-notes
+            code: new
+            order: "testEmptyStateAndCreateAssessment testChecklistStepsAndCustomStep testDiagnoseNotesKeyboard testChecklistStepsAndCustomStep"
+          - name: new-notes-then-step
+            code: new
+            order: "testEmptyStateAndCreateAssessment testDiagnoseNotesKeyboard testChecklistStepsAndCustomStep testDiagnoseNotesKeyboard"
+          - name: main-notes
+            code: main
+            order: "testEmptyStateAndCreateAssessment testDiagnoseNotesKeyboard testDiagnoseNotesKeyboard"
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - if: matrix.code == 'main'
+        run: |
+          rm -rf App Packages AppTests
+          git checkout origin/main -- App Packages AppTests
       - run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)"
           which xcodegen || brew install xcodegen
@@ -35,13 +46,15 @@ jobs:
           mkdir -p samples
           xcrun simctl erase "${{ steps.sims.outputs.iphone }}" || true
           xcrun simctl bootstatus "${{ steps.sims.outputs.iphone }}" -b
-          sleep 60
+          for n in $(seq 1 40); do
+            [ "$(sysctl -n vm.loadavg | awk '{print int($2)}')" -lt 12 ] && break; sleep 10
+          done
           uptime
-          ( while true; do
+          ( set +e; while true; do
               pid=$(pgrep -x FrameworkApp | tail -1)
-              [ -n "$pid" ] && sample "$pid" 1 -mayDie -file "samples/$(date -u +%H%M%S).txt" >/dev/null 2>&1
+              [ -n "$pid" ] && sample "$pid" 2 10 -mayDie -file "samples/$(date -u +%H%M%S).txt" >/dev/null 2>&1
               echo "$(date -u +%H:%M:%S) $(uptime | sed 's/.*averages*: //')" >> samples/load.log
-              sleep 4
+              sleep 1
             done ) &
           S=$!
           i=0
@@ -52,7 +65,7 @@ jobs:
               -only-testing:FrameworkAppUITests/AppFlowTests/$t CODE_SIGNING_ALLOWED=NO 2>&1 \
               | tee samples/run-$i-$t.log | grep -E "t = .*(Tap|Type|idle)|error:|Test Case" || true
           done
-          kill $S
+          kill $S || true
       - uses: actions/upload-artifact@v5
         if: always()
         with:

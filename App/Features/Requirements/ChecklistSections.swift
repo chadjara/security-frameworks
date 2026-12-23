@@ -246,10 +246,13 @@ private struct ReadyPrompt: View {
 }
 
 extension Assessment {
-    /// The next open step or check for a requirement, as plain text.
+    /// What to do next for an open requirement, as plain text: the first open step or check, or a
+    /// reminder to update the status once the checklist supports it.
     func nextAction(for requirement: Requirement, in framework: Framework) -> String? {
         let marks = checklistMarks(for: RequirementRef(frameworkID: framework.id, requirementID: requirement.id))
-        guard let item = requirement.checklist(marks).nextOpen else { return nil }
+        let list = requirement.checklist(marks)
+        if list.supportsImplemented { return "Confirm this is in place, then mark it as implemented." }
+        guard let item = list.nextOpen else { return nil }
         guard item.kind == .check else { return item.text }
         let text = ParameterText.plain(item.text, parameters: framework.parameterScope(for: requirement),
                                        values: parameterValueMap(frameworkID: framework.id))

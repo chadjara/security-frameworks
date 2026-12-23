@@ -86,6 +86,20 @@ struct PersistenceTests {
         #expect(activity >= answered)
     }
 
+    @Test("The next action follows the checklist")
+    func nextAction() async throws {
+        let a = makeAssessment()
+        let store = try #require(FrameworkStore.bundled())
+        let csf = try await store.framework("csf-2.0")
+        let r = try #require(csf.requirement(ref.requirementID))
+        let steps = try #require(r.editorial?.nextSteps)
+        #expect(a.nextAction(for: r, in: csf) == steps[0])
+        service.setChecklistItems(["step:1"], done: true, for: ref, in: a)
+        #expect(a.nextAction(for: r, in: csf) == steps[1])
+        service.setChecklistItems(r.checklist().steps.map(\.id), done: true, for: ref, in: a)
+        #expect(a.nextAction(for: r, in: csf)?.contains("mark it as implemented") == true)
+    }
+
     @Test("The user's own steps can be added and removed")
     func customSteps() async throws {
         let a = makeAssessment()

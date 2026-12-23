@@ -220,7 +220,7 @@ struct RequirementDetailView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("question")
             } else {
-                Text("Has your organization implemented this \(framework.kind(r.kind)?.singular.lowercased() ?? "requirement")? Read NIST's text below to decide.")
+                Text("Has your organization implemented this \(framework.kind(r.kind)?.singular.lowercased() ?? "requirement")? \(r.checklist().checks.isEmpty ? "Read NIST's text below to decide." : "Use the checks below to decide.")")
                     .font(.dsBody.weight(.medium))
                     .foregroundStyle(Color.dsTextPrimary)
                     .padding(.top, DS.Space.xs)

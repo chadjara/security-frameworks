@@ -88,6 +88,8 @@ struct RequirementRow: View {
             }
         }
         .padding(.vertical, DS.Space.xxs)
+        // A row ending in a label with an icon would otherwise start its divider at the label's text.
+        .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
         .accessibilityElement(children: .combine)
     }
 }

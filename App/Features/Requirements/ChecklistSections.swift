@@ -26,29 +26,18 @@ struct ChecklistSections: View {
 
         // Suggested steps are for work still to do. Once a requirement is implemented they stay only
         // if someone used them.
-        if isOpen || list.steps.contains(where: { $0.isDone || $0.kind == .custom }) {
-            Section {
-                ForEach(list.steps) { item in
-                    row(item)
-                        .swipeActions {
-                            if item.kind == .custom { deleteButton(item) }
-                        }
-                        .contextMenu {
-                            if item.kind == .custom { deleteButton(item) }
-                        }
-                }
-                AddStepField { service.addStep($0, for: ref, in: assessment) }
-                if isOpen && list.checks.isEmpty && list.supportsImplemented {
-                    ReadyPrompt(message: "Every step is done. If this matches what done looks like, mark it as implemented.",
-                                action: onImplemented)
-                }
-            } header: {
-                ChecklistHeader(title: "Steps to take", progress: list.stepProgress)
-            }
-        }
+        let showsSteps = isOpen || list.steps.contains { $0.isDone || $0.kind == .custom }
+        // Without suggested steps, NIST's checks are the place to start.
+        let checksFirst = !list.checks.isEmpty && !list.steps.contains { $0.kind == .step }
 
+        if showsSteps && !checksFirst {
+            stepsSection(list, isOpen: isOpen)
+        }
         if !list.checks.isEmpty {
             checksSection(list, isOpen: isOpen)
+        }
+        if showsSteps && checksFirst {
+            stepsSection(list, isOpen: isOpen)
         }
 
         if !list.examples.isEmpty {
@@ -60,6 +49,29 @@ struct ChecklistSections: View {
                 Text("Check any your organization already does. NIST offers these as examples, not requirements, so they do not count toward progress.")
                     .font(.dsFootnote)
             }
+        }
+    }
+
+    // MARK: Steps
+
+    private func stepsSection(_ list: Checklist, isOpen: Bool) -> some View {
+        Section {
+            ForEach(list.steps) { item in
+                row(item)
+                    .swipeActions {
+                        if item.kind == .custom { deleteButton(item) }
+                    }
+                    .contextMenu {
+                        if item.kind == .custom { deleteButton(item) }
+                    }
+            }
+            AddStepField { service.addStep($0, for: ref, in: assessment) }
+            if isOpen && list.checks.isEmpty && list.supportsImplemented {
+                ReadyPrompt(message: "Every step is done. If this matches what done looks like, mark it as implemented.",
+                            action: onImplemented)
+            }
+        } header: {
+            ChecklistHeader(title: "Steps to take", progress: list.stepProgress)
         }
     }
 

@@ -33,6 +33,7 @@ struct RequirementListView: View {
 
     @Environment(ContentLibrary.self) private var library
     @Environment(\.modelContext) private var context
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var searchText = ""
     @State private var searchHits: [String]?
     @State private var statusFilter: StatusFilter = .all
@@ -107,7 +108,7 @@ struct RequirementListView: View {
                         // Short enough for the narrow iPad list column; wraps rather than truncating if needed.
                         Label(progress.answered == 0 ? "Start Questions" : "Continue Questions",
                               systemImage: "arrow.forward.circle")
-                            .lineLimit(2)
+                            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                             .multilineTextAlignment(.center)
                             .frame(maxWidth: .infinity)
                     }

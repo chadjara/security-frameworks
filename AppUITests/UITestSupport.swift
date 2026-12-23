@@ -48,7 +48,10 @@ extension XCTestCase {
     func waitUntilHittable(_ element: XCUIElement, timeout: TimeInterval = UITimeout.transition) -> Bool {
         let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == true AND hittable == true"),
                                                     object: element)
-        return XCTWaiter.wait(for: [expectation], timeout: timeout) == .completed
+        if XCTWaiter.wait(for: [expectation], timeout: timeout) == .completed { return true }
+        // With the iPad keyboard up, one lookup can take 15 seconds on CI, so the time can run out during
+        // the first check. Look once more before deciding.
+        return element.exists && element.isHittable
     }
 
     /// Taps once the element is ready. Records a failure (instead of crashing the query) if it never is.
@@ -94,8 +97,11 @@ extension XCTestCase {
     func capture(_ name: String, pages: Int = 1, scroll container: XCUIElement? = nil) {
         for page in 1...pages {
             if page > 1 {
-                if let container, container.exists, !container.frame.isEmpty, container.isHittable {
-                    container.swipeUp(velocity: .slow)
+                if let container, container.exists, !container.frame.isEmpty {
+                    // Drag inside the container. On iPad, swiping the app would scroll the middle column.
+                    let start = container.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85))
+                    let end = container.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15))
+                    start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
                 } else {
                     XCUIApplication().swipeUp(velocity: .slow)
                 }

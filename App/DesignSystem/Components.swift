@@ -82,13 +82,17 @@ struct RequirementRow: View {
                 .foregroundStyle(Color.dsTextPrimary)
                 .multilineTextAlignment(.leading)
             if let progress {
-                Label(progress, systemImage: "checklist")
-                    .font(.dsFootnote.monospacedDigit())
-                    .foregroundStyle(Color.dsTextSecondary)
+                // Not a Label: in a list, a label reserves a wide column for its icon.
+                HStack(alignment: .firstTextBaseline, spacing: DS.Space.xxs) {
+                    Image(systemName: "checklist").accessibilityHidden(true)
+                    Text(progress)
+                }
+                .font(.dsFootnote.monospacedDigit())
+                .foregroundStyle(Color.dsTextSecondary)
             }
         }
         .padding(.vertical, DS.Space.xxs)
-        // A row ending in a label with an icon would otherwise start its divider at the label's text.
+        // Keeps every divider at the row's edge, whatever the row contains.
         .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
         .accessibilityElement(children: .combine)
     }

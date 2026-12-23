@@ -102,6 +102,7 @@ struct RegularRootView: View {
             case .framework(let id):
                 if let fw = library.framework(id) {
                     RequirementListView(assessment: assessment, framework: fw, selection: $detail)
+                        .requirementColumnWidth()
                 } else {
                     EmptyStateView(title: "Framework unavailable", message: "This framework is not installed.",
                                    systemImage: "questionmark.folder")
@@ -111,6 +112,7 @@ struct RegularRootView: View {
                     .navigationSplitViewColumnWidth(min: 380, ideal: 480, max: 620)
             case .nextSteps:
                 NextStepsView(assessment: assessment, selection: $detail)
+                    .requirementColumnWidth()
             case .explorer:
                 FrameworkExplorerView(assessment: assessment, selection: $detail)
             case .assessments:
@@ -191,6 +193,13 @@ struct RegularRootView: View {
         default: break
         }
         #endif
+    }
+}
+
+private extension View {
+    /// The system default is about 245 points in portrait, which breaks requirement text into very short lines.
+    func requirementColumnWidth() -> some View {
+        navigationSplitViewColumnWidth(min: 300, ideal: 340, max: 440)
     }
 }
 

@@ -46,7 +46,8 @@ struct BackupService {
                                    appliedFromFrameworkID: r.appliedFromFrameworkID,
                                    appliedFromRequirementID: r.appliedFromRequirementID,
                                    createdAt: r.createdAt, updatedAt: r.updatedAt,
-                                   evidenceIDs: r.evidence.map(\.id))
+                                   evidenceIDs: r.evidence.map(\.id),
+                                   checklist: r.checklistData == nil ? nil : r.checklistMarks.all)
                 },
                 parameterValues: a.parameterValues.map {
                     ParameterValueRecord(frameworkID: $0.frameworkID, parameterID: $0.parameterID, value: $0.value,
@@ -97,7 +98,7 @@ struct BackupService {
 
         var detail: String {
             switch self {
-            case .merge: return "For each requirement, keep whichever answer was changed most recently. Evidence from both is kept."
+            case .merge: return "For each requirement, keep whichever answer was changed most recently. Checklist progress and evidence from both are combined."
             case .replace: return "Remove the copy on this device and use the one in the file."
             case .keepBoth: return "Add the file's version as a separate assessment."
             }
@@ -110,8 +111,11 @@ struct BackupService {
         var answersKeptNewer = 0
         var evidenceAdded = 0
         var valuesUpdated = 0
+        var checklistItemsUpdated = 0
 
-        var changed: Bool { answersAdded + answersUpdated + evidenceAdded + valuesUpdated > 0 }
+        var changed: Bool {
+            answersAdded + answersUpdated + evidenceAdded + valuesUpdated + checklistItemsUpdated > 0
+        }
     }
 
     enum ImportOutcome: Equatable, Sendable {
@@ -193,6 +197,7 @@ struct BackupService {
         for r in record.responses {
             let response = RequirementResponse(frameworkID: r.frameworkID, requirementID: r.requirementID)
             apply(r, to: response)
+            response.checklistMarks = ChecklistMarks(r.checklist ?? [])
             response.createdAt = r.createdAt
             context.insert(response)
             response.assessment = a
@@ -238,12 +243,19 @@ struct BackupService {
                 } else if r.updatedAt < local.updatedAt {
                     stats.answersKeptNewer += 1
                 }
+                var marks = local.checklistMarks
+                let changed = marks.merge(r.checklist ?? [])
+                if changed > 0 {
+                    local.checklistMarks = marks
+                    stats.checklistItemsUpdated += changed
+                }
                 let have = Set(local.evidence.map(\.id))
                 let added = linked.filter { !have.contains($0.id) }
                 if !added.isEmpty { local.evidence += added }
             } else {
                 let response = RequirementResponse(frameworkID: r.frameworkID, requirementID: r.requirementID)
                 apply(r, to: response)
+                response.checklistMarks = ChecklistMarks(r.checklist ?? [])
                 response.createdAt = r.createdAt
                 context.insert(response)
                 response.assessment = a
@@ -269,6 +281,7 @@ struct BackupService {
         return stats
     }
 
+    /// Copies everything except the checklist, which is merged item by item.
     private func apply(_ r: ResponseRecord, to response: RequirementResponse) {
         response.status = r.status
         response.notApplicableReason = r.notApplicableReason

@@ -66,6 +66,7 @@ struct AssessmentService {
             n.priorityRaw = r.priorityRaw
             n.appliedFromFrameworkID = r.appliedFromFrameworkID
             n.appliedFromRequirementID = r.appliedFromRequirementID
+            n.checklistData = r.checklistData
             context.insert(n)
             n.assessment = copy
             n.evidence = r.evidence.compactMap { evidenceMap[$0.id] }
@@ -109,6 +110,41 @@ struct AssessmentService {
         let response = ensureResponse(assessment, ref)
         change(response)
         response.updatedAt = Date()
+        assessment.touch()
+    }
+
+    // MARK: Checklist
+
+    /// Checks or clears checklist items. Checking something on a requirement that has not been started
+    /// moves it to In Progress; every other status is left for the user to decide.
+    func setChecklistItems(_ ids: [String], done: Bool, for ref: RequirementRef, in assessment: Assessment) {
+        guard !ids.isEmpty else { return }
+        let response = ensureResponse(assessment, ref)
+        var marks = response.checklistMarks
+        for id in ids { marks.setDone(id, done) }
+        response.checklistMarks = marks
+        if done && response.status == .notStarted {
+            response.status = .inProgress
+            response.updatedAt = Date()
+        }
+        assessment.touch()
+    }
+
+    /// Adds the user's own step. Returns false if the text is blank.
+    @discardableResult
+    func addStep(_ text: String, for ref: RequirementRef, in assessment: Assessment) -> Bool {
+        var marks = assessment.checklistMarks(for: ref)
+        guard marks.addStep(text) != nil else { return false }
+        ensureResponse(assessment, ref).checklistMarks = marks
+        assessment.touch()
+        return true
+    }
+
+    func removeStep(_ id: String, for ref: RequirementRef, in assessment: Assessment) {
+        guard let response = assessment.response(for: ref) else { return }
+        var marks = response.checklistMarks
+        marks.removeStep(id)
+        response.checklistMarks = marks
         assessment.touch()
     }
 

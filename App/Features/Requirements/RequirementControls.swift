@@ -265,7 +265,7 @@ struct TextItemsView: View {
                                     .frame(minWidth: 24, alignment: .leading)
                             }
                             if let text = item.text {
-                                Text(attributed(text))
+                                Text(ParameterText.attributed(text, scope: scope, values: values))
                                     .font(.dsBody)
                                     .foregroundStyle(Color.dsTextPrimary)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -280,10 +280,13 @@ struct TextItemsView: View {
             }
         }
     }
+}
 
-    private func attributed(_ text: String) -> AttributedString {
+extension ParameterText {
+    /// Requirement text with the organization's values highlighted and unset ones shown as placeholders.
+    static func attributed(_ text: String, scope: [String: Parameter], values: [String: String]) -> AttributedString {
         var out = AttributedString()
-        for segment in ParameterText.segments(in: text, parameters: scope, values: values) {
+        for segment in segments(in: text, parameters: scope, values: values) {
             switch segment {
             case .text(let s):
                 out += AttributedString(s)

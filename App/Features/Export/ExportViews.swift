@@ -478,6 +478,7 @@ struct ImportAssessmentView: View {
             var parts: [String] = []
             if s.answersAdded > 0 { parts.append("\(count(s.answersAdded, "answer")) added") }
             if s.answersUpdated > 0 { parts.append("\(count(s.answersUpdated, "answer")) updated") }
+            if s.checklistItemsUpdated > 0 { parts.append("\(count(s.checklistItemsUpdated, "checklist item")) updated") }
             if s.evidenceAdded > 0 { parts.append("\(count(s.evidenceAdded, "evidence item")) added") }
             if s.valuesUpdated > 0 { parts.append("\(count(s.valuesUpdated, "organization-defined value")) updated") }
             var text = parts.isEmpty ? "Already up to date. Nothing new to import." : "Merged: \(parts.joined(separator: ", "))."

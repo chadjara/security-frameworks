@@ -84,6 +84,7 @@ struct RequirementListView: View {
 
     @ViewBuilder
     private func rows(statuses: [String: RequirementStatus], inScope: Set<String>, progress: ProgressSummary) -> some View {
+        let checklists = assessment.checklistDataMap(frameworkID: framework.id)
         if searchText.isEmpty {
             Section {
                 VStack(alignment: .leading, spacing: DS.Space.s) {
@@ -129,7 +130,8 @@ struct RequirementListView: View {
                     .listRowBackground(Color.clear)
             } else {
                 Section {
-                    ForEach(visible) { r in row(r, status: statuses[r.id] ?? .notStarted, inScope: inScope.contains(r.id)) }
+                    ForEach(visible) { r in row(r, status: statuses[r.id] ?? .notStarted, inScope: inScope.contains(r.id),
+                                                       checklists: checklists) }
                 } header: {
                     SectionHeader("\(visible.count) result\(visible.count == 1 ? "" : "s")")
                 }
@@ -149,7 +151,8 @@ struct RequirementListView: View {
                 let items = visibleRequirements(in: group, statuses: statuses, inScope: inScope)
                 if !items.isEmpty {
                     Section {
-                        ForEach(items) { r in row(r, status: statuses[r.id] ?? .notStarted, inScope: inScope.contains(r.id)) }
+                        ForEach(items) { r in row(r, status: statuses[r.id] ?? .notStarted, inScope: inScope.contains(r.id),
+                                                       checklists: checklists) }
                     } header: {
                         groupHeader(group, statuses: statuses, inScope: inScope)
                     }
@@ -185,10 +188,11 @@ struct RequirementListView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func row(_ r: Requirement, status: RequirementStatus, inScope: Bool) -> some View {
+    private func row(_ r: Requirement, status: RequirementStatus, inScope: Bool, checklists: [String: Data]) -> some View {
         let ref = RequirementRef(frameworkID: framework.id, requirementID: r.id)
         return NavigationLink(value: AppRoute.requirement(frameworkID: framework.id, requirementID: r.id)) {
-            RequirementRow(displayID: r.displayId, title: r.title, status: status)
+            RequirementRow(displayID: r.displayId, title: r.title, status: status,
+                           progress: progressText(r, status: status, data: checklists[r.id]))
                 .padding(.leading, r.parentId == nil ? 0 : DS.Space.s)
                 .opacity(inScope ? 1 : 0.6)
         }
@@ -226,6 +230,13 @@ struct RequirementListView: View {
 
     private func set(_ status: RequirementStatus, _ ref: RequirementRef) {
         AssessmentService(context: context).setStatus(status, for: ref, in: assessment)
+    }
+
+    /// Checklist progress for requirements being worked on.
+    private func progressText(_ r: Requirement, status: RequirementStatus, data: Data?) -> String? {
+        guard status == .inProgress, let data else { return nil }
+        let p = r.checklist(ChecklistMarks(data: data)).progress
+        return p.done > 0 ? "\(p.done) of \(p.total) done" : nil
     }
 
     private func summaryLine(_ p: ProgressSummary) -> String {

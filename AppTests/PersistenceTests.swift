@@ -68,6 +68,40 @@ struct PersistenceTests {
         #expect(a.statusMap(frameworkID: "csf-2.0") == ["GV.OC-01": .implemented])
     }
 
+    @Test("Checking an item starts the requirement, and clearing it leaves the status alone")
+    func checklistStartsRequirement() throws {
+        let a = makeAssessment()
+        service.setChecklistItems(["step:1"], done: true, for: ref, in: a)
+        #expect(a.status(for: ref) == .inProgress)
+        service.setChecklistItems(["step:1"], done: false, for: ref, in: a)
+        #expect(a.status(for: ref) == .inProgress)
+        #expect(!a.checklistMarks(for: ref).isDone("step:1"))
+
+        service.setStatus(.implemented, for: ref, in: a)
+        let answered = try #require(a.response(for: ref)?.updatedAt)
+        service.setChecklistItems(["step:2"], done: true, for: ref, in: a)
+        #expect(a.status(for: ref) == .implemented, "Only a requirement that has not been started changes status")
+        #expect(a.response(for: ref)?.updatedAt == answered, "Checklist progress does not make the answer look newer")
+        let activity = try #require(a.response(for: ref)?.lastActivity)
+        #expect(activity >= answered)
+    }
+
+    @Test("The user's own steps can be added and removed")
+    func customSteps() async throws {
+        let a = makeAssessment()
+        #expect(!service.addStep("  ", for: ref, in: a))
+        #expect(a.response(for: ref) == nil, "A blank step records nothing")
+        #expect(service.addStep("Call the landlord", for: ref, in: a))
+        #expect(a.status(for: ref) == .notStarted, "Planning a step is not progress")
+        let store = try #require(FrameworkStore.bundled())
+        let csf = try await store.framework("csf-2.0")
+        let r = try #require(csf.requirement(ref.requirementID))
+        let custom = try #require(r.checklist(a.checklistMarks(for: ref)).steps.last)
+        #expect(custom.text == "Call the landlord")
+        service.removeStep(custom.id, for: ref, in: a)
+        #expect(!r.checklist(a.checklistMarks(for: ref)).steps.contains { $0.kind == .custom })
+    }
+
     @Test("Parameter values are set, updated, and cleared")
     func parameters() {
         let a = makeAssessment()
@@ -97,6 +131,7 @@ struct PersistenceTests {
         let a = makeAssessment()
         service.setStatus(.implemented, for: ref, in: a)
         service.setParameter("p1", frameworkID: "sp800-171r3", value: "v", in: a)
+        service.setChecklistItems(["step:1"], done: true, for: ref, in: a)
         let stored = try EvidenceFileStore.save(Data("x".utf8), fileExtension: "txt", originalFileName: "x.txt", assessmentID: a.id)
         service.addFile(stored, to: ref, in: a)
 
@@ -104,6 +139,7 @@ struct PersistenceTests {
         #expect(copy.id != a.id)
         #expect(copy.status(for: ref) == .implemented)
         #expect(copy.parameterValueMap(frameworkID: "sp800-171r3") == ["p1": "v"])
+        #expect(copy.checklistMarks(for: ref).isDone("step:1"))
         #expect(copy.response(for: ref)?.evidence.count == 1)
         let copiedURL = try #require(EvidenceFileStore.url(forStoredFile: stored.storedFileName, assessmentID: copy.id))
         #expect(FileManager.default.fileExists(atPath: copiedURL.path))

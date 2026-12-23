@@ -51,14 +51,14 @@ final class AppFlowTests: XCTestCase {
     func testRequirementDetail() throws {
         let app = launch(route: "detail:csf-2.0:GV.OC-03")
         waitForScreen(app, "screen.requirementDetail")
-        capture("detail", pages: 4, scroll: list(app, "screen.requirementDetail"))
+        capture("detail", pages: 5, scroll: list(app, "screen.requirementDetail"))
     }
 
     @MainActor
     func testRequirementDetailDark() throws {
         let app = launch(route: "detail:sp800-171r3:03.01.01", scheme: "dark")
         waitForScreen(app, "screen.requirementDetail")
-        capture("detail-171-dark", pages: 3, scroll: list(app, "screen.requirementDetail"))
+        capture("detail-171-dark", pages: 4, scroll: list(app, "screen.requirementDetail"))
     }
 
     @MainActor
@@ -82,6 +82,68 @@ final class AppFlowTests: XCTestCase {
         let notApplicable = element(app, "status.notApplicable")
         XCTAssertTrue(notApplicable.waitForExistence(timeout: UITimeout.transition))
         XCTAssertTrue(notApplicable.isSelected, "Not applicable should be selected after saving a reason")
+    }
+
+    @MainActor
+    func testChecklistStepsAndCustomStep() throws {
+        let app = launch(route: "detail:csf-2.0:GV.RR-01")
+        waitForScreen(app, "screen.requirementDetail")
+        let scroller = list(app, "screen.requirementDetail")
+        let step = element(app, "item.step:1")
+        XCTAssertTrue(scroll(scroller, toReveal: step), "Suggested steps should be reachable")
+        XCTAssertFalse(step.isSelected)
+        step.tap()
+        settle()
+        XCTAssertTrue(step.isSelected, "Tapping a step should check it off")
+
+        let field = element(app, "addStep")
+        XCTAssertTrue(scroll(scroller, toReveal: field), "The field for custom steps should be reachable")
+        field.tap()
+        field.typeText("Brief the board\n")
+        XCTAssertTrue(element(app, "item.custom").waitForExistence(timeout: UITimeout.transition),
+                      "A custom step should join the list")
+        capture("checklist-steps")
+
+        // Checking something off starts the requirement.
+        let inProgress = element(app, "status.inProgress")
+        for _ in 0..<6 where !(inProgress.exists && inProgress.isHittable) {
+            scroller.swipeDown(velocity: .slow)
+            settle()
+        }
+        XCTAssertTrue(inProgress.isSelected, "The requirement should move to In Progress")
+    }
+
+    @MainActor
+    func testMarkImplementedFromChecklist() throws {
+        let app = launch(route: "detail:csf-2.0:GV.RM-01")
+        waitForScreen(app, "screen.requirementDetail")
+        let button = element(app, "markImplemented")
+        XCTAssertTrue(scroll(list(app, "screen.requirementDetail"), toReveal: button),
+                      "Finishing every step should offer to mark the requirement implemented")
+        capture("checklist-ready")
+        button.tap()
+        XCTAssertTrue(button.waitForNonExistence(timeout: UITimeout.transition), "The prompt should go away once used")
+    }
+
+    @MainActor
+    func testNISTChecksWithoutGuidance() throws {
+        // An SP 800-53 enhancement outside every baseline has no app-written guidance, only NIST's checks.
+        let app = launch(route: "detail:sp800-53r5:ac-2.6")
+        waitForScreen(app, "screen.requirementDetail")
+        capture("detail-80053-checks", pages: 2, scroll: list(app, "screen.requirementDetail"))
+    }
+
+    @MainActor
+    func testEvidenceIdeas() throws {
+        let app = launch(route: "detail:csf-2.0:GV.OC-03")
+        waitForScreen(app, "screen.requirementDetail")
+        let scroller = list(app, "screen.requirementDetail")
+        let ideas = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Evidence ideas'")).firstMatch
+        XCTAssertTrue(scroll(scroller, toReveal: ideas, maxSwipes: 14), "Evidence ideas should be reachable")
+        ideas.tap()
+        settle()
+        scroller.swipeUp(velocity: .slow)
+        capture("evidence-ideas")
     }
 
     @MainActor
@@ -174,7 +236,7 @@ final class AppFlowTests: XCTestCase {
         let app = launch(route: "detail:sp800-171r3:03.01.01")
         waitForScreen(app, "screen.requirementDetail")
         let apply = element(app, "applyToMapped")
-        XCTAssertTrue(scroll(list(app, "screen.requirementDetail"), toReveal: apply),
+        XCTAssertTrue(scroll(list(app, "screen.requirementDetail"), toReveal: apply, maxSwipes: 16),
                       "Related requirements should offer to apply the answer")
         capture("related-requirements")
         apply.tap()

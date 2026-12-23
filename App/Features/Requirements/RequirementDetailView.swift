@@ -2,8 +2,8 @@ import FrameworkKit
 import SwiftData
 import SwiftUI
 
-/// One requirement: the plain-language question, status, ownership, organization-defined values,
-/// evidence, guidance, and NIST's own text.
+/// One requirement, in working order: the plain-language question and status, what done looks like,
+/// the checklist, ownership, organization-defined values, evidence, and NIST's own text.
 struct RequirementDetailView: View {
     enum Mode { case standard, guided }
 
@@ -21,7 +21,6 @@ struct RequirementDetailView: View {
     @State private var groupCompleteTrigger = 0
     @State private var groupCompleteMessage: String?
     @State private var showNISTText = false
-    @State private var showObjectives = false
     @State private var isDropTargeted = false
 
     private var service: AssessmentService { AssessmentService(context: context) }
@@ -48,6 +47,11 @@ struct RequirementDetailView: View {
                 header(r, inScope: inScope)
                 StatusPicker(selected: status) { select($0, ref: ref, requirement: r) }
                     .listRowSeparator(.hidden)
+                if status == .implemented, let open = openChecks(r, marks: response?.checklistMarks) {
+                    Label(open, systemImage: "exclamationmark.circle")
+                        .font(.dsFootnote)
+                        .foregroundStyle(Color.dsTextSecondary)
+                }
                 if let message = groupCompleteMessage {
                     Label(message, systemImage: "checkmark.seal")
                         .font(.dsCallout)
@@ -77,21 +81,21 @@ struct RequirementDetailView: View {
                 }
             }
 
-            if let editorial = r.editorial, status != .implemented, status != .notApplicable {
+            if let editorial = r.editorial {
                 Section {
-                    ForEach(Array(editorial.nextSteps.enumerated()), id: \.offset) { index, step in
-                        HStack(alignment: .firstTextBaseline, spacing: DS.Space.s) {
-                            Text("\(index + 1)")
-                                .font(.dsSubheadline.monospacedDigit().weight(.semibold))
-                                .foregroundStyle(Color.dsAccent)
-                                .frame(minWidth: 16, alignment: .leading)
-                            Text(step).font(.dsBody).foregroundStyle(Color.dsTextPrimary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .accessibilityElement(children: .combine)
+                    Text(editorial.doneLooksLike).font(.dsBody).foregroundStyle(Color.dsTextPrimary)
+                    DisclosureGroup("Why it matters") {
+                        Text(editorial.whyItMatters).font(.dsBody).foregroundStyle(Color.dsTextSecondary)
                     }
+                    .font(.dsBody)
                 } header: {
-                    SectionHeader("Suggested next steps")
+                    SectionHeader("What done looks like")
+                }
+            }
+
+            if status != .notApplicable {
+                ChecklistSections(assessment: assessment, framework: framework, requirement: r, status: status) {
+                    select(.implemented, ref: ref, requirement: r)
                 }
             }
 
@@ -131,22 +135,9 @@ struct RequirementDetailView: View {
                 }
             }
 
-            EvidenceSection(assessment: assessment, ref: ref)
+            EvidenceSection(assessment: assessment, ref: ref, ideas: r.evidenceIdeas, ideasAreFromNIST: r.evidenceIdeasAreFromNIST)
 
             MappedRequirementsSection(assessment: assessment, framework: framework, requirement: r)
-
-            if let editorial = r.editorial {
-                Section {
-                    Text(editorial.whyItMatters).font(.dsBody).foregroundStyle(Color.dsTextPrimary)
-                } header: {
-                    SectionHeader("Why it matters")
-                }
-                Section {
-                    Text(editorial.doneLooksLike).font(.dsBody).foregroundStyle(Color.dsTextPrimary)
-                } header: {
-                    SectionHeader("What done looks like")
-                }
-            }
 
             nistSection(r, scope: scope, values: values)
         }
@@ -254,6 +245,14 @@ struct RequirementDetailView: View {
         return inScope ? baselines : baselines + " · Outside this assessment's scope"
     }
 
+    /// Points out a partly completed checklist on a requirement marked implemented.
+    private func openChecks(_ r: Requirement, marks: ChecklistMarks?) -> String? {
+        guard let marks else { return nil }
+        let p = r.checklist(marks).checkProgress
+        guard p.done > 0, !p.isComplete else { return nil }
+        return "\(p.done) of \(p.total) checks are met. Review the rest below."
+    }
+
     /// Own editable parameters plus base-control parameters referenced by this enhancement's text.
     private func editableParameters(for r: Requirement) -> [Parameter] {
         var out = r.editableParameters
@@ -285,21 +284,6 @@ struct RequirementDetailView: View {
                             Text(discussion).font(.dsBody).foregroundStyle(Color.dsTextSecondary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
-                    }
-                    if !r.examples.isEmpty {
-                        VStack(alignment: .leading, spacing: DS.Space.xs) {
-                            Text("Implementation examples").font(.dsSectionHeader).textCase(.uppercase).tracking(0.6)
-                                .foregroundStyle(Color.dsTextSecondary)
-                            TextItemsView(items: r.examples, scope: scope, values: values)
-                        }
-                    }
-                    if !r.objectives.isEmpty {
-                        DisclosureGroup("Assessment objectives (\(r.objectives.flatMap(\.flattened).filter { $0.text != nil }.count))",
-                                        isExpanded: $showObjectives) {
-                            TextItemsView(items: r.objectives, scope: scope, values: values)
-                                .padding(.top, DS.Space.xs)
-                        }
-                        .font(.dsSubheadline.weight(.semibold))
                     }
                     if !r.references.isEmpty {
                         VStack(alignment: .leading, spacing: DS.Space.xxs) {

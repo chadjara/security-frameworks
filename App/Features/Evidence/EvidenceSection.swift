@@ -9,9 +9,16 @@ import UniformTypeIdentifiers
 struct EvidenceSection: View {
     @Bindable var assessment: Assessment
     let ref: RequirementRef
+    /// Things that could show the requirement is in place.
+    var ideas: [String] = []
+    var ideasAreFromNIST = false
 
     @Environment(\.modelContext) private var context
-    @State private var editor: EvidenceEditorKind?
+    @State private var editor: EvidenceEditorRequest?
+    /// Title for the next photo or file, when it was added from an idea.
+    @State private var pendingTitle: String?
+    @State private var showIdeas = false
+    @State private var showAllIdeas = false
     @State private var showingPhotoPicker = false
     @State private var photoSelection: [PhotosPickerItem] = []
     @State private var showingFileImporter = false
@@ -44,6 +51,7 @@ struct EvidenceSection: View {
                     .contextMenu { contextMenu(for: item) }
             }
             addMenu
+            if !ideas.isEmpty { ideasGroup }
         } header: {
             SectionHeader("Evidence")
         } footer: {
@@ -57,22 +65,16 @@ struct EvidenceSection: View {
 
     private var addMenu: some View {
         Menu {
-            Button { editor = .note } label: { Label("Note", systemImage: "text.alignleft") }
-            Button { editor = .link } label: { Label("Link", systemImage: "link") }
-            Button { showingPhotoPicker = true } label: { Label("Photo Library", systemImage: "photo.on.rectangle") }
-            if CameraPicker.isAvailable {
-                Button { showingCamera = true } label: { Label("Take Photo", systemImage: "camera") }
-            }
-            Button { showingFileImporter = true } label: { Label("File", systemImage: "folder") }
+            addButtons(title: nil)
         } label: {
             Label("Add Evidence", systemImage: "plus.circle")
                 .font(.dsBody)
         }
         .keyboardShortcut("e", modifiers: .command)
         .accessibilityIdentifier("addEvidence")
-        .sheet(item: $editor) { kind in
-            EvidenceEditorSheet(kind: kind) { title, body in
-                switch kind {
+        .sheet(item: $editor) { request in
+            EvidenceEditorSheet(kind: request.kind, initialTitle: request.title) { title, body in
+                switch request.kind {
                 case .note: service.addNote(title: title, text: body, to: ref, in: assessment)
                 case .link:
                     if let url = URL(string: body) { service.addLink(title: title, url: url, to: ref, in: assessment) }
@@ -107,6 +109,69 @@ struct EvidenceSection: View {
         }
     }
 
+    /// The ways to add evidence, optionally titled after an idea.
+    @ViewBuilder
+    private func addButtons(title: String?) -> some View {
+        Button { editor = EvidenceEditorRequest(kind: .note, title: title ?? "") } label: { Label("Note", systemImage: "text.alignleft") }
+        Button { editor = EvidenceEditorRequest(kind: .link, title: title ?? "") } label: { Label("Link", systemImage: "link") }
+        Button { pendingTitle = title; showingPhotoPicker = true } label: { Label("Photo Library", systemImage: "photo.on.rectangle") }
+        if CameraPicker.isAvailable {
+            Button { pendingTitle = title; showingCamera = true } label: { Label("Take Photo", systemImage: "camera") }
+        }
+        Button { pendingTitle = title; showingFileImporter = true } label: { Label("File", systemImage: "folder") }
+    }
+
+    // MARK: Ideas
+
+    private var ideasGroup: some View {
+        let collapses = ideas.count > 6
+        let visible = collapses && !showAllIdeas ? Array(ideas.prefix(5)) : ideas
+        return DisclosureGroup(isExpanded: $showIdeas) {
+            Text(ideasAreFromNIST
+                 ? "What NIST suggests an assessor look at. You do not need all of it."
+                 : "Things that could show this is in place. You do not need all of them.")
+                .font(.dsFootnote)
+                .foregroundStyle(Color.dsTextSecondary)
+            ForEach(visible, id: \.self) { idea in ideaRow(idea) }
+            if collapses {
+                Button(showAllIdeas ? "Show Fewer" : "Show All \(ideas.count) Ideas") { showAllIdeas.toggle() }
+                    .font(.dsBody)
+            }
+        } label: {
+            Text("Evidence ideas (\(ideas.count))").font(.dsBody)
+        }
+        .accessibilityIdentifier("evidenceIdeas")
+    }
+
+    @ViewBuilder
+    private func ideaRow(_ idea: String) -> some View {
+        if items.contains(where: { $0.title.caseInsensitiveCompare(idea) == .orderedSame }) {
+            Label {
+                Text(idea).foregroundStyle(Color.dsTextSecondary)
+            } icon: {
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.dsImplemented)
+            }
+            .font(.dsBody)
+            .accessibilityElement(children: .combine)
+            .accessibilityValue("Added")
+        } else {
+            Menu {
+                addButtons(title: idea)
+            } label: {
+                HStack(alignment: .firstTextBaseline, spacing: DS.Space.s) {
+                    Text(idea)
+                        .font(.dsBody)
+                        .foregroundStyle(Color.dsTextPrimary)
+                        .multilineTextAlignment(.leading)
+                    Spacer(minLength: DS.Space.xs)
+                    Image(systemName: "plus.circle").font(.dsBody).foregroundStyle(Color.dsAccent)
+                }
+                .contentShape(Rectangle())
+            }
+            .accessibilityHint("Adds evidence with this title")
+        }
+    }
+
     @ViewBuilder
     private func contextMenu(for item: EvidenceItem) -> some View {
         if item.kind == .file, let name = item.storedFileName,
@@ -136,7 +201,7 @@ struct EvidenceSection: View {
     func importFile(at url: URL) {
         do {
             let stored = try EvidenceFileStore.importFile(at: url, assessmentID: assessment.id)
-            service.addFile(stored, to: ref, in: assessment)
+            service.addFile(stored, title: pendingTitle, to: ref, in: assessment)
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription
@@ -146,7 +211,7 @@ struct EvidenceSection: View {
     private func savePhoto(_ data: Data, ext: String, name: String) {
         do {
             let stored = try EvidenceFileStore.save(data, fileExtension: ext, originalFileName: name, assessmentID: assessment.id)
-            service.addFile(stored, title: "Photo, \(Date.now.formatted(date: .abbreviated, time: .shortened))", to: ref, in: assessment)
+            service.addFile(stored, title: pendingTitle ?? "Photo, \(Date.now.formatted(date: .abbreviated, time: .shortened))", to: ref, in: assessment)
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription
@@ -213,14 +278,19 @@ private struct EvidenceRow: View {
     }
 }
 
-enum EvidenceEditorKind: String, Identifiable {
-    case note, link
-    var id: String { rawValue }
+enum EvidenceEditorKind { case note, link }
+
+/// A note or link to add, with a title filled in when it comes from an evidence idea.
+struct EvidenceEditorRequest: Identifiable {
+    let id = UUID()
+    let kind: EvidenceEditorKind
+    let title: String
 }
 
 /// Adds a text note or a link.
 struct EvidenceEditorSheet: View {
     let kind: EvidenceEditorKind
+    var initialTitle = ""
     let onSave: (_ title: String, _ body: String) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var title = ""
@@ -273,6 +343,7 @@ struct EvidenceEditorSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
+        .onAppear { if title.isEmpty { title = initialTitle } }
     }
 }
 

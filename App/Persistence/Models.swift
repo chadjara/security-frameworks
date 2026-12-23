@@ -96,6 +96,18 @@ final class Assessment {
         return out
     }
 
+    // MARK: Checklists
+
+    func checklistMarks(for ref: RequirementRef) -> ChecklistMarks { response(for: ref)?.checklistMarks ?? ChecklistMarks() }
+
+    /// Stored checklist progress for a framework, still encoded so that long lists only decode the
+    /// rows they show.
+    func checklistDataMap(frameworkID: String) -> [String: Data] {
+        var out: [String: Data] = [:]
+        for r in responses where r.frameworkID == frameworkID { out[r.requirementID] = r.checklistData }
+        return out
+    }
+
     // MARK: Parameter values
 
     /// Organization-defined parameter values for a framework, keyed by parameter ID. They are stored per
@@ -127,6 +139,8 @@ final class RequirementResponse {
     /// Set when the answer was applied from a mapped requirement in another framework.
     var appliedFromFrameworkID: String?
     var appliedFromRequirementID: String?
+    /// Encoded `ChecklistMarks`. Optional, so stores created before checklists open unchanged.
+    var checklistData: Data?
     var createdAt: Date = Date()
     var updatedAt: Date = Date()
 
@@ -160,6 +174,16 @@ final class RequirementResponse {
         get { priorityRaw.flatMap(ProfilePriority.init(rawValue:)) }
         set { priorityRaw = newValue?.rawValue }
     }
+
+    /// Checklist progress. Items carry their own time stamps, so changing one does not touch
+    /// `updatedAt`, which decides whose answer wins when two copies are merged.
+    var checklistMarks: ChecklistMarks {
+        get { ChecklistMarks(data: checklistData) }
+        set { checklistData = newValue.encoded }
+    }
+
+    /// The latest change to the answer or its checklist.
+    var lastActivity: Date { max(updatedAt, checklistMarks.lastUpdated ?? updatedAt) }
 
     var facts: ResponseFacts {
         ResponseFacts(status: status, targetDate: targetDate, inTargetProfile: inTargetProfile, priority: priority)

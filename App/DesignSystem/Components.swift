@@ -59,11 +59,12 @@ struct RequirementIDLabel: View {
     }
 }
 
-/// A requirement row: ID, title, optional status.
+/// A requirement row: ID, title, optional status, and optional progress such as "2 of 5 done".
 struct RequirementRow: View {
     let displayID: String
     let title: String
     var status: RequirementStatus?
+    var progress: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Space.xxs) {
@@ -80,6 +81,11 @@ struct RequirementRow: View {
                 .font(.dsBody)
                 .foregroundStyle(Color.dsTextPrimary)
                 .multilineTextAlignment(.leading)
+            if let progress {
+                Label(progress, systemImage: "checklist")
+                    .font(.dsFootnote.monospacedDigit())
+                    .foregroundStyle(Color.dsTextSecondary)
+            }
         }
         .padding(.vertical, DS.Space.xxs)
         .accessibilityElement(children: .combine)

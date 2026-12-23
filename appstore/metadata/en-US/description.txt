@@ -1,16 +1,18 @@
 Security Frameworks helps your organization work through the NIST Cybersecurity Framework (CSF) 2.0, NIST SP 800-53 Rev. 5, and NIST SP 800-171 Rev. 3, one requirement at a time.
 
-Each requirement becomes a plain-language question, with why it matters, what done looks like, and practical next steps. NIST's own text is always one tap away.
+Each requirement becomes a plain-language question and a working checklist: what done looks like, the steps to get there, what to verify, and the evidence to gather. NIST's own text is always one tap away.
 
 WORK THROUGH YOUR FRAMEWORKS
 • Keep separate assessments for each organization or review period
 • Turn on the frameworks you need and choose an SP 800-53 baseline: Low, Moderate, or High, with Privacy optional
 • Answer requirements in a guided questionnaire, or browse by function, family, and category
+• Check off suggested steps, add your own, and see how far along each requirement is
+• For SP 800-53 and SP 800-171, verify your work against NIST's own assessment objectives
+• Get ideas for evidence, and attach notes, links, photos, and files
 • Record status, owners, target dates, notes, and organization-defined values
-• Attach evidence: notes, links, photos, and files
 
 SEE THE BIG PICTURE
-• Follow a prioritized list of next steps across every framework you use
+• Follow a prioritized list of what to do next across every framework you use, and filter it by owner
 • Track progress on dashboards for each framework, function, and baseline
 • Build a CSF 2.0 target profile and compare current and target tiers
 • See where requirements line up across frameworks using NIST-published mappings, and apply one answer to related requirements

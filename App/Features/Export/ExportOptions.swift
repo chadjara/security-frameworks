@@ -67,13 +67,14 @@ enum ExportRequirementFilter: String, CaseIterable, Identifiable, Codable, Senda
 
 /// Information a user can leave out of an export. Status, ID, and title are always included.
 enum ExportField: String, CaseIterable, Identifiable, Sendable {
-    case ownership, notes, notApplicableReasons, parameters, evidence, profile, nistText
+    case ownership, checklist, notes, notApplicableReasons, parameters, evidence, profile, nistText
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
         case .ownership: return "Owners and target dates"
+        case .checklist: return "Checklist"
         case .notes: return "Notes"
         case .notApplicableReasons: return "Not applicable reasons"
         case .parameters: return "Organization-defined values"
@@ -86,6 +87,7 @@ enum ExportField: String, CaseIterable, Identifiable, Sendable {
     var detail: String {
         switch self {
         case .ownership: return "Who is responsible and when it is due."
+        case .checklist: return "Steps and checks, including steps you added, and which are done."
         case .notes: return "Requirement notes and the text of note evidence."
         case .notApplicableReasons: return "Why a requirement was marked not applicable."
         case .parameters: return "Values your organization chose, such as review frequencies."
@@ -98,6 +100,7 @@ enum ExportField: String, CaseIterable, Identifiable, Sendable {
     var systemImage: String {
         switch self {
         case .ownership: return "person.crop.circle"
+        case .checklist: return "checklist"
         case .notes: return "text.alignleft"
         case .notApplicableReasons: return "minus.circle"
         case .parameters: return "slider.horizontal.3"
@@ -110,6 +113,7 @@ enum ExportField: String, CaseIterable, Identifiable, Sendable {
     var keyPath: WritableKeyPath<ExportOptions, Bool> {
         switch self {
         case .ownership: return \.ownership
+        case .checklist: return \.checklist
         case .notes: return \.notes
         case .notApplicableReasons: return \.notApplicableReasons
         case .parameters: return \.parameters
@@ -132,6 +136,7 @@ struct ExportOptions: Codable, Equatable, Sendable {
 
     // Requirement fields.
     var ownership = true
+    var checklist = true
     var notes = true
     var notApplicableReasons = true
     var parameters = true
@@ -161,6 +166,30 @@ struct ExportOptions: Codable, Equatable, Sendable {
     var encoded: Data { (try? JSONEncoder().encode(self)) ?? Data() }
 }
 
+extension ExportOptions {
+    /// Choices added in later versions fall back to their defaults one at a time, so an update never
+    /// turns something the user left out, such as notes, back on.
+    init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = ExportOptions()
+        func flag(_ key: CodingKeys, _ fallback: Bool) throws -> Bool { try c.decodeIfPresent(Bool.self, forKey: key) ?? fallback }
+        self.init()
+        format = try c.decodeIfPresent(ExportFormat.self, forKey: .format) ?? d.format
+        requirements = try c.decodeIfPresent(ExportRequirementFilter.self, forKey: .requirements) ?? d.requirements
+        summary = try flag(.summary, d.summary)
+        nextSteps = try flag(.nextSteps, d.nextSteps)
+        requirementDetails = try flag(.requirementDetails, d.requirementDetails)
+        ownership = try flag(.ownership, d.ownership)
+        checklist = try flag(.checklist, d.checklist)
+        notes = try flag(.notes, d.notes)
+        notApplicableReasons = try flag(.notApplicableReasons, d.notApplicableReasons)
+        parameters = try flag(.parameters, d.parameters)
+        evidence = try flag(.evidence, d.evidence)
+        profile = try flag(.profile, d.profile)
+        nistText = try flag(.nistText, d.nistText)
+    }
+}
+
 /// One requirement chosen for an export, with the assessment's answer.
 @MainActor
 struct ExportRow {
@@ -171,6 +200,9 @@ struct ExportRow {
 
     var status: RequirementStatus { response?.status ?? .notStarted }
     var ref: RequirementRef { RequirementRef(frameworkID: framework.id, requirementID: requirement.id) }
+    var checklist: Checklist { requirement.checklist(response?.checklistMarks ?? ChecklistMarks()) }
+    /// Whether anyone has worked through this requirement's checklist or added to it.
+    var hasChecklistActivity: Bool { checklist.all.contains { $0.isDone || $0.kind == .custom } }
 }
 
 extension ExportOptions {

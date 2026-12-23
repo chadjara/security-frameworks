@@ -118,8 +118,11 @@ struct PDFReport {
         for step in steps.prefix(15) {
             guard let fw = frameworks.first(where: { $0.id == step.ref.frameworkID }),
                   let r = fw.requirement(step.ref.requirementID) else { continue }
-            c.keepTogether(44)
+            c.keepTogether(56)
             c.text(PDFStyle.requirementLine(fw.document.shortName + "  " + r.displayId, r.title), after: 1)
+            if options.checklist, let action = assessment.nextAction(for: r, in: fw) {
+                c.text(PDFStyle.body("Next: \(action)"), after: 1)
+            }
             let reasons = step.reasons.map(NextStepRow.text).joined(separator: " · ")
             c.text(PDFStyle.small(reasons.isEmpty ? step.status.title : "\(step.status.title) · \(reasons)"), after: 8)
         }
@@ -172,6 +175,13 @@ struct PDFReport {
         }
         if options.notApplicableReasons, status == .notApplicable, let reason = response?.notApplicableReason, !reason.isEmpty {
             c.text(PDFStyle.indented("Not applicable because: \(reason)"), after: 2)
+        }
+        if options.checklist, status != .notApplicable, row.hasChecklistActivity {
+            let p = row.checklist.progress
+            var lines = ["Checklist: \(p.done) of \(p.total) done"]
+            lines += builder.checklistLines(row, done: true).map { "Done · \($0)" }
+            lines += builder.checklistLines(row, done: false).map { "Open · \($0)" }
+            c.text(PDFStyle.indented(lines.joined(separator: "\n")), after: 2)
         }
         if options.notes, let notes = response?.notes, !notes.isEmpty {
             c.text(PDFStyle.indented(notes), after: 2)

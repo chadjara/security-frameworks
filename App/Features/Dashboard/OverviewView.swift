@@ -85,7 +85,8 @@ struct OverviewView: View {
             ForEach(steps.prefix(5)) { step in
                 if let fw = library.framework(step.ref.frameworkID), let r = fw.requirement(step.ref.requirementID) {
                     NavigationLink(value: AppRoute.requirement(frameworkID: fw.id, requirementID: r.id)) {
-                        NextStepRow(step: step, framework: fw, requirement: r)
+                        NextStepRow(step: step, framework: fw, requirement: r,
+                                    action: assessment.nextAction(for: r, in: fw))
                     }
                 }
             }
@@ -333,11 +334,12 @@ struct BaselineCoverageChart: View {
     }
 }
 
-/// One ranked next step with its reasons.
+/// One ranked next step: the requirement, what to do about it, and why it ranks here.
 struct NextStepRow: View {
     let step: NextStep
     let framework: Framework
     let requirement: Requirement
+    var action: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: DS.Space.xxs) {
@@ -348,7 +350,13 @@ struct NextStepRow: View {
                 Image(systemName: step.status.symbolName).foregroundStyle(step.status.color)
                     .accessibilityLabel(step.status.title)
             }
-            Text(requirement.title).font(.dsBody).foregroundStyle(Color.dsTextPrimary).lineLimit(3)
+            Text(requirement.title)
+                .font(action == nil ? .dsBody : .dsFootnote)
+                .foregroundStyle(action == nil ? Color.dsTextPrimary : Color.dsTextSecondary)
+                .lineLimit(2)
+            if let action {
+                Text(action).font(.dsBody).foregroundStyle(Color.dsTextPrimary).lineLimit(3)
+            }
             if !step.reasons.isEmpty {
                 Text(step.reasons.map(Self.text).joined(separator: " · "))
                     .font(.dsFootnote)
@@ -382,19 +390,49 @@ struct NextStepsView: View {
     var selection: Binding<AppRoute?>?
     @Environment(ContentLibrary.self) private var library
     @State private var frameworkFilter: String?
+    @State private var ownerFilter: OwnerFilter = .anyone
+
+    enum OwnerFilter: Hashable {
+        case anyone, unassigned
+        case owner(String)
+    }
+
+    private var owners: [String] {
+        Set(assessment.responses.map { Self.normalized($0.owner) }.filter { !$0.isEmpty })
+            .sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
+    }
+
+    private static func normalized(_ owner: String) -> String { owner.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    private func matchesOwner(_ step: NextStep) -> Bool {
+        guard ownerFilter != .anyone else { return true }
+        let owner = Self.normalized(assessment.response(for: step.ref)?.owner ?? "")
+        if case .owner(let name) = ownerFilter { return owner == name }
+        return owner.isEmpty
+    }
+
+    private var isFiltered: Bool { frameworkFilter != nil || ownerFilter != .anyone }
 
     var body: some View {
         let frameworks = assessment.enabledFrameworkIDs.compactMap(library.framework)
         let steps = NextStepsEngine.rank(frameworks: frameworks, scopes: assessment.scopes,
                                          facts: assessment.allFacts(), graph: library.mappingGraph)
-            .filter { frameworkFilter == nil || $0.ref.frameworkID == frameworkFilter }
+            .filter { (frameworkFilter == nil || $0.ref.frameworkID == frameworkFilter) && matchesOwner($0) }
         Group {
             if steps.isEmpty {
-                EmptyStateView(title: frameworks.isEmpty ? "No frameworks turned on" : "Nothing open",
-                               message: frameworks.isEmpty
-                                   ? "Turn on a framework to get a prioritized list of what to do next."
-                                   : "Every requirement in scope is implemented or not applicable.",
-                               systemImage: "checkmark.seal")
+                if isFiltered {
+                    EmptyStateView(title: "No matching next steps",
+                                   message: "Nothing open matches the current filter.",
+                                   systemImage: "line.3.horizontal.decrease.circle") {
+                        Button("Show All") { frameworkFilter = nil; ownerFilter = .anyone }.buttonStyle(.dsSecondary)
+                    }
+                } else {
+                    EmptyStateView(title: frameworks.isEmpty ? "No frameworks turned on" : "Nothing open",
+                                   message: frameworks.isEmpty
+                                       ? "Turn on a framework to get a prioritized list of what to do next."
+                                       : "Every requirement in scope is implemented or not applicable.",
+                                   systemImage: "checkmark.seal")
+                }
             } else if let selection {
                 List(selection: selection) { rows(steps) }
             } else {
@@ -410,8 +448,15 @@ struct NextStepsView: View {
                         Text("All Frameworks").tag(String?.none)
                         ForEach(frameworks) { fw in Text(fw.document.shortName).tag(Optional(fw.id)) }
                     }
+                    if !owners.isEmpty {
+                        Picker("Owner", selection: $ownerFilter) {
+                            Text("Anyone").tag(OwnerFilter.anyone)
+                            Text("No Owner").tag(OwnerFilter.unassigned)
+                            ForEach(owners, id: \.self) { Text($0).tag(OwnerFilter.owner($0)) }
+                        }
+                    }
                 } label: {
-                    Label("Filter", systemImage: frameworkFilter == nil ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
+                    Label("Filter", systemImage: !isFiltered ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
                 }
             }
         }
@@ -424,7 +469,8 @@ struct NextStepsView: View {
             ForEach(steps) { step in
                 if let fw = library.framework(step.ref.frameworkID), let r = fw.requirement(step.ref.requirementID) {
                     NavigationLink(value: AppRoute.requirement(frameworkID: fw.id, requirementID: r.id)) {
-                        NextStepRow(step: step, framework: fw, requirement: r)
+                        NextStepRow(step: step, framework: fw, requirement: r,
+                                    action: assessment.nextAction(for: r, in: fw))
                     }
                 }
             }

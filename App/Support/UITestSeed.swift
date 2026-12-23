@@ -42,6 +42,11 @@ enum UITestSeed {
         if let url = URL(string: "https://intranet.example.org/policies/privacy") {
             service.addLink(title: "Privacy policy", url: url, to: ref, in: a)
         }
+        service.setChecklistItems(["step:1", "step:2", "example:Ex1"], done: true, for: ref, in: a)
+        service.addStep("Ask our payment processor for its current security terms", for: ref, in: a)
+        // Every step done but not yet marked implemented, so the app offers to do that.
+        service.setChecklistItems(["step:1", "step:2", "step:3"], done: true,
+                                  for: RequirementRef(frameworkID: csf, requirementID: "GV.RM-01"), in: a)
         // CSF Target Profile, priorities, tiers, and an overdue item for the dashboards.
         let day: TimeInterval = 86_400
         for id in ["PR.AA-05", "PR.DS-02", "DE.CM-01"] {
@@ -53,6 +58,7 @@ enum UITestSeed {
             $0.targetDate = Date().addingTimeInterval(-10 * day)
             $0.owner = "IT contractor"
         }
+        service.setChecklistItems(["step:1"], done: true, for: RequirementRef(frameworkID: csf, requirementID: "ID.AM-02"), in: a)
         a.csfCurrentTier = 2
         a.csfTargetTier = 3
         for id in ["ac-1", "ac-2", "at-1", "at-2", "ia-2", "ia-2.1", "cp-9"] {
@@ -65,6 +71,8 @@ enum UITestSeed {
         service.update(RequirementRef(frameworkID: "sp800-171r3", requirementID: "03.01.01"), in: a) {
             $0.notes = "Accounts are requested through the help desk and reviewed each quarter."
         }
+        service.setChecklistItems(["a[01]", "a[02]", "b[01]", "b[02]", "b[04]"].map { "check:\($0)" }, done: true,
+                                  for: RequirementRef(frameworkID: "sp800-171r3", requirementID: "03.01.01"), in: a)
         service.setParameter("A.03.01.01.ODP.01", frameworkID: "sp800-171r3", value: "90 days", in: a)
         return a
     }

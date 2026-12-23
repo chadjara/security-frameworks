@@ -29,6 +29,8 @@ struct ExportTests {
         service.setStatus(.notApplicable, for: RequirementRef(frameworkID: "csf-2.0", requirementID: "PR.PS-06"), in: a,
                           reason: "No software development")
         service.setParameter("A.03.01.01.ODP.01", frameworkID: "sp800-171r3", value: "90 days", in: a)
+        service.setChecklistItems(["step:1", "example:Ex1"], done: true, for: ref, in: a)
+        service.addStep("Print the mission poster", for: ref, in: a)
         service.addNote(title: "Note", text: "Checked", to: ref, in: a)
         let stored = try EvidenceFileStore.save(Data("evidence-bytes".utf8), fileExtension: "txt",
                                                 originalFileName: "scan.txt", assessmentID: a.id)
@@ -57,6 +59,8 @@ struct ExportTests {
         #expect(restored.response(for: RequirementRef(frameworkID: "csf-2.0", requirementID: "PR.PS-06"))?.notApplicableReason
                 == "No software development")
         #expect(restored.parameterValueMap(frameworkID: "sp800-171r3") == ["A.03.01.01.ODP.01": "90 days"])
+        #expect(restored.checklistMarks(for: ref) == original.checklistMarks(for: ref))
+        #expect(restored.checklistMarks(for: ref).isDone("step:1"))
         let evidence = try #require(restored.response(for: ref)?.evidence)
         #expect(evidence.count == 2)
         let file = try #require(evidence.first { $0.kind == .file })
@@ -132,6 +136,32 @@ struct ExportTests {
         #expect(!secondStats.changed)
     }
 
+    @Test("Two people's checklist progress on the same requirement is combined, whoever's answer is newer")
+    func mergeChecklists() throws {
+        let mine = try sampleAssessment()
+        let ref = RequirementRef(frameworkID: "csf-2.0", requirementID: "GV.OC-01")
+        let teammate = try Persistence.makeContainer(inMemory: true)
+        let theirContext = teammate.mainContext
+        try BackupService(context: theirContext).importAssessments(BackupService(context: context).payload(for: [mine]))
+        let theirs = try #require(try theirContext.fetch(FetchDescriptor<Assessment>()).first)
+
+        AssessmentService(context: theirContext).setChecklistItems(["step:2"], done: true, for: ref, in: theirs)
+        service.setChecklistItems(["step:3"], done: true, for: ref, in: mine)
+        service.update(ref, in: mine) { $0.notes = "Newer note" }
+
+        let back = BackupService(context: theirContext).payload(for: [theirs])
+        let first = try BackupService(context: context).importAssessments(back)
+        guard case .merged(let stats) = try #require(first.first).outcome else { Issue.record("Expected a merge"); return }
+        #expect(stats.checklistItemsUpdated == 1)
+        let marks = mine.checklistMarks(for: ref)
+        #expect(["step:1", "step:2", "step:3"].allSatisfy(marks.isDone))
+        #expect(mine.response(for: ref)?.notes == "Newer note")
+
+        let second = try BackupService(context: context).importAssessments(back)
+        guard case .merged(let again) = try #require(second.first).outcome else { Issue.record("Expected a merge"); return }
+        #expect(!again.changed)
+    }
+
     @Test("Replace swaps the local copy for the file's version")
     func replaceWithFileVersion() throws {
         let mine = try sampleAssessment()
@@ -195,11 +225,14 @@ struct ExportTests {
         var options = ExportOptions()
         options.notes = false
         options.ownership = false
+        options.checklist = false
         let builder = ReportBuilder(assessment: a, frameworks: [csf], options: options)
         #expect(!builder.csvHeader.contains("Notes"))
         #expect(!builder.csvHeader.contains("Owner"))
+        #expect(!builder.csvHeader.contains("Checklist progress"))
         let csvText = String(decoding: builder.csvData(), as: UTF8.self)
         #expect(!csvText.contains("Mission statement"))
+        #expect(!csvText.contains("Print the mission poster"))
         #expect(!csvText.contains("Checked"), "Note evidence text follows the Notes choice")
         #expect(csvText.contains("Note: Note"), "The evidence list still names the note")
 
@@ -207,6 +240,7 @@ struct ExportTests {
         #expect(json.contains("\"GV.OC-01\""))
         #expect(!json.contains("Mission statement"))
         #expect(!json.contains("\"owner\""))
+        #expect(!json.contains("Print the mission poster"))
 
         var pdfOptions = options
         pdfOptions.format = .pdf
@@ -216,6 +250,29 @@ struct ExportTests {
 
         let full = try #require(PDFDocument(data: PDFReport(assessment: a, frameworks: [csf], graph: nil).makeData()))
         #expect(full.string?.contains("Mission statement") == true)
+        #expect(full.string?.contains("Open · Print the mission poster") == true)
+    }
+
+    @Test("Exports list what is done and what is open")
+    func checklistExport() async throws {
+        let a = try sampleAssessment()
+        let store = try #require(FrameworkStore.bundled())
+        let csf = try await store.framework("csf-2.0")
+        let builder = ReportBuilder(assessment: a, frameworks: [csf])
+        let header = builder.csvHeader
+        let rows = builder.csvRows()
+        func cell(_ id: String, _ column: String) throws -> String {
+            let index = try #require(header.firstIndex(of: column))
+            return try #require(rows.first { $0[1] == id })[index]
+        }
+        // Three suggested steps plus one custom; the checked example is listed but not counted.
+        #expect(try cell("GV.OC-01", "Checklist progress") == "1 of 4 done")
+        #expect(try cell("GV.OC-01", "Open steps and checks").hasSuffix("Print the mission poster"))
+        #expect(try cell("GV.OC-01", "Completed steps and checks").contains("Ex1 "))
+        #expect(try cell("PR.PS-06", "Checklist progress").isEmpty, "Not applicable requirements have no checklist")
+        let json = String(decoding: try builder.jsonData(), as: UTF8.self)
+        #expect(json.contains("\"checklist\""))
+        #expect(json.contains("Print the mission poster"))
     }
 
     @Test("Open items only leaves out implemented and not applicable requirements")
@@ -237,6 +294,11 @@ struct ExportTests {
         o.format = .json
         o.notes = false
         #expect(ExportOptions.decode(o.encoded) == o)
+        // Choices saved by a version without the checklist option keep what the user left out.
+        let older = ExportOptions.decode(Data(#"{"format":"csv","notes":false}"#.utf8))
+        #expect(older.format == .csv)
+        #expect(!older.notes)
+        #expect(older.checklist)
         #expect(ExportOptions.decode(Data("junk".utf8)) == ExportOptions())
     }
 

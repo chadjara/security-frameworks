@@ -1,0 +1,61 @@
+name: Diagnose keyboard stall
+on:
+  push:
+    branches: [diagnose-keyboard]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ${{ vars.MACOS_RUNNER || 'macos-15-intel' }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: checklist-first
+            order: "testChecklistStepsAndCustomStep testEmptyStateAndCreateAssessment testChecklistStepsAndCustomStep"
+          - name: form-first
+            order: "testEmptyStateAndCreateAssessment testChecklistStepsAndCustomStep testChecklistStepsAndCustomStep"
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)"
+          which xcodegen || brew install xcodegen
+          xcodegen generate
+      - id: sims
+        run: python3 .github/scripts/pick_simulators.py >> "$GITHUB_OUTPUT"
+      - name: Build for testing
+        run: |
+          xcodebuild build-for-testing -project FrameworkApp.xcodeproj -scheme FrameworkApp \
+            -destination "id=${{ steps.sims.outputs.iphone }}" -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Run in order while sampling the app
+        run: |
+          mkdir -p samples
+          xcrun simctl erase "${{ steps.sims.outputs.iphone }}" || true
+          xcrun simctl bootstatus "${{ steps.sims.outputs.iphone }}" -b
+          sleep 60
+          uptime
+          ( while true; do
+              pid=$(pgrep -x FrameworkApp | tail -1)
+              [ -n "$pid" ] && sample "$pid" 1 -mayDie -file "samples/$(date -u +%H%M%S).txt" >/dev/null 2>&1
+              echo "$(date -u +%H:%M:%S) $(uptime | sed 's/.*averages*: //')" >> samples/load.log
+              sleep 4
+            done ) &
+          S=$!
+          i=0
+          for t in ${{ matrix.order }}; do
+            i=$((i+1)); echo "##### $i $t $(date -u +%H:%M:%S)"
+            xcodebuild test-without-building -project FrameworkApp.xcodeproj -scheme FrameworkApp \
+              -destination "id=${{ steps.sims.outputs.iphone }}" -derivedDataPath build/DerivedData \
+              -only-testing:FrameworkAppUITests/AppFlowTests/$t CODE_SIGNING_ALLOWED=NO 2>&1 \
+              | tee samples/run-$i-$t.log | grep -E "t = .*(Tap|Type|idle)|error:|Test Case" || true
+          done
+          kill $S
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: samples-${{ matrix.name }}
+          path: samples
+          retention-days: 3

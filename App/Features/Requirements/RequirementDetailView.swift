@@ -179,6 +179,8 @@ struct RequirementDetailView: View {
         .sensoryFeedback(.success, trigger: implementedTrigger)
         .sensoryFeedback(.impact(weight: .heavy, intensity: 1), trigger: groupCompleteTrigger)
         .sensoryFeedback(.selection, trigger: status)
+        // One trigger for the page instead of one on every checklist row.
+        .sensoryFeedback(.selection, trigger: response?.checklistData)
         .accessibilityIdentifier("screen.requirementDetail")
         .onAppear { showNISTText = r.editorial == nil }
     }

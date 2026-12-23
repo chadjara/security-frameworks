@@ -42,7 +42,7 @@ struct ChecklistSections: View {
 
         if !list.examples.isEmpty {
             Section {
-                ForEach(list.examples) { row($0) }
+                ForEach(list.examples) { row($0, text: AttributedString($0.text)) }
             } header: {
                 SectionHeader("Ways to do it")
             } footer: {
@@ -56,14 +56,12 @@ struct ChecklistSections: View {
 
     private func stepsSection(_ list: Checklist, isOpen: Bool) -> some View {
         Section {
-            ForEach(list.steps) { item in
-                row(item)
-                    .swipeActions {
-                        if item.kind == .custom { deleteButton(item) }
-                    }
-                    .contextMenu {
-                        if item.kind == .custom { deleteButton(item) }
-                    }
+            // Separate loops, so only the user's own steps carry the delete actions.
+            ForEach(list.steps.filter { $0.kind != .custom }) { row($0, text: AttributedString($0.text)) }
+            ForEach(list.steps.filter { $0.kind == .custom }) { item in
+                row(item, text: AttributedString(item.text))
+                    .swipeActions { deleteButton(item) }
+                    .contextMenu { deleteButton(item) }
             }
             AddStepField { service.addStep($0, for: ref, in: assessment) }
             if isOpen && list.checks.isEmpty && list.supportsImplemented {
@@ -80,8 +78,11 @@ struct ChecklistSections: View {
     private func checksSection(_ list: Checklist, isOpen: Bool) -> some View {
         let collapses = list.checks.count > Self.collapsedCount + 2
         let visible = collapses && !showAllChecks ? Array(list.checks.prefix(Self.collapsedCount)) : list.checks
+        // Looked up once for the whole list: only NIST's checks contain organization-defined values.
+        let scope = framework.parameterScope(for: requirement)
+        let values = assessment.parameterValueMap(frameworkID: framework.id)
         return Section {
-            ForEach(visible) { row($0) }
+            ForEach(visible) { row($0, text: ParameterText.attributed($0.text, scope: scope, values: values)) }
             if collapses {
                 Button(showAllChecks ? "Show Fewer" : "Show All \(list.checks.count) Checks") { showAllChecks.toggle() }
                     .font(.dsBody)
@@ -118,9 +119,8 @@ struct ChecklistSections: View {
 
     // MARK: Rows
 
-    private func row(_ item: ChecklistItem) -> some View {
-        ChecklistRow(text: ParameterText.attributed(item.text, scope: scope(for: item), values: values(for: item)),
-                     isDone: item.isDone) {
+    private func row(_ item: ChecklistItem, text: AttributedString) -> some View {
+        ChecklistRow(text: text, isDone: item.isDone) {
             set([item], done: !item.isDone)
         }
         .accessibilityIdentifier("item.\(item.kind == .custom ? "custom" : item.id)")
@@ -136,15 +136,6 @@ struct ChecklistSections: View {
 
     private func set(_ items: [ChecklistItem], done: Bool) {
         service.setChecklistItems(items.map(\.id), done: done, for: ref, in: assessment)
-    }
-
-    // Only NIST text has parameters; skip the lookups for everything else.
-    private func scope(for item: ChecklistItem) -> [String: Parameter] {
-        item.kind == .check ? framework.parameterScope(for: requirement) : [:]
-    }
-
-    private func values(for item: ChecklistItem) -> [String: String] {
-        item.kind == .check ? assessment.parameterValueMap(frameworkID: framework.id) : [:]
     }
 }
 
@@ -174,7 +165,6 @@ struct ChecklistRow: View {
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isDone ? .isSelected : [])
         .accessibilityHint(isDone ? "Clears this item" : "Checks this item off")
-        .sensoryFeedback(.selection, trigger: isDone)
     }
 }
 
@@ -211,6 +201,7 @@ private struct AddStepField: View {
             Image(systemName: "plus.circle")
                 .font(.dsBody.weight(.semibold))
                 .foregroundStyle(Color.dsAccent)
+                .onTapGesture { focused = true }
                 .accessibilityHidden(true)
             TextField("Add your own step", text: $text)
                 .font(.dsBody)
@@ -225,8 +216,6 @@ private struct AddStepField: View {
                     .accessibilityIdentifier("addStepButton")
             }
         }
-        .contentShape(Rectangle())
-        .onTapGesture { focused = true }
     }
 
     private func add() {

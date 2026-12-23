@@ -38,7 +38,7 @@ jobs:
   apple:
     name: Build and test (iOS)
     runs-on: ${{ vars.MACOS_RUNNER || 'macos-15-intel' }}
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v5
 
@@ -108,7 +108,7 @@ jobs:
 
       - name: Test on iPad (${{ steps.sims.outputs.ipad_name }})
         if: always() && steps.sims.outputs.ipad != ''
-        timeout-minutes: 40
+        timeout-minutes: 75
         env:
           TEST_RUNNER_SCREENSHOT_DIR: ${{ github.workspace }}/screenshots/ipad
           # Unit tests on every push; the slower UI suite only when requested.

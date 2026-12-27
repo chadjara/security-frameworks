@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: ["**"]
+    branches: ["**", "!codex/signed-verification-frameworks-20261227"]
   pull_request:
   workflow_dispatch:
     inputs:

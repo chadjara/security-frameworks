@@ -69,6 +69,16 @@ struct ExportTests {
         #expect(try Data(contentsOf: url) == Data("evidence-bytes".utf8))
     }
 
+    @Test("Only ordinary web addresses can be opened from evidence", arguments: [
+        ("https://example.com/policy", true), ("HTTP://example.com", true), ("shortcuts://run-shortcut?name=x", false),
+        ("tel:5550100", false), ("javascript:alert(1)", false), ("file:///etc/hosts", false), ("https://", false), ("", false)
+    ])
+    func evidenceLinks(address: String, opens: Bool) {
+        let item = EvidenceItem(kind: .link, title: "Policy")
+        item.urlString = address
+        #expect((item.webURL != nil) == opens)
+    }
+
     @Test("Restoring into a store that already has the assessment adds a copy instead of overwriting")
     func restoreDoesNotOverwrite() throws {
         let original = try sampleAssessment()

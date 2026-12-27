@@ -231,6 +231,14 @@ final class EvidenceItem {
     }
 
     var kind: EvidenceKind { EvidenceKind(rawValue: kindRaw) ?? .note }
+
+    /// The link, only when it is a normal web address. An imported assessment can hold any text here,
+    /// including links that open other apps, so use this wherever a link is opened or shared.
+    var webURL: URL? {
+        guard let url = URL(string: urlString), let scheme = url.scheme?.lowercased(),
+              scheme == "https" || scheme == "http", url.host() != nil else { return nil }
+        return url
+    }
 }
 
 @Model

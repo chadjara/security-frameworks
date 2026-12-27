@@ -124,6 +124,27 @@ struct BackupTests {
         #expect(throws: Never.self) { _ = try BackupCodec.decode(data, password: decomposed) }
     }
 
+    @Test("A round count outside the accepted range is refused before any key is derived", arguments: [UInt32(0), 999, 5_000_001, .max])
+    func iterationRange(count: UInt32) throws {
+        var data = try BackupCodec.encode(Self.samplePayload(), password: "correct horse battery", iterations: Self.iterations)
+        withUnsafeBytes(of: count.bigEndian) { data.replaceSubrange(5..<9, with: $0) }
+        #expect(throws: BackupCodec.BackupError.damaged) {
+            _ = try BackupCodec.decode(data, password: "correct horse battery")
+        }
+    }
+
+    @Test("The app's own round count is always accepted")
+    func defaultIterationsAccepted() {
+        #expect(BackupCodec.acceptedIterations.contains(BackupCodec.defaultIterations))
+    }
+
+    @Test("A length too large for the device is reported as damaged, not a crash")
+    func oversizedLength() {
+        #expect(throws: BackupCodec.BackupError.damaged) {
+            _ = try BackupCodec.unpack(Data(repeating: 0xFF, count: 16))
+        }
+    }
+
     @Test("Truncated frames are reported as damaged, not crashes")
     func truncatedFrame() {
         #expect(throws: BackupCodec.BackupError.damaged) {

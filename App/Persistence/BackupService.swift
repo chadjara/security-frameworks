@@ -173,7 +173,8 @@ struct BackupService {
     /// Imports every assessment as a new assessment, never touching existing ones.
     @discardableResult
     func restore(_ payload: BackupPayload) throws -> RestoreSummary {
-        let modes = Dictionary(uniqueKeysWithValues: payload.archive.assessments.map { ($0.id, ImportMode.keepBoth) })
+        // A file can list the same ID twice, so duplicates must not stop the import.
+        let modes = Dictionary(payload.archive.assessments.map { ($0.id, ImportMode.keepBoth) }, uniquingKeysWith: { first, _ in first })
         return RestoreSummary(assessmentNames: try importAssessments(payload, modes: modes).map(\.name))
     }
 

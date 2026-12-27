@@ -179,7 +179,7 @@ struct EvidenceSection: View {
             Button { previewURL = url } label: { Label("Preview", systemImage: "eye") }
             ShareLink(item: url) { Label("Share", systemImage: "square.and.arrow.up") }
         }
-        if item.kind == .link, let url = URL(string: item.urlString) {
+        if item.kind == .link, let url = item.webURL {
             ShareLink(item: url) { Label("Share", systemImage: "square.and.arrow.up") }
         }
         Button(role: .destructive) { pendingDeletion = item } label: { Label("Delete", systemImage: "trash") }
@@ -192,7 +192,7 @@ struct EvidenceSection: View {
         case .file:
             if let name = item.storedFileName { previewURL = EvidenceFileStore.url(forStoredFile: name, assessmentID: assessment.id) }
         case .link:
-            if let url = URL(string: item.urlString) { UIApplication.shared.open(url) }
+            if let url = item.webURL { UIApplication.shared.open(url) }
         case .note:
             break
         }
@@ -270,7 +270,7 @@ private struct EvidenceRow: View {
         let date = item.createdAt.formatted(date: .abbreviated, time: .omitted)
         switch item.kind {
         case .note: return item.text.isEmpty ? date : item.text
-        case .link: return URL(string: item.urlString)?.host() ?? item.urlString
+        case .link: return item.webURL?.host() ?? item.urlString
         case .file:
             let size = ByteCountFormatter.string(fromByteCount: Int64(item.byteCount), countStyle: .file)
             return "\(size) · Added \(date)"

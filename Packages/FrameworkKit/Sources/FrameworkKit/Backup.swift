@@ -166,6 +166,9 @@ public enum BackupCodec {
     public static let magic: [UInt8] = Array("FWBK".utf8)
     public static let currentVersion: UInt8 = 1
     public static let defaultIterations: UInt32 = 600_000
+    /// Rounds accepted when opening a file. The count is read before the password can be checked, so without
+    /// a maximum a crafted file could keep the app busy for a very long time.
+    static let acceptedIterations: ClosedRange<UInt32> = 1_000...5_000_000
     public static let minimumPasswordLength = 8
     static let saltLength = 16
     static let headerLength = 4 + 1 + 4 + 16
@@ -215,7 +218,7 @@ public enum BackupCodec {
         let version = bytes[4]
         guard version <= currentVersion else { throw BackupError.unsupportedVersion(version) }
         let iterations = bytes[5..<9].reduce(UInt32(0)) { $0 << 8 | UInt32($1) }
-        guard iterations > 0 else { throw BackupError.damaged }
+        guard acceptedIterations.contains(iterations) else { throw BackupError.damaged }
         let salt = Data(bytes[9..<headerLength])
         let header = Data(bytes[0..<headerLength])
         let key = try deriveKey(password: password, salt: salt, iterations: iterations)
@@ -272,7 +275,7 @@ public enum BackupCodec {
 
     static func unpack(_ data: Data) throws -> BackupPayload {
         var reader = ByteReader(bytes: [UInt8](data))
-        let manifest = try reader.read(count: Int(try reader.readUInt64()))
+        let manifest = try reader.read(count: try reader.readLength())
         let archive: BackupArchive
         do {
             archive = try JSONDecoder().decode(BackupArchive.self, from: Data(manifest))
@@ -285,8 +288,8 @@ public enum BackupCodec {
         var files: [String: Data] = [:]
         let count = try reader.readUInt64()
         for _ in 0..<count {
-            let name = try reader.read(count: Int(try reader.readUInt64()))
-            let body = try reader.read(count: Int(try reader.readUInt64()))
+            let name = try reader.read(count: try reader.readLength())
+            let body = try reader.read(count: try reader.readLength())
             guard let key = String(bytes: name, encoding: .utf8) else { throw BackupError.damaged }
             files[key] = Data(body)
         }
@@ -322,5 +325,11 @@ struct ByteReader {
 
     mutating func readUInt64() throws -> UInt64 {
         try read(count: 8).reduce(UInt64(0)) { $0 << 8 | UInt64($1) }
+    }
+
+    /// A length from the file. One too large for `Int` means the file is damaged; converting it directly would crash.
+    mutating func readLength() throws -> Int {
+        guard let length = Int(exactly: try readUInt64()) else { throw BackupCodec.BackupError.damaged }
+        return length
     }
 }

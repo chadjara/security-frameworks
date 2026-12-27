@@ -20,8 +20,17 @@ struct CSVTests {
         #expect(CSV.field("+1") == "'+1")
         #expect(CSV.field("@SUM(A1)") == "'@SUM(A1)")
         #expect(CSV.field("-2+3") == "'-2+3")
-        #expect(CSV.field("- a bullet") == "- a bullet")
+        #expect(CSV.field("- a bullet") == "'- a bullet")
         #expect(CSV.field("AC-2(1)") == "AC-2(1)")
+    }
+
+    @Test("Embedded CRLF and whitespace-prefixed formulas stay within one safe field")
+    func combinedNewlineAndPrefixes() {
+        #expect(CSV.field("one\r\ntwo") == "\"one\r\ntwo\"")
+        #expect(CSV.field("one\r\n=1+1") == "\"one\r\n=1+1\"")
+        #expect(CSV.field("  =1+1").hasPrefix("'"))
+        #expect(CSV.field("\n=1+1").hasPrefix("\"'"))
+        #expect(CSV.field("＝1+1").hasPrefix("'"))
     }
 
     @Test("Documents use CRLF and a UTF-8 byte-order mark")
@@ -151,4 +160,35 @@ struct BackupTests {
             _ = try BackupCodec.unpack(Data([0, 0, 0, 0, 0, 0, 0, 10, 1, 2]))
         }
     }
+
+    @Test("Decompression stops at its output limit")
+    func decompressionLimit() throws {
+        let plain = Data(repeating: 0x41, count: 200_000)
+        let compressed = try BackupCodec.compress(plain)
+        #expect(try BackupCodec.decompress(compressed, limit: plain.count) == plain)
+        #expect(throws: BackupCodec.BackupError.tooLarge) {
+            _ = try BackupCodec.decompress(compressed, limit: plain.count - 1)
+        }
+    }
+
+    @Test("Implausible counts and duplicate file names are refused")
+    func invalidFrames() throws {
+        let manifest = try JSONEncoder().encode(Self.samplePayload().archive)
+        var frame = Data()
+        BackupCodec.appendUInt64(UInt64(manifest.count), to: &frame)
+        frame.append(manifest)
+        var tooMany = frame
+        BackupCodec.appendUInt64(UInt64.max, to: &tooMany)
+        #expect(throws: BackupCodec.BackupError.damaged) { _ = try BackupCodec.unpack(tooMany) }
+
+        BackupCodec.appendUInt64(2, to: &frame)
+        for _ in 0..<2 {
+            BackupCodec.appendUInt64(1, to: &frame)
+            frame.append(0x61)
+            BackupCodec.appendUInt64(1, to: &frame)
+            frame.append(0x62)
+        }
+        #expect(throws: BackupCodec.BackupError.damaged) { _ = try BackupCodec.unpack(frame) }
+    }
+
 }

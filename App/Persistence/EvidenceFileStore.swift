@@ -33,8 +33,16 @@ enum EvidenceFileStore {
         return dir
     }
 
+    /// Stored names must be a single path component, never a relative or absolute path.
+    static func validStoredName(_ name: String) -> Bool {
+        !name.isEmpty && name != "." && name != ".."
+            && !name.contains("/") && !name.contains("\\")
+            && !name.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
+    }
+
     static func url(forStoredFile name: String, assessmentID: UUID) -> URL? {
-        try? directory(for: assessmentID).appendingPathComponent(name)
+        guard validStoredName(name) else { return nil }
+        return try? directory(for: assessmentID).appendingPathComponent(name)
     }
 
     /// Copies a file the user picked (Files, drag and drop) into the assessment's folder.

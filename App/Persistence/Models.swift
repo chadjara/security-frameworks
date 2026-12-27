@@ -234,9 +234,13 @@ final class EvidenceItem {
 
     /// The link, only when it is a normal web address. An imported assessment can hold any text here,
     /// including links that open other apps, so use this wherever a link is opened or shared.
-    var webURL: URL? {
-        guard let url = URL(string: urlString), let scheme = url.scheme?.lowercased(),
-              scheme == "https" || scheme == "http", url.host() != nil else { return nil }
+    var webURL: URL? { Self.validWebURL(urlString) }
+
+    static func validWebURL(_ address: String) -> URL? {
+        guard let url = URL(string: address), let scheme = url.scheme?.lowercased(),
+              scheme == "https" || scheme == "http",
+              let host = url.host(), !host.isEmpty,
+              url.user() == nil, url.password() == nil else { return nil }
         return url
     }
 }

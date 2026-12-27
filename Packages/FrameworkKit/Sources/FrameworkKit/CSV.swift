@@ -2,21 +2,27 @@ import Foundation
 
 /// RFC 4180 CSV writing, with protection against spreadsheet formula injection.
 public enum CSV {
-    /// Characters that make spreadsheets treat a cell as a formula when they start it.
-    static let formulaStarters: Set<Character> = ["=", "+", "@", "\t", "\r"]
+    /// Also account for whitespace/control prefixes (spreadsheet importers may trim them)
+    /// and full-width formula operators. Inspect scalars so CRLF is not one opaque grapheme.
+    static let formulaStarters: Set<Unicode.Scalar> = ["=", "+", "-", "@", "＝", "＋", "－", "＠"]
 
     /// Quotes a field when needed and neutralizes values that a spreadsheet would run as a formula
-    /// (OWASP "CSV injection") by prefixing an apostrophe.
+    /// by prefixing an apostrophe.
     public static func field(_ value: String) -> String {
         var v = value
-        if let first = v.first {
-            let second = v.dropFirst().first
-            let startsFormula = formulaStarters.contains(first)
-                || (first == "-" && second.map { !$0.isWhitespace } == true)
-            if startsFormula { v = "'" + v }
+        let scalars = v.unicodeScalars
+        let ignored = CharacterSet.whitespacesAndNewlines.union(.controlCharacters).union(.illegalCharacters)
+        let firstVisible = scalars.first(where: { !ignored.contains($0) && $0.value != 0xFEFF })
+        let dangerousPrefix = scalars.first.map {
+            CharacterSet.controlCharacters.contains($0) || CharacterSet.newlines.contains($0)
+        } ?? false
+        if dangerousPrefix || firstVisible.map(formulaStarters.contains) == true {
+            v = "'" + v
         }
-        let needsQuotes = v.contains(where: { $0 == "," || $0 == "\"" || $0 == "\n" || $0 == "\r" })
-            || v.first == " " || v.last == " "
+        let needsQuotes = v.unicodeScalars.contains {
+            $0 == "," || $0 == "\"" || CharacterSet.controlCharacters.contains($0)
+                || CharacterSet.newlines.contains($0)
+        } || v.first == " " || v.last == " "
         guard needsQuotes else { return v }
         return "\"" + v.replacingOccurrences(of: "\"", with: "\"\"") + "\""
     }

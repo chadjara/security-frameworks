@@ -77,7 +77,7 @@ struct EvidenceSection: View {
                 switch request.kind {
                 case .note: service.addNote(title: title, text: body, to: ref, in: assessment)
                 case .link:
-                    if let url = URL(string: body) { service.addLink(title: title, url: url, to: ref, in: assessment) }
+                    if let url = EvidenceItem.validWebURL(body) { service.addLink(title: title, url: url, to: ref, in: assessment) }
                 }
             }
         }
@@ -192,7 +192,11 @@ struct EvidenceSection: View {
         case .file:
             if let name = item.storedFileName { previewURL = EvidenceFileStore.url(forStoredFile: name, assessmentID: assessment.id) }
         case .link:
-            if let url = item.webURL { UIApplication.shared.open(url) }
+            if let url = item.webURL {
+                UIApplication.shared.open(url)
+            } else {
+                errorMessage = "This evidence is not a supported web address."
+            }
         case .note:
             break
         }
@@ -270,7 +274,7 @@ private struct EvidenceRow: View {
         let date = item.createdAt.formatted(date: .abbreviated, time: .omitted)
         switch item.kind {
         case .note: return item.text.isEmpty ? date : item.text
-        case .link: return item.webURL?.host() ?? item.urlString
+        case .link: return item.webURL?.host() ?? "Unsupported web address"
         case .file:
             let size = ByteCountFormatter.string(fromByteCount: Int64(item.byteCount), countStyle: .file)
             return "\(size) · Added \(date)"
@@ -300,8 +304,7 @@ struct EvidenceEditorSheet: View {
         var s = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !s.isEmpty else { return nil }
         if !s.lowercased().hasPrefix("http://") && !s.lowercased().hasPrefix("https://") { s = "https://" + s }
-        guard let url = URL(string: s), url.host() != nil else { return nil }
-        return url
+        return EvidenceItem.validWebURL(s)
     }
 
     private var canSave: Bool {

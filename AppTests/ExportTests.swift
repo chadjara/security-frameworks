@@ -71,7 +71,7 @@ struct ExportTests {
 
     @Test("Only ordinary web addresses can be opened from evidence", arguments: [
         ("https://example.com/policy", true), ("HTTP://example.com", true), ("shortcuts://run-shortcut?name=x", false),
-        ("tel:5550100", false), ("javascript:alert(1)", false), ("file:///etc/hosts", false), ("https://", false), ("", false)
+        ("tel:5550100", false), ("javascript:alert(1)", false), ("file:///etc/hosts", false), ("https://", false), ("https://user:secret@example.com", false), ("", false)
     ])
     func evidenceLinks(address: String, opens: Bool) {
         let item = EvidenceItem(kind: .link, title: "Policy")
@@ -192,6 +192,77 @@ struct ExportTests {
         let storedName = try #require(file.storedFileName)
         let url = try #require(EvidenceFileStore.url(forStoredFile: storedName, assessmentID: id))
         #expect(FileManager.default.fileExists(atPath: url.path), "Evidence files are restored after replacing")
+    }
+
+    @Test("Invalid replacement leaves the previous assessment and its evidence untouched")
+    func replacementMissingAttachment() throws {
+        let original = try sampleAssessment()
+        let backupService = BackupService(context: context)
+        let intact = backupService.payload(for: [original])
+        var damaged = intact
+        damaged.files.removeAll()
+        #expect(throws: BackupService.RestoreError.self) {
+            _ = try backupService.importAssessments(damaged, modes: [original.id: .replace])
+        }
+        let current = try #require(try context.fetch(FetchDescriptor<Assessment>()).first)
+        #expect(backupService.payload(for: [current]).files == intact.files)
+        #expect(current.name == original.name)
+        #expect(try context.fetch(FetchDescriptor<Assessment>()).count == 1)
+    }
+
+    @Test("A failed later file write rolls back the entire import and preserves replaced files")
+    func replacementWriteFailure() throws {
+        let original = try sampleAssessment()
+        let backupService = BackupService(context: context)
+        let intact = backupService.payload(for: [original])
+        let originalName = original.name
+        let originalID = original.id
+        var incoming = intact
+        var second = incoming.archive.assessments[0]
+        second.id = UUID()
+        second.name = "Second assessment"
+        for item in second.evidence {
+            if let name = item.storedFileName {
+                incoming.files[BackupPayload.fileKey(assessmentID: second.id, storedFileName: name)] =
+                    intact.files[BackupPayload.fileKey(assessmentID: originalID, storedFileName: name)]
+            }
+        }
+        incoming.archive.assessments[0].name = "Replacement"
+        incoming.archive.assessments.append(second)
+        // Make the second assessment's intended directory a regular file.
+        let root = try #require(EvidenceFileStore.rootOverride)
+        try Data([0x61]).write(to: root.appendingPathComponent(second.id.uuidString))
+        let oldDirectory = try EvidenceFileStore.directory(for: originalID)
+        let filesBefore = try FileManager.default.contentsOfDirectory(atPath: oldDirectory.path).sorted()
+        do {
+            _ = try backupService.importAssessments(incoming, modes: [originalID: .replace])
+            Issue.record("Expected the second file write to fail")
+        } catch {
+            // The prior replacement was staged, but it has not been committed.
+        }
+        let current = try #require(try context.fetch(FetchDescriptor<Assessment>()).first)
+        #expect(current.name == originalName)
+        #expect(backupService.payload(for: [current]).files == intact.files)
+        #expect(try context.fetch(FetchDescriptor<Assessment>()).count == 1)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: oldDirectory.path).sorted() == filesBefore)
+    }
+
+    @Test("Duplicate assessment IDs and unsafe imported addresses are rejected before insertion")
+    func malformedRecords() throws {
+        let original = try sampleAssessment()
+        let backupService = BackupService(context: context)
+        var incoming = backupService.payload(for: [original])
+        incoming.archive.assessments.append(incoming.archive.assessments[0])
+        #expect(throws: BackupService.RestoreError.self) {
+            _ = try backupService.restore(incoming)
+        }
+        incoming.archive.assessments.removeLast()
+        incoming.archive.assessments[0].evidence[0].kind = "link"
+        incoming.archive.assessments[0].evidence[0].urlString = "shortcuts://run-shortcut?name=x"
+        #expect(throws: BackupService.RestoreError.self) {
+            _ = try backupService.restore(incoming)
+        }
+        #expect(try context.fetch(FetchDescriptor<Assessment>()).count == 1)
     }
 
     @Test("Import results describe what a merge changed in plain words")

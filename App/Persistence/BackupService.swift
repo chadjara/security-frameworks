@@ -9,10 +9,14 @@ struct BackupService {
 
     enum RestoreError: LocalizedError {
         case missingFile(String)
+        case invalidArchive
+        case invalidLink(String)
 
         var errorDescription: String? {
             switch self {
             case .missingFile(let name): return "The backup is missing the evidence file \(name)."
+            case .invalidArchive: return "This backup contains inconsistent evidence or assessment records."
+            case .invalidLink(let title): return "The evidence link \(title) is not a supported web address."
             }
         }
     }
@@ -144,43 +148,107 @@ struct BackupService {
     /// already on this device, `modes` decides (merge by default).
     @discardableResult
     func importAssessments(_ payload: BackupPayload, modes: [UUID: ImportMode] = [:]) throws -> [ImportResult] {
-        let all = (try? context.fetch(FetchDescriptor<Assessment>())) ?? []
+        // Validate all records and attachments before making any persistence changes.
+        try validate(payload)
+        // Persist unrelated pending edits before establishing the rollback boundary for this import.
+        if context.hasChanges { try context.save() }
+        let all = try context.fetch(FetchDescriptor<Assessment>())
+        let autosaveWasEnabled = context.autosaveEnabled
+        context.autosaveEnabled = false
+        defer { context.autosaveEnabled = autosaveWasEnabled }
+        let journal = ImportJournal()
         var results: [ImportResult] = []
-        for record in payload.archive.assessments {
-            guard let existing = all.first(where: { $0.id == record.id }) else {
-                let a = try insertNew(record, id: record.id, name: record.name, payload: payload)
-                results.append(ImportResult(id: a.id, name: a.name, outcome: .added))
-                continue
+        do {
+            for record in payload.archive.assessments {
+                guard let existing = all.first(where: { $0.id == record.id }) else {
+                    let a = try insertNew(record, id: record.id, name: record.name, payload: payload, journal: journal)
+                    results.append(ImportResult(id: a.id, name: a.name, outcome: .added))
+                    continue
+                }
+                switch modes[record.id] ?? .merge {
+                case .merge:
+                    let stats = try merge(record, into: existing, payload: payload, journal: journal)
+                    results.append(ImportResult(id: existing.id, name: existing.name, outcome: .merged(stats)))
+                case .replace:
+                    // The old files remain untouched until the database commit succeeds.
+                    journal.retired += existing.evidence.compactMap { item in
+                        item.storedFileName.map { (existing.id, $0) }
+                    }
+                    context.delete(existing)
+                    let a = try insertNew(record, id: record.id, name: record.name, payload: payload, journal: journal)
+                    results.append(ImportResult(id: a.id, name: a.name, outcome: .replaced))
+                case .keepBoth:
+                    let a = try insertNew(record, id: UUID(), name: "\(record.name) (Imported)", payload: payload, journal: journal)
+                    results.append(ImportResult(id: a.id, name: a.name, outcome: .addedCopy))
+                }
             }
-            switch modes[record.id] ?? .merge {
-            case .merge:
-                let stats = try merge(record, into: existing, payload: payload)
-                results.append(ImportResult(id: existing.id, name: existing.name, outcome: .merged(stats)))
-            case .replace:
-                AssessmentService(context: context).delete(existing)
-                try context.save()
-                let a = try insertNew(record, id: record.id, name: record.name, payload: payload)
-                results.append(ImportResult(id: a.id, name: a.name, outcome: .replaced))
-            case .keepBoth:
-                let a = try insertNew(record, id: UUID(), name: "\(record.name) (Imported)", payload: payload)
-                results.append(ImportResult(id: a.id, name: a.name, outcome: .addedCopy))
+            try context.save()
+        } catch {
+            context.rollback()
+            journal.removeCreated()
+            throw error
+        }
+        journal.removeRetired()
+        return results
+    }
+
+    /// Each new file has a generated name. Record these separately so a failed import can
+    /// remove just its own files while preserving the pre-import data and files.
+    @MainActor
+    private final class ImportJournal {
+        var created: [(UUID, String)] = []
+        var retired: [(UUID, String)] = []
+
+        func removeCreated() {
+            for (id, name) in created { EvidenceFileStore.delete(storedFileName: name, assessmentID: id) }
+        }
+
+        func removeRetired() {
+            for (id, name) in retired { EvidenceFileStore.delete(storedFileName: name, assessmentID: id) }
+        }
+    }
+
+    private func validate(_ payload: BackupPayload) throws {
+        var assessmentIDs = Set<UUID>()
+        for record in payload.archive.assessments {
+            guard assessmentIDs.insert(record.id).inserted else { throw RestoreError.invalidArchive }
+            var evidenceIDs = Set<UUID>()
+            for evidence in record.evidence {
+                guard evidenceIDs.insert(evidence.id).inserted, evidence.byteCount >= 0 else {
+                    throw RestoreError.invalidArchive
+                }
+                if evidence.kind == EvidenceKind.link.rawValue,
+                   EvidenceItem.validWebURL(evidence.urlString) == nil {
+                    throw RestoreError.invalidLink(evidence.title)
+                }
+                if let name = evidence.storedFileName {
+                    guard EvidenceFileStore.validStoredName(name) else { throw RestoreError.invalidArchive }
+                    let key = BackupPayload.fileKey(assessmentID: record.id, storedFileName: name)
+                    guard let data = payload.files[key] else {
+                        throw RestoreError.missingFile(evidence.originalFileName ?? name)
+                    }
+                    guard data.count == evidence.byteCount else { throw RestoreError.invalidArchive }
+                } else if evidence.kind == EvidenceKind.file.rawValue {
+                    throw RestoreError.missingFile(evidence.originalFileName ?? evidence.title)
+                }
+            }
+            guard record.responses.allSatisfy({ $0.evidenceIDs.allSatisfy(evidenceIDs.contains) }) else {
+                throw RestoreError.invalidArchive
             }
         }
-        try context.save()
-        return results
     }
 
     /// Imports every assessment as a new assessment, never touching existing ones.
     @discardableResult
     func restore(_ payload: BackupPayload) throws -> RestoreSummary {
-        // A file can list the same ID twice, so duplicates must not stop the import.
+        // Duplicate assessment IDs are rejected during import validation; do not trap constructing this map.
         let modes = Dictionary(payload.archive.assessments.map { ($0.id, ImportMode.keepBoth) }, uniquingKeysWith: { first, _ in first })
         return RestoreSummary(assessmentNames: try importAssessments(payload, modes: modes).map(\.name))
     }
 
     // MARK: Import helpers
 
-    private func insertNew(_ record: AssessmentRecord, id: UUID, name: String, payload: BackupPayload) throws -> Assessment {
+    private func insertNew(_ record: AssessmentRecord, id: UUID, name: String, payload: BackupPayload, journal: ImportJournal) throws -> Assessment {
         let a = Assessment(name: name, organization: record.organization, enabledFrameworkIDs: record.enabledFrameworkIDs)
         a.id = id
         a.notes = record.notes
@@ -193,7 +261,7 @@ struct BackupService {
 
         var evidenceByID: [UUID: EvidenceItem] = [:]
         for e in record.evidence {
-            evidenceByID[e.id] = try makeEvidence(e, from: record, payload: payload, into: a)
+            evidenceByID[e.id] = try makeEvidence(e, from: record, payload: payload, into: a, journal: journal)
         }
         for r in record.responses {
             let response = RequirementResponse(frameworkID: r.frameworkID, requirementID: r.requirementID)
@@ -212,7 +280,7 @@ struct BackupService {
 
     /// Newest edit wins, item by item. Evidence is combined. Nothing on this device that is newer than
     /// the file is changed, so importing the same file twice changes nothing the second time.
-    private func merge(_ record: AssessmentRecord, into a: Assessment, payload: BackupPayload) throws -> MergeStats {
+    private func merge(_ record: AssessmentRecord, into a: Assessment, payload: BackupPayload, journal: ImportJournal) throws -> MergeStats {
         var stats = MergeStats()
         if record.updatedAt > a.updatedAt {
             a.name = record.name
@@ -228,7 +296,7 @@ struct BackupService {
 
         var evidenceByID = Dictionary(a.evidence.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         for e in record.evidence where evidenceByID[e.id] == nil {
-            evidenceByID[e.id] = try makeEvidence(e, from: record, payload: payload, into: a)
+            evidenceByID[e.id] = try makeEvidence(e, from: record, payload: payload, into: a, journal: journal)
             stats.evidenceAdded += 1
         }
 
@@ -304,7 +372,7 @@ struct BackupService {
     }
 
     private func makeEvidence(_ e: EvidenceRecord, from record: AssessmentRecord, payload: BackupPayload,
-                              into a: Assessment) throws -> EvidenceItem {
+                              into a: Assessment, journal: ImportJournal) throws -> EvidenceItem {
         let item = EvidenceItem(kind: EvidenceKind(rawValue: e.kind) ?? .note, title: e.title)
         item.id = e.id
         item.text = e.text
@@ -319,6 +387,7 @@ struct BackupService {
             let ext = (name as NSString).pathExtension
             let stored = try EvidenceFileStore.save(data, fileExtension: ext.isEmpty ? "bin" : ext,
                                                     originalFileName: e.originalFileName ?? name, assessmentID: a.id)
+            journal.created.append((a.id, stored.storedFileName))
             item.storedFileName = stored.storedFileName
         }
         context.insert(item)

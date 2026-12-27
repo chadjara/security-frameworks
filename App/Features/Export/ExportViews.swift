@@ -497,7 +497,7 @@ struct ImportAssessmentView: View {
             do {
                 let accessing = fileURL.startAccessingSecurityScopedResource()
                 defer { if accessing { fileURL.stopAccessingSecurityScopedResource() } }
-                let data = try Data(contentsOf: fileURL)
+                let data = try BackupCodec.readFile(at: fileURL)
                 guard BackupCodec.isBackup(data) else { throw BackupCodec.BackupError.notABackup }
                 let service = BackupService(context: context)
                 let decoded = try await service.decode(data, password: password)

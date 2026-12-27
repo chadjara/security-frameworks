@@ -1,4 +1,5 @@
 import CommonCrypto
+import Compression
 import CryptoKit
 import Foundation
 
@@ -169,6 +170,12 @@ public enum BackupCodec {
     /// Rounds accepted when opening a file. The count is read before the password can be checked, so without
     /// a maximum a crafted file could keep the app busy for a very long time.
     static let acceptedIterations: ClosedRange<UInt32> = 1_000...5_000_000
+    /// The device must be able to hold the authenticated frame in memory.
+    public static let maximumFileBytes = 128 * 1024 * 1024
+    static let maximumFrameBytes = 128 * 1024 * 1024
+    static let maximumManifestBytes = 16 * 1024 * 1024
+    static let maximumFiles = 10_000
+    static let maximumNameBytes = 1024
     public static let minimumPasswordLength = 8
     static let saltLength = 16
     static let headerLength = 4 + 1 + 4 + 16
@@ -179,6 +186,7 @@ public enum BackupCodec {
         case unsupportedVersion(UInt8)
         case wrongPasswordOrDamaged
         case damaged
+        case tooLarge
 
         public var errorDescription: String? {
             switch self {
@@ -190,6 +198,8 @@ public enum BackupCodec {
                 return "This backup was created by a newer version of the app. Update the app, then try again."
             case .wrongPasswordOrDamaged:
                 return "The password is incorrect, or the backup file is damaged."
+            case .tooLarge:
+                return "This backup exceeds the supported size. Export fewer assessments at a time."
             case .damaged:
                 return "The backup file is damaged and cannot be restored."
             }
@@ -199,6 +209,7 @@ public enum BackupCodec {
     public static func encode(_ payload: BackupPayload, password: String,
                               iterations: UInt32 = defaultIterations) throws -> Data {
         guard password.count >= minimumPasswordLength else { throw BackupError.passwordTooShort }
+        guard acceptedIterations.contains(iterations) else { throw BackupError.damaged }
         let salt = SymmetricKey(size: .bits128).withUnsafeBytes { Data($0) }
         var header = Data(magic)
         header.append(currentVersion)
@@ -209,10 +220,12 @@ public enum BackupCodec {
         let plain = try compress(pack(payload))
         let sealed = try AES.GCM.seal(plain, using: key, authenticating: header)
         guard let combined = sealed.combined else { throw BackupError.damaged }
+        guard combined.count <= maximumFileBytes - header.count else { throw BackupError.tooLarge }
         return header + combined
     }
 
     public static func decode(_ data: Data, password: String) throws -> BackupPayload {
+        guard data.count <= maximumFileBytes else { throw BackupError.tooLarge }
         let bytes = [UInt8](data)
         guard bytes.count > headerLength, Array(bytes[0..<4]) == magic else { throw BackupError.notABackup }
         let version = bytes[4]
@@ -230,6 +243,19 @@ public enum BackupCodec {
             throw BackupError.wrongPasswordOrDamaged
         }
         return try unpack(decompress(plain))
+    }
+
+    /// Read a selected file with a hard byte limit even if its initially reported size changes.
+    public static func readFile(at url: URL) throws -> Data {
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        var data = Data()
+        while let chunk = try handle.read(upToCount: min(64 * 1024, maximumFileBytes - data.count + 1)),
+              !chunk.isEmpty {
+            guard chunk.count <= maximumFileBytes - data.count else { throw BackupError.tooLarge }
+            data.append(chunk)
+        }
+        return data
     }
 
     /// Reads the format version without the password (for messages like "made by a newer version").
@@ -257,6 +283,9 @@ public enum BackupCodec {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
         let manifest = try encoder.encode(payload.archive)
+        guard manifest.count <= maximumManifestBytes, payload.files.count <= maximumFiles else {
+            throw BackupError.tooLarge
+        }
         var out = Data()
         appendUInt64(UInt64(manifest.count), to: &out)
         out.append(manifest)
@@ -265,6 +294,11 @@ public enum BackupCodec {
         for name in names {
             let nameBytes = Data(name.utf8)
             let file = payload.files[name] ?? Data()
+            guard !nameBytes.isEmpty, nameBytes.count <= maximumNameBytes,
+                  nameBytes.count + 16 <= maximumFrameBytes - out.count,
+                  file.count <= maximumFrameBytes - out.count - nameBytes.count - 16 else {
+                throw BackupError.tooLarge
+            }
             appendUInt64(UInt64(nameBytes.count), to: &out)
             out.append(nameBytes)
             appendUInt64(UInt64(file.count), to: &out)
@@ -274,8 +308,11 @@ public enum BackupCodec {
     }
 
     static func unpack(_ data: Data) throws -> BackupPayload {
+        guard data.count <= maximumFrameBytes else { throw BackupError.tooLarge }
         var reader = ByteReader(bytes: [UInt8](data))
-        let manifest = try reader.read(count: try reader.readLength())
+        let manifestLength = try reader.readLength()
+        guard manifestLength <= maximumManifestBytes else { throw BackupError.tooLarge }
+        let manifest = try reader.read(count: manifestLength)
         let archive: BackupArchive
         do {
             archive = try JSONDecoder().decode(BackupArchive.self, from: Data(manifest))
@@ -286,11 +323,16 @@ public enum BackupCodec {
             throw BackupError.unsupportedVersion(UInt8(clamping: archive.formatVersion))
         }
         var files: [String: Data] = [:]
-        let count = try reader.readUInt64()
+        let count = try reader.readLength()
+        guard count <= maximumFiles, count <= reader.remaining / 16 else { throw BackupError.damaged }
         for _ in 0..<count {
-            let name = try reader.read(count: try reader.readLength())
+            let nameLength = try reader.readLength()
+            guard nameLength > 0, nameLength <= maximumNameBytes else { throw BackupError.damaged }
+            let name = try reader.read(count: nameLength)
             let body = try reader.read(count: try reader.readLength())
-            guard let key = String(bytes: name, encoding: .utf8) else { throw BackupError.damaged }
+            guard let key = String(bytes: name, encoding: .utf8), files[key] == nil else {
+                throw BackupError.damaged
+            }
             files[key] = Data(body)
         }
         guard reader.isAtEnd else { throw BackupError.damaged }
@@ -305,8 +347,40 @@ public enum BackupCodec {
         do { return try (data as NSData).compressed(using: .lzfse) as Data } catch { throw BackupError.damaged }
     }
 
-    static func decompress(_ data: Data) throws -> Data {
-        do { return try (data as NSData).decompressed(using: .lzfse) as Data } catch { throw BackupError.damaged }
+    /// Decode into a small reusable buffer instead of allowing NSData to allocate an
+    /// attacker-controlled decompressed size all at once.
+    static func decompress(_ data: Data, limit: Int = maximumFrameBytes) throws -> Data {
+        guard !data.isEmpty, limit >= 0, limit <= maximumFrameBytes else { throw BackupError.damaged }
+        let stream = UnsafeMutablePointer<compression_stream>.allocate(capacity: 1)
+        defer { stream.deallocate() }
+        guard compression_stream_init(stream, COMPRESSION_STREAM_DECODE, COMPRESSION_LZFSE) == COMPRESSION_STATUS_OK else {
+            throw BackupError.damaged
+        }
+        defer { compression_stream_destroy(stream) }
+        let bufferSize = 64 * 1024
+        let buffer = UnsafeMutablePointer<UInt8>.allocate(capacity: bufferSize)
+        defer { buffer.deallocate() }
+        return try data.withUnsafeBytes { (source: UnsafeRawBufferPointer) in
+            guard let start = source.bindMemory(to: UInt8.self).baseAddress else { throw BackupError.damaged }
+            stream.pointee.src_ptr = start
+            stream.pointee.src_size = source.count
+            var output = Data()
+            while true {
+                stream.pointee.dst_ptr = buffer
+                stream.pointee.dst_size = bufferSize
+                let previousInput = stream.pointee.src_size
+                let status = compression_stream_process(stream, Int32(COMPRESSION_STREAM_FINALIZE.rawValue))
+                let produced = bufferSize - stream.pointee.dst_size
+                guard produced <= limit - output.count else { throw BackupError.tooLarge }
+                if produced > 0 { output.append(buffer, count: produced) }
+                if status == COMPRESSION_STATUS_END {
+                    guard stream.pointee.src_size == 0 else { throw BackupError.damaged }
+                    return output
+                }
+                guard status == COMPRESSION_STATUS_OK,
+                      produced > 0 || stream.pointee.src_size < previousInput else { throw BackupError.damaged }
+            }
+        }
     }
 }
 
@@ -316,6 +390,7 @@ struct ByteReader {
     var offset = 0
 
     var isAtEnd: Bool { offset == bytes.count }
+    var remaining: Int { bytes.count - offset }
 
     mutating func read(count: Int) throws -> ArraySlice<UInt8> {
         guard count >= 0, count <= bytes.count - offset else { throw BackupCodec.BackupError.damaged }
